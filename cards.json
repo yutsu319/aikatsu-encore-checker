@@ -1,21 +1,21 @@
 {
   "meta": {
     "title": "アイカツ！アンコール カードマスタ（第1弾＋第2弾＋プロモ）",
-    "version": "2026-12-02",
+    "version": "2026-12-03",
     "sources": [
-      "公式サイト カードリスト https://dcd.aikatsu.com/encore/cardlist/（第1弾=85枚／第2弾=23枚＋パラレル1枚／プロモーションカード=42枚）",
+      "公式サイト カードリスト https://dcd.aikatsu.com/encore/cardlist/（第1弾=85枚／第2弾=23枚＋パラレル1枚／プロモーションカード=43枚）",
       "公式サイト 第2弾カードリスト https://dcd.aikatsu.com/encore/cardlist/?search=true&series=629002（第2弾の型番・レアリティ・タイプ・部位・ブランドは公式の検索条件で確認し、カード名・AP・コーデ・裏面の説明文は公式カード画像から作成）",
       "カード研究所（非公式） https://card-search.com/aikatsu-encore/cards（第1弾のカード名・レアリティ・部位・タイプ・ブランド・AP・コーデ）",
       "配布・プロモ一覧 https://card-search.com/aikatsu-encore/promos（第1弾プロモの入手方法は公式カードリストの文言）"
     ],
     "note": "cards 配列に第2弾などのオブジェクトを足すと、アプリのタブ・集計・絞り込みが自動で増えます。",
     "counts": {
-      "total": 163,
+      "total": 164,
       "第1弾": 85,
       "第1弾パラレル": 12,
       "第2弾": 23,
       "第2弾パラレル": 1,
-      "プロモ": 42
+      "プロモ": 43
     },
     "series": [
       "第1弾",
@@ -73,6 +73,7 @@
       "しまむら「アイカツスターズ！」「アイカツ！」グッズ",
       "データカードダス アイカツ！アンコール アイカツ！キャンペーン",
       "ちゃお2026年11月号ふろく",
+      "ちゃお2027年2月号ふろく",
       "Tamagotchi Paradise アイカツフォン アンコール",
       "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～ D賞",
       "アイカツ！オフィシャルストア店頭配布キャンペーン",
@@ -3176,6 +3177,25 @@
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/EP-042_PR.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/EP-042_PR_b.webp",
       "note": "たまごっちたちが仲良く座っているカチューシャ☆つけるだけで楽しい気持ちになれちゃうね！"
+    },
+    {
+      "id": "EP-076_N",
+      "series": "プロモ",
+      "name": "ピンクパレードベスト&スカート",
+      "rarity": "N",
+      "type": "キュート",
+      "category": "トップス＆ボトムス",
+      "brand": "Angely Sugar",
+      "coord": "ピンクパレードコーデ",
+      "ap": 850,
+      "appeal": "トップスウェーブ＆ボトムスチャーム",
+      "idol": "大空あかり",
+      "how_to_get": "ちゃお2027年2月号ふろく",
+      "how_note": "",
+      "is_parallel": false,
+      "img": "https://dcd.aikatsu.com/encore/images/news/018/EP-076_N.webp",
+      "img_back": "",
+      "note": ""
     }
   ]
 }
