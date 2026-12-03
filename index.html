@@ -214,11 +214,11 @@ main{padding:12px 12px 8px; max-width:980px; margin:0 auto}
 .ccard:active{transform:scale(.985)}
 .ccard .thumbwrap{position:relative; aspect-ratio:460/670; background:linear-gradient(135deg,#ffe9f3,#fff6df); cursor:pointer}
 .ccard .thumbwrap img{width:100%; height:100%; object-fit:cover; display:block}
-/* 横長（アクセサリーなど）のカードは、縦の枠にぴったり収まるよう反時計回りに90度回す */
+/* 横長（アクセサリーなど）のカードは、縦の枠にぴったり収まるよう時計回りに90度回す */
 .ccard .thumbwrap img.rot, .detail-img img.rot{
   position:absolute; top:50%; left:50%; object-fit:cover;
   width:calc(100% * 670 / 460); height:calc(100% * 460 / 670);
-  transform:translate(-50%,-50%) rotate(-90deg); transform-origin:center;
+  transform:translate(-50%,-50%) rotate(90deg); transform-origin:center;
 }
 .ccard .thumbwrap.imgfail img{display:none}
 .ccard .thumbwrap.imgfail::after{content:attr(data-id); position:absolute; inset:0; display:grid; place-items:center; font-size:11px; font-weight:900; color:#c98aa8; padding:6px; text-align:center}
@@ -4366,7 +4366,7 @@ function drawFooter(ctx, H){
 }
 
 /* ---------- カード1枚 ---------- */
-/* 画像を枠いっぱいに描く。横長の画像（アクセサリーなど）は反時計回りに90度回して縦の枠にぴったり収める */
+/* 画像を枠いっぱいに描く。横長の画像（アクセサリーなど）は時計回りに90度回して縦の枠にぴったり収める */
 function drawFitImage(ctx, im, x, y, w, h){
   const iw = im.naturalWidth, ih = im.naturalHeight;
   if(!iw || !ih) return;
@@ -4374,7 +4374,7 @@ function drawFitImage(ctx, im, x, y, w, h){
     const sc = Math.max(h / iw, w / ih);
     ctx.save();
     ctx.translate(x + w / 2, y + h / 2);
-    ctx.rotate(-Math.PI / 2);
+    ctx.rotate(Math.PI / 2);
     ctx.drawImage(im, -iw * sc / 2, -ih * sc / 2, iw * sc, ih * sc);
     ctx.restore();
   }else{
