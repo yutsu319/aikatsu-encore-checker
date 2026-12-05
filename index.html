@@ -513,6 +513,61 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) #playPanel .play-s
 .sheet-b[hidden]{display:none!important}
 .img-meta{margin:8px 0 0; font-size:11px; color:var(--ink-3); font-weight:700; line-height:1.6}
 
+/* ---------- 👤 マイページ：タイプ別ランク・レベルメモ ---------- */
+.rank-grid{display:grid; gap:8px; grid-template-columns:1fr}
+@media(min-width:560px){ .rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.rank-card{--tc:var(--cute); border:1.5px solid var(--line); border-left:5px solid var(--tc);
+  border-radius:14px; padding:9px 10px 8px; background:linear-gradient(180deg,#fff,var(--pink-xl))}
+.rank-card-h{display:flex; align-items:center; gap:6px}
+.rank-tw{font-size:12.5px; font-weight:900; color:var(--tc); letter-spacing:.02em}
+.rank-lvtag{margin-left:auto; font-size:9.5px; font-weight:900; color:var(--ink-3); background:#fff; border:1px solid var(--line); border-radius:99px; padding:1px 7px}
+.rank-ctl{display:grid; grid-template-columns:46px minmax(0,1fr) 46px; gap:6px; align-items:center; margin-top:7px}
+.rank-step{border:1.5px solid var(--line); background:#fff; color:var(--tc); border-radius:11px; min-height:40px;
+  font-size:14px; font-weight:900; box-shadow:0 2px 6px rgba(255,140,180,.10); padding:0 2px}
+.rank-step:active{transform:scale(.96)}
+.rank-num{width:100%; min-height:40px; text-align:center; border:1.5px solid var(--tc); border-radius:11px;
+  background:#fff; font-weight:900; font-size:20px; font-variant-numeric:tabular-nums; outline:none; padding:2px 4px;
+  appearance:textfield; -moz-appearance:textfield}
+.rank-num::-webkit-outer-spin-button, .rank-num::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.rank-num:focus{box-shadow:0 0 0 3px #ffe3ef}
+.rank-bar{height:7px; border-radius:99px; background:var(--pink-xl); overflow:hidden; margin-top:7px; border:1px solid var(--line)}
+.rank-bar i{display:block; height:100%; width:0%; border-radius:99px; background:var(--tc); transition:width .3s}
+.rank-next{margin-top:6px; font-size:10.5px; font-weight:800; color:var(--ink-2); line-height:1.55}
+.rank-next b{color:var(--tc); font-weight:900}
+.rank-slot{display:inline-block; margin:0 3px; font-size:9px; font-weight:900; color:var(--ink-3); background:#fff; border:1px solid var(--line); border-radius:99px; padding:0 5px}
+.rank-done{color:var(--ok); font-weight:900}
+.rank-parts{margin-top:6px}
+.rank-parts summary{font-size:10px; font-weight:900; color:var(--ink-3); cursor:pointer; list-style:none}
+.rank-parts summary::-webkit-details-marker{display:none}
+.rank-parts summary::before{content:'\25B8 '}
+.rank-parts[open] summary::before{content:'\25BE '}
+.rank-parts ul{margin:5px 0 0; padding:0; list-style:none; display:grid; gap:2px}
+.rank-parts li{display:flex; gap:6px; align-items:baseline; font-size:10.5px; font-weight:800; color:var(--ink-2);
+  padding:2px 0; border-bottom:1px dashed var(--line)}
+.rank-parts li span{flex:0 0 38px; color:var(--tc); font-weight:900; font-variant-numeric:tabular-nums}
+.rank-parts li small{margin-left:auto; font-size:9px; color:var(--ink-3); font-weight:800}
+.rank-parts li.done{opacity:.45}
+.rank-idol{margin-top:10px; border:1.5px solid var(--line); border-radius:14px; padding:9px 10px; background:var(--pink-xl)}
+.rank-idol-h{font-size:12px; font-weight:900; display:flex; align-items:center; gap:6px}
+.rank-idol-sub{margin-left:auto; font-size:9.5px; font-weight:800; color:var(--ink-3)}
+.rank-idol-row{display:grid; grid-template-columns:46px minmax(0,1fr) 46px; gap:6px; align-items:center; margin-top:7px}
+.rank-name{width:100%; margin-top:6px; min-height:38px; border:1.5px solid var(--line); border-radius:11px; padding:7px 9px;
+  background:#fff; font-weight:800; outline:none}
+.rank-name:focus{border-color:#ff9ec9; box-shadow:0 0 0 3px #ffe3ef}
+.rank-src{margin:8px 0 0; font-size:10px; color:var(--ink-3); line-height:1.55}
+.view .panel[id]{scroll-margin-top:calc(var(--tabs-h,58px) + 8px)}
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-step,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-num,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-name,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-lvtag,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-slot{background:var(--s1); border-color:var(--line2); color:var(--ink)}
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-lvtag,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-slot{color:var(--ink-3)}
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-step{color:var(--acc-2,var(--tc))}
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-card,
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-idol{background:var(--s2); border-color:var(--line2)}
+body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-bar{background:var(--s3,var(--s2))}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
@@ -522,9 +577,9 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) #playPanel .play-s
 .toast.show{opacity:1; transform:translateX(-50%)}
 footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14px 16px 22px; line-height:1.7}
 /* ---------- v2：アイドル・楽曲・スタンプ / ニュース / マイショット ---------- */
-.tabs{grid-template-columns:repeat(4,minmax(0,1fr)); padding:6px 8px; gap:4px}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr)); padding:6px 8px; gap:4px}
 .tabs button{font-size:10.5px; padding:0 1px; min-height:36px; gap:1px; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-@media(min-width:640px){ .tabs{grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px}
+@media(min-width:640px){ .tabs{grid-template-columns:repeat(9,minmax(0,1fr)); gap:6px}
   .tabs button{font-size:12px; gap:3px; letter-spacing:0} }
 .toolbar{top:var(--tabs-h,58px)}
 .mini-card{display:block}
@@ -2099,9 +2154,10 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
 
 <nav class="tabs" role="tablist" aria-label="画面切り替え">
   <button role="tab" aria-selected="true" data-view="home">🏠 ホーム</button>
+  <button role="tab" aria-selected="false" data-view="mypage">👤 マイページ</button>
   <button role="tab" aria-selected="false" data-view="cards">🃏 カード</button>
   <button role="tab" aria-selected="false" data-view="coords">👗 コーデ</button>
-  <button role="tab" aria-selected="false" data-view="idol">🎤 アイドル</button>
+  <button role="tab" aria-selected="false" data-view="songs">🎵 楽曲</button>
   <button role="tab" aria-selected="false" data-view="event">🎀 イベント</button>
   <button role="tab" aria-selected="false" data-view="news">📰 ニュース</button>
   <button role="tab" aria-selected="false" data-view="myshot">📸 マイショット</button>
@@ -2194,10 +2250,10 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     <div class="panel">
       <h2><span class="ico">🎤</span>アイドル・ニュース<span class="right">第2弾＋第3弾</span></h2>
       <div class="mini-cards">
-        <button class="mini-card" data-view="idol"><b id="miniIdol">0/11</b><span>アイドル解放</span><small id="miniIdolSub">解放チェック</small></button>
+        <button class="mini-card" data-view="mypage" data-scroll="idolPanel"><b id="miniIdol">0/11</b><span>アイドル解放</span><small id="miniIdolSub">解放チェック</small></button>
         <button class="mini-card" data-view="news"><b id="miniNews">—</b><span>つぎの予定</span><small id="miniNewsSub">発売日・終了日</small></button>
         <button class="mini-card" data-view="myshot"><b id="miniShots">0</b><span>マイショット</span><small id="miniShotsSub">写真をためる</small></button>
-        <button class="mini-card" data-view="event" data-scroll="playPanel"><b id="miniPlay">0回</b><span>今日のプレイ</span><small id="miniPlaySub">きょうはまだ</small></button>
+        <button class="mini-card" data-view="mypage" data-scroll="playPanel"><b id="miniPlay">0回</b><span>今日のプレイ</span><small id="miniPlaySub">きょうはまだ</small></button>
       </div>
     </div>
 
@@ -2236,6 +2292,99 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     <div class="panel">
       <h2><span class="ico">🧩</span>部位べつ</h2>
       <div class="stat-list" id="homeCats"></div>
+    </div>
+  </section>
+
+  <!-- ================= MY PAGE ================= -->
+  <section class="view" id="view-mypage" hidden>
+    <div class="panel" id="playPanel">
+      <h2><span class="ico">🎮</span>プレイ回数＆金額メモ<span class="right">この端末に保存</span></h2>
+      <p class="muted" style="margin:0 0 9px">遊んだぶん（筐体）も、メルカリ・買取やプロモ・グッズに使ったぶんも、ここでまとめてメモできます。買取や売却で戻ってきたお金（回収）はマイナスで差し引けます。日付を変えれば、過去の日もあとから記録・修正できます。</p>
+      <div class="play-stats">
+        <div class="play-stat"><span>今日</span><b id="playToday">¥0</b><small id="playTodayPlays">0回</small></div>
+        <div class="play-stat"><span>今月</span><b id="playMonth">¥0</b><small id="playMonthPlays">0回</small></div>
+        <div class="play-stat"><span>累計</span><b id="playTotal">¥0</b><small id="playTotalPlays">0回</small></div>
+      </div>
+      <div class="play-break" id="playBreak"></div>
+      <div class="play-date" id="playDateRow">
+        <label for="playDate">記録する日</label>
+        <input type="date" id="playDate">
+        <div class="play-date-sub" id="playDateSub" hidden>
+          <span class="note" id="playDateNote"></span>
+          <button class="chip" id="playDateToday" type="button">今日に戻す</button>
+        </div>
+      </div>
+      <div class="play-cats" id="playCats" role="group" aria-label="記録する区分">
+        <button class="chip" type="button" data-play-cat="arcade" aria-pressed="true">🎮 筐体プレイ</button>
+        <button class="chip" type="button" data-play-cat="mercari" aria-pressed="false">🛒 メルカリ・買取</button>
+        <button class="chip" type="button" data-play-cat="goods" aria-pressed="false">🎁 プロモ・グッズ</button>
+      </div>
+      <div class="play-pane" id="playPaneArcade">
+        <div class="play-quick">
+          <button class="btn sm" id="playPlus1">＋1回（100円）</button>
+          <button class="btn ghost sm" id="playPlus5">＋5回（500円）</button>
+        </div>
+        <div class="play-mini">
+          <button class="chip" id="playPlus100">＋100円</button>
+          <button class="chip" id="playMinus1">−1回（100円）</button>
+          <button class="chip" id="playMinus100">−100円</button>
+        </div>
+        <div class="play-form">
+          <label for="playInPlays">回数<input type="number" id="playInPlays" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          <label for="playInYen">金額（円）<input type="number" id="playInYen" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+          <button class="btn sm" id="playAdd">追加</button>
+        </div>
+        <p class="muted" style="margin:6px 0 0">100円で1回。まとめ買いは「5回・500円」のように手入力してね。</p>
+      </div>
+      <div class="play-pane" id="playPaneBuy" hidden>
+        <div class="play-buy-sign" id="playBuySign" role="group" aria-label="買ったか、売ったか">
+          <button class="chip" type="button" data-buy-sign="plus" aria-pressed="true">＋ 買った（支出）</button>
+          <button class="chip" type="button" data-buy-sign="minus" aria-pressed="false">− 売った・買取（回収）</button>
+        </div>
+        <div class="play-buy-form">
+          <label for="playBuyYen">金額（円）<input type="number" id="playBuyYen" step="1" inputmode="numeric" placeholder="0"></label>
+          <button class="btn sm" id="playBuyAdd" type="button">追加</button>
+          <label class="wide" for="playBuyMemo">ひとことメモ（任意）<input type="text" id="playBuyMemo" maxlength="60" placeholder="メモ（任意・例：カード名、グッズ名）" autocomplete="off"></label>
+        </div>
+        <p class="muted" style="margin:6px 0 0" id="playBuyHint">1円単位で入れられます。何に使ったかはメモに残すと、あとから見返せます。買取や売却でお金が戻ってきたときは「− 売った・買取（回収）」に切りかえると、合計から差し引かれます。</p>
+      </div>
+      <div class="sec-title" id="playRecentTitle">さいきんの記録</div>
+      <div class="play-days" id="playRecent"></div>
+      <button class="btn ghost sm play-more" id="playMore" type="button" hidden>もっと見る</button>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn ghost sm" id="playExport">📄 JSONで書き出し</button>
+        <label class="btn ghost sm filepick" style="margin:0; padding:9px 11px; border-style:solid">📥 読み込む<input type="file" id="playImport" accept=".json,application/json"></label>
+        <button class="btn danger sm" id="playClear">ぜんぶ消す</button>
+      </div>
+    </div>
+
+    <div class="panel" id="rankPanel">
+      <h2><span class="ico">🏅</span>タイプ別ランク・レベルメモ<span class="right">この端末に保存</span></h2>
+      <p class="muted" style="margin:0 0 9px">キュート・クール・セクシー・ポップの今のタイプレベルを、−1／＋1ボタンで手軽に記録できます。つぎにマイキャラパーツがもらえるレベルも出ます。</p>
+      <div class="rank-grid" id="rankGrid"></div>
+      <div class="rank-idol">
+        <div class="rank-idol-h">👑 アイドルランク<span class="rank-idol-sub">番号とランク名をメモ</span></div>
+        <div class="rank-idol-row">
+          <button class="rank-step" type="button" data-idol-rank="-1" aria-label="アイドルランクを1つ下げる">−1</button>
+          <input class="rank-num" type="number" id="idolRankNo" min="0" max="999" step="1" inputmode="numeric" placeholder="0" aria-label="アイドルランクの番号">
+          <button class="rank-step" type="button" data-idol-rank="1" aria-label="アイドルランクを1つ上げる">＋1</button>
+        </div>
+        <input class="rank-name" type="text" id="idolRankName" maxlength="24" placeholder="ランク名（例：トップアイドル）" autocomplete="off" aria-label="アイドルランクの名前">
+      </div>
+      <p class="rank-src">パーツの解放レベルは公式「<a href="https://dcd.aikatsu.com/encore/pdf/mycharaparts.pdf" target="_blank" rel="noopener">もらえるマイキャラパーツいちらん</a>」（1だん）より。</p>
+    </div>
+
+    <div class="panel" id="idolPanel">
+      <h2><span class="ico">🎤</span>アイドル解放<span class="right" id="idolSum">0 / 11 人</span></h2>
+      <div class="sum-line"><span>アンコールライブの成功で増えていくよ</span><span id="idolPct">0%</span></div>
+      <div class="bar gold"><i id="idolBarFill" style="width:0%"></i></div>
+      <p class="muted" style="margin:8px 0 0">解放できたらチェック。メエ・パリン・たいむは「きかんげんていライブ」の指定3曲がぜんぶ成功すると解放（3曲そろうと自動で解放済みになります）。</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="ico">👤</span>登場アイドル（全11人）</h2>
+      <div class="idol-grid" id="idolGrid"></div>
+      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル</a>（2026-11-18 確認）</p>
     </div>
   </section>
 
@@ -2330,7 +2479,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
         <button class="btn ghost sm" id="copyJson">📋 JSONをコピー</button>
         <button class="btn gold sm" id="copyCode">🔗 共有コードをコピー</button>
       </div>
-      <p class="muted" style="margin:8px 0 0">ファイルか共有コードを送れば、詩織さんたちと所持データをやりとりできます。共有コードは所持枚数だけの短い文字列（例: AEC1…）です。ホームの「🏪 遊べるお店・公式X」に追加したお店のXメモも、JSONファイルに一緒に入ります。</p>
+      <p class="muted" style="margin:8px 0 0">ファイルか共有コードを送れば、詩織さんたちと所持データをやりとりできます。共有コードは所持枚数だけの短い文字列（例: AEC1…）です。ホームの「🏪 遊べるお店・公式X」に追加したお店のXメモ、マイページのタイプレベル・アイドルランクのメモも、JSONファイルに一緒に入ります。</p>
     </div>
 
     <div class="panel img-cta">
@@ -2395,11 +2544,11 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           4. データは自動保存。「データ」タブから書き出し・共有コード・読み込みができます。<br>
           5. 第2弾が出たら、カードの配列を足すだけでタブや集計が自動で増えます。<br>
           6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「所持枚数を表示するか」を選ぶ画面が出ます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
-          7. 「🎤 アイドル」タブで、登場アイドル全11人の解放チェック（メエ・パリン・たいむは指定3曲ごと）、全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）を記録できます。<br>
+          7. 「👤 マイページ」タブで、登場アイドル全11人の解放チェック（メエ・パリン・たいむは指定3曲ごと）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
           9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。念のためたまにJSONにバックアップしておくと安心だよ。<br>
           10. 「👗 コーデ」タブのいちばん上に「✨ 手持ちで組めるおすすめコーデ」。いま持っているカードだけで全身そろうコーデをAPの高い順に表示します。「🎯 高AP 3,000〜」でスコア狙い、「あと1枚」で足りない1枚を確認できます。<br>
-          11. 「🎀 イベント」タブの下の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。
+          11. 「👤 マイページ」のいちばん上の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。
           12. 右上の 🎨（または「💾 データ」タブの「着せ替え」）から、見た目を6種類に切り替えられます（🌸シンプル／🎀エンジェリーシュガー風／💎フューチャリングガール風／🖤ロリゴシック風／🦋スパイシーアゲハ風／🌙ラブムーンライズ風）。選んだテーマはこの端末に保存されます。<br>
           13. ホームの「🏪 遊べるお店・公式X」で都道府県・市区町村をえらぶと、公式サイトの取扱店舗リストをその範囲で絞って開けます（えらばなければ全国）。下の「🔍 公式の取扱店舗をさがす」では、全国47都道府県の公式取扱店舗をこの画面のままキーワード（店名・市区町村・住所）でえらべ、「＋ メモに追加」で「📝 よく行くお店のXメモ」に保存できます（何もえらばず2文字未満のときは案内だけを出し、候補は10件ずつ「もっと見る」で増やせます）。メモは店名・住所・公式リンクを持ち、Xの欄はあとから書きかえて「保存」できます（「Xをひらく」は@ならアカウントへ、ことばか未設定なら店名の検索へ）。×で削除。メモもえらんだ都道府県・市区町村もこの端末の中だけに保存され、どこにも送られません。
         </div>
@@ -2407,23 +2556,12 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     </div>
   </section>
 
-  <!-- ================= IDOL ================= -->
-  <section class="view" id="view-idol" hidden>
-    <div class="panel">
-      <h2><span class="ico">🎤</span>アイドル解放<span class="right" id="idolSum">0 / 11 人</span></h2>
-      <div class="sum-line"><span>アンコールライブの成功で増えていくよ</span><span id="idolPct">0%</span></div>
-      <div class="bar gold"><i id="idolBarFill" style="width:0%"></i></div>
-      <p class="muted" style="margin:8px 0 0">解放できたらチェック。メエ・パリン・たいむは「きかんげんていライブ」の指定3曲がぜんぶ成功すると解放（3曲そろうと自動で解放済みになります）。</p>
-    </div>
-
-    <div class="panel">
-      <h2><span class="ico">👤</span>登場アイドル（全11人）</h2>
-      <div class="idol-grid" id="idolGrid"></div>
-      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル</a>（2026-11-18 確認）</p>
-    </div>
-
+  <!-- ================= SONGS ================= -->
+  <section class="view" id="view-songs" hidden>
     <div class="panel">
       <h2><span class="ico">🎵</span>あそべる楽曲（全11曲）<span class="right" id="songSum"></span></h2>
+      <p class="muted" style="margin:0 0 9px">曲ごとにプレイ済み・アンコール成功を記録できます。登場アイドル（全11人）の解放チェックは「👤 マイページ」にまとめました。</p>
+      <div class="btn-row" style="margin-bottom:2px"><button class="btn ghost sm" type="button" data-view="mypage" data-scroll="idolPanel">🎤 アイドル解放を見る ›</button></div>
       <div class="song-filter">
         <div class="chips" id="songTypeChips" role="group" aria-label="タイプで絞り込み"></div>
       </div>
@@ -2479,7 +2617,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <p class="muted" style="margin:0 0 7px">イベントステージをさいごまでクリアすると、メエ・パリン・たいむと「じゆうにアイカツ！モード」でアイカツ！できるようになります。</p>
       <div class="ev-chips"><span class="song-chip">真未夢 メエ</span><span class="song-chip">和央 パリン</span><span class="song-chip">凛堂 たいむ</span></div>
       <label class="check"><input type="checkbox" id="niDone"> さいごまでクリアした（3人とあそべる）</label>
-      <div style="margin-top:8px"><button class="btn ghost sm" type="button" data-view="idol" data-scroll="idolGrid">🎤 3人の解放チェックを見る ›</button></div>
+      <div style="margin-top:8px"><button class="btn ghost sm" type="button" data-view="mypage" data-scroll="idolPanel">🎤 3人の解放チェックを見る ›</button></div>
     </div>
 
     <div class="panel" id="evStamps">
@@ -2489,66 +2627,6 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式サイト アイカツ！スタンプ</a></p>
     </div>
 
-    <div class="panel" id="playPanel">
-      <h2><span class="ico">🎮</span>プレイ回数＆金額メモ<span class="right">この端末に保存</span></h2>
-      <p class="muted" style="margin:0 0 9px">遊んだぶん（筐体）も、メルカリ・買取やプロモ・グッズに使ったぶんも、ここでまとめてメモできます。買取や売却で戻ってきたお金（回収）はマイナスで差し引けます。日付を変えれば、過去の日もあとから記録・修正できます。</p>
-      <div class="play-stats">
-        <div class="play-stat"><span>今日</span><b id="playToday">¥0</b><small id="playTodayPlays">0回</small></div>
-        <div class="play-stat"><span>今月</span><b id="playMonth">¥0</b><small id="playMonthPlays">0回</small></div>
-        <div class="play-stat"><span>累計</span><b id="playTotal">¥0</b><small id="playTotalPlays">0回</small></div>
-      </div>
-      <div class="play-break" id="playBreak"></div>
-      <div class="play-date" id="playDateRow">
-        <label for="playDate">記録する日</label>
-        <input type="date" id="playDate">
-        <div class="play-date-sub" id="playDateSub" hidden>
-          <span class="note" id="playDateNote"></span>
-          <button class="chip" id="playDateToday" type="button">今日に戻す</button>
-        </div>
-      </div>
-      <div class="play-cats" id="playCats" role="group" aria-label="記録する区分">
-        <button class="chip" type="button" data-play-cat="arcade" aria-pressed="true">🎮 筐体プレイ</button>
-        <button class="chip" type="button" data-play-cat="mercari" aria-pressed="false">🛒 メルカリ・買取</button>
-        <button class="chip" type="button" data-play-cat="goods" aria-pressed="false">🎁 プロモ・グッズ</button>
-      </div>
-      <div class="play-pane" id="playPaneArcade">
-        <div class="play-quick">
-          <button class="btn sm" id="playPlus1">＋1回（100円）</button>
-          <button class="btn ghost sm" id="playPlus5">＋5回（500円）</button>
-        </div>
-        <div class="play-mini">
-          <button class="chip" id="playPlus100">＋100円</button>
-          <button class="chip" id="playMinus1">−1回（100円）</button>
-          <button class="chip" id="playMinus100">−100円</button>
-        </div>
-        <div class="play-form">
-          <label for="playInPlays">回数<input type="number" id="playInPlays" min="0" step="1" inputmode="numeric" placeholder="0"></label>
-          <label for="playInYen">金額（円）<input type="number" id="playInYen" min="0" step="100" inputmode="numeric" placeholder="0"></label>
-          <button class="btn sm" id="playAdd">追加</button>
-        </div>
-        <p class="muted" style="margin:6px 0 0">100円で1回。まとめ買いは「5回・500円」のように手入力してね。</p>
-      </div>
-      <div class="play-pane" id="playPaneBuy" hidden>
-        <div class="play-buy-sign" id="playBuySign" role="group" aria-label="買ったか、売ったか">
-          <button class="chip" type="button" data-buy-sign="plus" aria-pressed="true">＋ 買った（支出）</button>
-          <button class="chip" type="button" data-buy-sign="minus" aria-pressed="false">− 売った・買取（回収）</button>
-        </div>
-        <div class="play-buy-form">
-          <label for="playBuyYen">金額（円）<input type="number" id="playBuyYen" step="1" inputmode="numeric" placeholder="0"></label>
-          <button class="btn sm" id="playBuyAdd" type="button">追加</button>
-          <label class="wide" for="playBuyMemo">ひとことメモ（任意）<input type="text" id="playBuyMemo" maxlength="60" placeholder="メモ（任意・例：カード名、グッズ名）" autocomplete="off"></label>
-        </div>
-        <p class="muted" style="margin:6px 0 0" id="playBuyHint">1円単位で入れられます。何に使ったかはメモに残すと、あとから見返せます。買取や売却でお金が戻ってきたときは「− 売った・買取（回収）」に切りかえると、合計から差し引かれます。</p>
-      </div>
-      <div class="sec-title" id="playRecentTitle">さいきんの記録</div>
-      <div class="play-days" id="playRecent"></div>
-      <button class="btn ghost sm play-more" id="playMore" type="button" hidden>もっと見る</button>
-      <div class="btn-row" style="margin-top:10px">
-        <button class="btn ghost sm" id="playExport">📄 JSONで書き出し</button>
-        <label class="btn ghost sm filepick" style="margin:0; padding:9px 11px; border-style:solid">📥 読み込む<input type="file" id="playImport" accept=".json,application/json"></label>
-        <button class="btn danger sm" id="playClear">ぜんぶ消す</button>
-      </div>
-    </div>
   </section>
 
   <!-- ================= NEWS ================= -->
@@ -3850,6 +3928,7 @@ function exportObject(){
     extraCards: state.extraCards,
     progress: PROG,
     play: {days:PLAY.days, buys:BUYS.items, updated:PLAY.updated},
+    rank: {types:RANK.types, idol:RANK.idol, updated:RANK.updated},
     shops: { pref: SHOPS.pref, city: SHOPS.city, list: SHOPS.list }
   };
 }
@@ -3918,6 +3997,7 @@ function applyImport(text){
     }
     if(obj.play && typeof obj.play==='object' && (obj.play.days || Array.isArray(obj.play.buys)))
       importPlayData(obj.play.days, Array.isArray(obj.play.buys) ? obj.play.buys : undefined, true);
+    if(obj.rank && typeof obj.rank==='object') adoptRank(obj.rank);
     if(obj.shops) importShops(obj.shops);
     rebuildAll(); buildFilters(); save(); refreshAll(); toast('所持データを読み込みました'); return true;
   }
@@ -3942,11 +4022,12 @@ function refreshAll(){
   renderHeader(); renderHome();
   if(!$('#view-cards').hidden) renderCards();
   if(!$('#view-coords').hidden) renderCoords();
-  if(!$('#view-idol').hidden) renderIdolView();
+  if(!$('#view-songs').hidden || !$('#view-mypage').hidden) renderIdolView();
   if(!$('#view-event').hidden) renderEventView();
   if(!$('#view-news').hidden) renderNewsView();
   if(!$('#view-myshot').hidden) renderShots();
   renderPlayMemo();
+  renderRankMemo();
   updateHomeMini();
   renderSaveInfo();
 }
@@ -3954,11 +4035,12 @@ function refreshAll(){
 /* ---------- events ---------- */
 function switchView(name){
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.view===name)));
-  ['home','cards','coords','idol','event','news','myshot','data'].forEach(v=>{ const el=$('#view-'+v); if(el) el.hidden = (v!==name); });
+  ['home','mypage','cards','coords','songs','event','news','myshot','data'].forEach(v=>{ const el=$('#view-'+v); if(el) el.hidden = (v!==name); });
   if(name==='home'){ renderHome(); updateHomeMini(); }
+  if(name==='mypage'){ renderPlayMemo(); renderRankMemo(); renderIdolView(); }
   if(name==='cards'){ renderCards(); }
   if(name==='coords') renderCoords();
-  if(name==='idol'){ renderIdolView(); }
+  if(name==='songs'){ renderIdolView(); }
   if(name==='event'){ renderEventView(); }
   if(name==='news') renderNewsView();
   if(name==='myshot') renderShots();
@@ -5059,6 +5141,183 @@ function idolStats(){
   IDOLS.forEach((d,i)=>{ if(idolOpen(i)) open++; });
   return {open, total:IDOLS.length};
 }
+
+/* ---------- 👤 マイページ：タイプ別ランク・レベルメモ ---------- */
+const RANK_KEY = 'aikatsu-encore-checker.rank.v1';
+const RANK_TYPES = [
+  {key:'cute', label:'キュート', css:'var(--cute)'},
+  {key:'cool', label:'クール',   css:'var(--cool)'},
+  {key:'sexy', label:'セクシー', css:'var(--sexy)'},
+  {key:'pop',  label:'ポップ',   css:'var(--pop)'}
+];
+/* 公式「もらえるマイキャラパーツいちらん」（1だん）のレベル達成パーツ */
+const RANK_PARTS = {
+  cute:[
+    {lv:2,  name:'スリムツインテール',       slot:'かみがた③'},
+    {lv:5,  name:'キラッキラレッド',         slot:'めのいろ①'},
+    {lv:10, name:'マロンオレンジ',           slot:'かみのいろ①'},
+    {lv:15, name:'カールミディアムメッシュ', slot:'かみがた③'},
+    {lv:20, name:'ミルキーローズ',           slot:'かみのいろ①'},
+    {lv:25, name:'ピンクグラス',             slot:'めのいろ②'},
+    {lv:30, name:'ミルクティーベージュ',     slot:'かみのいろ②'},
+    {lv:35, name:'ラブラブグリーン',         slot:'めのいろ②'},
+    {lv:40, name:'ゆるまきポニーテール',     slot:'かみがた③'}
+  ],
+  cool:[
+    {lv:2,  name:'パステルブルー',           slot:'かみのいろ②'},
+    {lv:5,  name:'ピュアショートメッシュ',   slot:'かみがた③'},
+    {lv:10, name:'ネオンイエロー',           slot:'めのいろ②'},
+    {lv:15, name:'きなりホワイト',           slot:'かみのいろ②'},
+    {lv:20, name:'ラムネブルー',             slot:'かみのいろ②'},
+    {lv:25, name:'おだんごヘア',             slot:'かみがた③'},
+    {lv:30, name:'ウィンググレー',           slot:'めのいろ②'},
+    {lv:35, name:'ロングサイドテール',       slot:'かみがた③'},
+    {lv:40, name:'ブルースフィア',           slot:'めのいろ②'}
+  ],
+  sexy:[
+    {lv:2,  name:'グレースフィア',           slot:'めのいろ②'},
+    {lv:5,  name:'キャンディベリー',         slot:'かみのいろ②'},
+    {lv:10, name:'ナチュラルロングツートン', slot:'かみがた③'},
+    {lv:15, name:'ネオンパープル',           slot:'めのいろ②'},
+    {lv:20, name:'フェミニンショート',       slot:'かみがた③'},
+    {lv:25, name:'ピュアパープル',           slot:'めのいろ②'},
+    {lv:30, name:'そとまきロングヘア',       slot:'かみがた③'},
+    {lv:35, name:'グレイテストブラック',     slot:'めのいろ②'},
+    {lv:40, name:'ブラックマジック',         slot:'めのいろ②'}
+  ],
+  pop:[
+    {lv:2,  name:'くるりんパーマショート',   slot:'かみがた③'},
+    {lv:5,  name:'キューブオレンジ',         slot:'めのいろ②'},
+    {lv:10, name:'レモンティーイエロー',     slot:'かみのいろ②'},
+    {lv:15, name:'ネコみみボブ',             slot:'かみがた③'},
+    {lv:20, name:'ラブラブライム',           slot:'めのいろ②'},
+    {lv:25, name:'オリーブアッシュ',         slot:'かみのいろ②'},
+    {lv:30, name:'ブルーキャット',           slot:'めのいろ②'},
+    {lv:35, name:'ぱっつんツインテールメッシュ', slot:'かみがた③'},
+    {lv:40, name:'キャラメルオレンジ',       slot:'かみのいろ②'}
+  ]
+};
+function blankRank(){
+  const types = {};
+  RANK_TYPES.forEach(t=>{ types[t.key] = {lv:0}; });
+  return {types, idol:{no:0, name:''}, updated:null};
+}
+function normRank(o){
+  const r = blankRank();
+  if(!o || typeof o !== 'object') return r;
+  RANK_TYPES.forEach(t=>{
+    const v = (o.types && o.types[t.key]) ? o.types[t.key] : null;
+    if(v) r.types[t.key].lv = Math.max(0, Math.min(99, Math.floor(Number(v.lv) || 0)));
+  });
+  if(o.idol){
+    r.idol.no = Math.max(0, Math.min(999, Math.floor(Number(o.idol.no) || 0)));
+    r.idol.name = String(o.idol.name || '').slice(0,24);
+  }
+  r.updated = o.updated || null;
+  return r;
+}
+function loadRank(){
+  try{ return normRank(JSON.parse(localStorage.getItem(RANK_KEY) || 'null')); }
+  catch(e){ return blankRank(); }
+}
+let RANK = loadRank();
+let rankWarned = false;
+function saveRank(){
+  RANK.updated = new Date().toISOString();
+  try{ localStorage.setItem(RANK_KEY, JSON.stringify(RANK)); }
+  catch(e){ if(!rankWarned){ rankWarned = true; toast('この環境では自動保存ができません。「データ」から書き出してね'); } }
+}
+function adoptRank(o){ RANK = normRank(o); saveRank(); renderRankMemo(true); }
+function rankNextInfo(key){
+  const lv = (RANK.types[key] ? RANK.types[key].lv : 0);
+  const parts = RANK_PARTS[key] || [];
+  const next = parts.find(p=> p.lv > lv) || null;
+  if(!next) return {next:null, pct:100};
+  const prev = parts.filter(p=> p.lv <= lv).pop() || null;
+  const from = prev ? prev.lv : 0;
+  return {next, pct: Math.max(0, Math.min(100, (lv - from) / Math.max(1, next.lv - from) * 100))};
+}
+function updateRankCard(key){
+  const cur = RANK.types[key] ? RANK.types[key].lv : 0;
+  const info = rankNextInfo(key);
+  const nx = document.querySelector('[data-rank-next="' + key + '"]');
+  if(nx){
+    nx.innerHTML = info.next
+      ? 'つぎは <b>Lv' + info.next.lv + '「' + esc(info.next.name) + '」</b><span class="rank-slot">' + esc(info.next.slot) + '</span>まで あと' + (info.next.lv - cur)
+      : '<span class="rank-done">1だんのパーツはぜんぶ解放ずみ</span>';
+  }
+  const bar = document.querySelector('[data-rank-bar="' + key + '"]');
+  if(bar) bar.style.width = info.pct.toFixed(1) + '%';
+  const inp = document.querySelector('[data-rank-lv="' + key + '"]');
+  if(inp && document.activeElement !== inp) inp.value = cur;
+  const list = document.querySelector('[data-rank-parts="' + key + '"]');
+  if(list){
+    list.querySelectorAll('li').forEach(li=>{ li.classList.toggle('done', Number(li.dataset.lv) <= cur); });
+  }
+}
+function renderRankMemo(rebuild){
+  const host = $('#rankGrid'); if(!host) return;
+  if(rebuild || !host.dataset.built){
+    host.innerHTML = RANK_TYPES.map(t=>{
+      const parts = RANK_PARTS[t.key] || [];
+      const items = parts.map(p=>'<li data-lv="' + p.lv + '"><span>Lv' + p.lv + '</span>' + esc(p.name) + '<small>' + esc(p.slot) + '</small></li>').join('');
+      return '<div class="rank-card" data-rtype="' + t.key + '" style="--tc:' + t.css + '">'
+        + '<div class="rank-card-h"><span class="rank-tw">' + t.label + '</span><span class="rank-lvtag">タイプレベル</span></div>'
+        + '<div class="rank-ctl">'
+        + '<button class="rank-step" type="button" data-rank="' + t.key + ':-1" aria-label="' + t.label + 'のレベルを1下げる">−1</button>'
+        + '<input class="rank-num" type="number" min="0" max="99" step="1" inputmode="numeric" data-rank-lv="' + t.key + '" value="' + RANK.types[t.key].lv + '" aria-label="' + t.label + 'のレベル">'
+        + '<button class="rank-step" type="button" data-rank="' + t.key + ':1" aria-label="' + t.label + 'のレベルを1上げる">＋1</button>'
+        + '</div>'
+        + '<div class="rank-bar"><i data-rank-bar="' + t.key + '"></i></div>'
+        + '<div class="rank-next" data-rank-next="' + t.key + '"></div>'
+        + '<details class="rank-parts"><summary>もらえるパーツ（' + parts.length + '）</summary><ul data-rank-parts="' + t.key + '">' + items + '</ul></details>'
+        + '</div>';
+    }).join('');
+    host.dataset.built = '1';
+  }
+  RANK_TYPES.forEach(t=> updateRankCard(t.key));
+  const no = $('#idolRankNo'), nm = $('#idolRankName');
+  if(no && document.activeElement !== no) no.value = RANK.idol.no;
+  if(nm && document.activeElement !== nm) nm.value = RANK.idol.name;
+}
+function bumpRank(key, delta){
+  if(!RANK.types[key]) return;
+  RANK.types[key].lv = Math.max(0, Math.min(99, RANK.types[key].lv + delta));
+  saveRank();
+  const inp = document.querySelector('[data-rank-lv="' + key + '"]');
+  if(inp) inp.value = RANK.types[key].lv;
+  updateRankCard(key);
+}
+function bumpIdolRank(delta){
+  RANK.idol.no = Math.max(0, Math.min(999, RANK.idol.no + delta));
+  saveRank();
+  const no = $('#idolRankNo'); if(no) no.value = RANK.idol.no;
+}
+document.addEventListener('click', (ev)=>{
+  const b = ev.target.closest('[data-rank]');
+  if(b){
+    const p = String(b.dataset.rank).split(':');
+    bumpRank(p[0], p[1] === '-1' ? -1 : 1);
+    return;
+  }
+  const ir = ev.target.closest('[data-idol-rank]');
+  if(ir) bumpIdolRank(ir.dataset.idolRank === '-1' ? -1 : 1);
+});
+document.addEventListener('input', (ev)=>{
+  const t = ev.target;
+  if(t.matches('[data-rank-lv]')){
+    const key = t.dataset.rankLv;
+    if(!RANK.types[key]) return;
+    RANK.types[key].lv = Math.max(0, Math.min(99, Math.floor(Number(t.value) || 0)));
+    saveRank(); updateRankCard(key);
+  } else if(t.id === 'idolRankNo'){
+    RANK.idol.no = Math.max(0, Math.min(999, Math.floor(Number(t.value) || 0)));
+    saveRank();
+  } else if(t.id === 'idolRankName'){
+    RANK.idol.name = String(t.value || '').slice(0,24);
+    saveRank();
+  }
+});
 
 /* ---------- 🎤 アイドル・楽曲・スタンプ ---------- */
 function renderSongList(){
@@ -6357,6 +6616,7 @@ renderNewsView();
 renderShots();
 initShots();
 renderPlayMemo();
+renderRankMemo();
 updateHomeMini();
 
 
