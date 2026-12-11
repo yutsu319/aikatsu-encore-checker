@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "アイカツ！アンコール カードマスタ（第1弾＋第2弾＋プロモ）",
-    "version": "2026-12-10",
+    "version": "2026-12-11",
     "sources": [
       "公式サイト カードリスト https://dcd.aikatsu.com/encore/cardlist/（第1弾=85枚／第2弾=79枚＋パラレル1枚／プロモーションカード=43枚）",
       "公式サイト 第2弾カードリスト https://dcd.aikatsu.com/encore/cardlist/?search=true&series=629002（第2弾の型番・レアリティ・タイプ・部位・ブランドは公式の検索条件で確認し、カード名・AP・コーデ・裏面の説明文は公式カード画像から作成）",
@@ -3673,7 +3673,7 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/EP-012_N.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/EP-012_N_b.webp",
-      "note": "「スターライト学園」オリジナルブルージャージでクールにダンスレッスンしちゃお☆"
+      "note": "「スターライト学園」オリジナルブルージャージでクールにダンスレッスンしちゃお★"
     },
     {
       "id": "EP-013_N",
