@@ -593,6 +593,7 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .idol-card.open{border-color:#f2c766; background:linear-gradient(180deg,#fffdf4,#fff); box-shadow:0 4px 14px rgba(227,170,43,.18)}
 .idol-av{width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg,#ffe9f3,#fff6df); overflow:hidden; border:2px solid #fff; box-shadow:0 2px 8px rgba(255,140,180,.28); flex:0 0 auto}
 .idol-av img{width:100%; height:100%; object-fit:cover; display:block}
+.idol-av-txt{display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:12.5px; font-weight:900; color:#d9638d; letter-spacing:-.5px; line-height:1.1; text-align:center}
 .idol-nm{font-size:13.5px; font-weight:900; display:flex; align-items:center; gap:5px; flex-wrap:wrap; line-height:1.3}
 .idol-school{font-size:9.5px; font-weight:800; color:var(--ink-2); background:#fff3f8; border:1px solid var(--line); border-radius:99px; padding:1px 6px}
 .idol-unlock{font-size:11px; color:var(--ink-2); margin-top:3px; line-height:1.45}
@@ -2375,14 +2376,14 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     </div>
 
     <div class="panel" id="idolPanel">
-      <h2><span class="ico">🎤</span>アイドル解放<span class="right" id="idolSum">0 / 11 人</span></h2>
+      <h2><span class="ico">🎤</span>アイドル解放<span class="right" id="idolSum">0 / 14 人</span></h2>
       <div class="sum-line"><span>アンコールライブの成功で増えていくよ</span><span id="idolPct">0%</span></div>
       <div class="bar gold"><i id="idolBarFill" style="width:0%"></i></div>
       <p class="muted" style="margin:8px 0 0">解放できたらチェック。メエ・パリン・たいむは「きかんげんていライブ」の指定3曲がぜんぶ成功すると解放（3曲そろうと自動で解放済みになります）。</p>
     </div>
 
     <div class="panel">
-      <h2><span class="ico">👤</span>登場アイドル（全11人）</h2>
+      <h2><span class="ico">👤</span>登場アイドル（全14人）</h2>
       <div class="idol-grid" id="idolGrid"></div>
       <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル</a>（2026-11-18 確認）</p>
     </div>
@@ -2544,7 +2545,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           4. データは自動保存。「データ」タブから書き出し・共有コード・読み込みができます。<br>
           5. 第2弾が出たら、カードの配列を足すだけでタブや集計が自動で増えます。<br>
           6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「所持枚数を表示するか」を選ぶ画面が出ます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
-          7. 「👤 マイページ」タブで、登場アイドル全11人の解放チェック（メエ・パリン・たいむは指定3曲ごと）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
+          7. 「👤 マイページ」タブで、登場アイドル全14人の解放チェック（メエ・パリン・たいむは指定3曲ごと、大地のの・白樺リサ・服部ユウは２弾の期間限定イベントのクリアで解放）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
           9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。念のためたまにJSONにバックアップしておくと安心だよ。<br>
           10. 「👗 コーデ」タブのいちばん上に「✨ 手持ちで組めるおすすめコーデ」。いま持っているカードだけで全身そろうコーデをAPの高い順に表示します。「🎯 高AP 3,000〜」でスコア狙い、「あと1枚」で足りない1枚を確認できます。<br>
@@ -2560,7 +2561,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
   <section class="view" id="view-songs" hidden>
     <div class="panel">
       <h2><span class="ico">🎵</span>あそべる楽曲（全11曲）<span class="right" id="songSum"></span></h2>
-      <p class="muted" style="margin:0 0 9px">曲ごとにプレイ済み・アンコール成功を記録できます。登場アイドル（全11人）の解放チェックは「👤 マイページ」にまとめました。</p>
+      <p class="muted" style="margin:0 0 9px">曲ごとにプレイ済み・アンコール成功を記録できます。登場アイドル（全14人）の解放チェックは「👤 マイページ」にまとめました。</p>
       <div class="btn-row" style="margin-bottom:2px"><button class="btn ghost sm" type="button" data-view="mypage" data-scroll="idolPanel">🎤 アイドル解放を見る ›</button></div>
       <div class="song-filter">
         <div class="chips" id="songTypeChips" role="group" aria-label="タイプで絞り込み"></div>
@@ -2571,8 +2572,15 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
         <span class="mode-badge">じゆうに＝じゆうにアイカツ！モード</span>
       </div>
       <div id="songList"></div>
-      <p class="muted" style="margin:9px 0 0">２弾からは「Signalize!」「Growing for a dream」「アイカツ！INVITATION」（テレビアニメ『アイカツ！』アンコール放送の新しいエンディングテーマ）などのステージが追加されます（<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">２弾特集♪・2026.12.14</a>）。この一覧は１弾の楽曲リストなので、２弾ぶんのタイプ・おすすめブランドは公式の楽曲リストに公開されてから追記します。</p>
+      <p class="muted" style="margin:9px 0 0">２弾からは「Signalize!」「Growing for a dream」「アイカツ！INVITATION」（テレビアニメ『アイカツ！』アンコール放送の新しいエンディングテーマ）などのステージが追加されます（<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">２弾特集♪・2026.12.15</a>）。この一覧は１弾の楽曲リストなので、２弾ぶんのタイプ・おすすめブランドは公式の楽曲リストに公開されてから追記します（２弾の期間限定イベント「Winter liveツアー」の曲は下のパネルにまとめました）。</p>
       <p class="muted" style="margin:9px 0 0">タイプ・おすすめブランドは、じゆうにアイカツ！モードの曲一覧（<a href="https://dcd-aikatsu.net/play/audition/" target="_blank" rel="noopener">DCDアイカツ！アンコールまとめ</a>）を 2026-11-19 に確認。楽曲リストの出典：<a href="https://dcd.aikatsu.com/encore/pdf/music-list.pdf" target="_blank" rel="noopener">公式サイト 楽曲リスト（PDF）</a></p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="ico">🎄</span>２弾の期間限定イベント曲（Winter liveツアー）</h2>
+      <p class="muted" style="margin:0 0 7px">２弾の期間限定イベント「クリスマス特別！Winter liveツアー」（2026/12/19〜2027/1/21）のイベントステージで遊べる曲です。上の１弾の楽曲リスト（全11曲）とは重複していません。ステージタイプ・おすすめブランドは、公式の楽曲リストに２弾ぶんが公開されてから追記します。</p>
+      <div id="winterSongs"></div>
+      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">公式サイト ２弾特集♪（2026.12.15）</a>／<a href="https://dcd.aikatsu.com/encore/pdf/mycharaparts.pdf?20261215" target="_blank" rel="noopener">もらえるマイキャラパーツいちらん（PDF・2026.12.15）</a></p>
     </div>
 
   </section>
@@ -2613,6 +2621,8 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     </div>
 
     <div class="panel" id="evTama1"></div>
+
+    <div class="panel" id="evWinter"></div>
 
     <div class="panel" id="evTama2"></div>
 
@@ -4783,7 +4793,7 @@ function diffDays(a,b){ return Math.round((b-a)/86400000); }
 const WD = ['日','月','火','水','木','金','土'];
 function fmtJP(s){ const d=parseISO(s); if(!d) return s; return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; }
 
-/* ---------- データ：登場アイドル（全11人） ---------- */
+/* ---------- データ：登場アイドル（全14人、うち大地のの・白樺リサ・服部ユウは２弾期間限定イベントで解放） ---------- */
 const IDOL_IMG = 'https://dcd.aikatsu.com/encore/images/idol/';
 const IDOLS = [
   {key:'ichigo', no:'001', name:'星宮 いちご', school:'スターライト学園', kind:'initial',
@@ -4821,7 +4831,17 @@ const IDOLS = [
   {key:'time', no:'011', name:'凛堂 たいむ', school:'アイカツアカデミー！', kind:'limited',
    desc:'一度決めたら止まらない、ストイックなアイドル！', unlock:'「きかんげんていライブ」で指定3曲のアンコールライブが成功するとあそべるよ。２弾からは じゆうにアイカツ！モードの「満開！エリオント」のアンコールライブを10回成功でもあそべるよ',
    songs:['満開！エリオント','SHINING LINE*'],
-   tasks:[{song:'アイドル活動！', diff:'かんたん'},{song:'Move on now!', diff:'ふつう'},{song:'満開！エリオント', diff:'むずかしい'}]}
+   tasks:[{song:'アイドル活動！', diff:'かんたん'},{song:'Move on now!', diff:'ふつう'},{song:'満開！エリオント', diff:'むずかしい'}]},
+  /* ２弾の期間限定イベント「クリスマス特別！Winter liveツアー」（公式 news/011・2026.12.15 確認）で解放 */
+  {key:'nono', name:'大地 のの', school:'アイカツアカデミー！', kind:'event', event:'winter',
+   unlock:'２弾の期間限定イベント「クリスマス特別！Winter liveツアー」（2026/12/19〜2027/1/21）のイベントステージをさいごまでクリアすると、じゆうにアイカツ！モードであそべるよ',
+   songs:['はろー！ Winter Love ♪','Let\'sアイカツ！','We wish you a merry Christmas AIKATSU!ver.']},
+  {key:'risa', name:'白樺 リサ', school:'アイカツアカデミー！', kind:'event', event:'winter',
+   unlock:'２弾の期間限定イベント「クリスマス特別！Winter liveツアー」（2026/12/19〜2027/1/21）のイベントステージをさいごまでクリアすると、じゆうにアイカツ！モードであそべるよ',
+   songs:['はろー！ Winter Love ♪','Passion flower','We wish you a merry Christmas AIKATSU!ver.']},
+  {key:'yuu', name:'服部 ユウ', school:'アイカツアカデミー！', kind:'event', event:'winter',
+   unlock:'２弾の期間限定イベント「クリスマス特別！Winter liveツアー」（2026/12/19〜2027/1/21）のイベントステージをさいごまでクリアすると、じゆうにアイカツ！モードであそべるよ',
+   songs:['はろー！ Winter Love ♪','MY SHOW TIME!','We wish you a merry Christmas AIKATSU!ver.']}
 ];
 
 /* ---------- データ：楽曲（全11曲） ---------- */
@@ -4848,6 +4868,29 @@ const SONGS = [
    unlock:[{who:'みえる', cond:'オールスターでアンコール成功'},{who:'メエ・パリン・たいむ', cond:'きかんげんてい（むずかしい）'},{who:'メエ・パリン・たいむ', cond:'２弾〜じゆうにでアンコール成功（３／５／１０回）'}]},
   {title:'Du-Du-Wa DO IT!!', type:'キュート', brand:'Dreamy Crown', idols:['あかり'], modes:['all','free'],
    unlock:[{who:'あかり', cond:'オールスターでアンコール成功'}]}
+];
+
+/* ---------- データ：２弾の期間限定イベント「クリスマス特別！Winter liveツアー」で遊べる曲 ----------
+   公式 news/011（2026.12.15）と mycharaparts.pdf?20261215 を 2026-12-15 に確認。
+   イベントステージは「ののちゃんとアイカツ！」「リサちゃんとアイカツ！」「ユウちゃんとアイカツ！」の3つで、
+   難易度ごとの初回クリア報酬（かんたん ★＝めのいろ／むずかしい ★★★＝かみのいろ／とてもむずかしい ★★★★★＝かみがた）は
+   パーツいちらんPDFの記載どおり。１弾の楽曲リスト（SONGS・全11曲）とは重複しません。 */
+const WINTER_SONGS = [
+  {title:'はろー！ Winter Love ♪', diff:'かんたん', stars:'★',
+   stages:['ののちゃんとアイカツ！','リサちゃんとアイカツ！','ユウちゃんとアイカツ！'],
+   parts:['マイキャラパーツ（めのいろ）グリーンクリスマス（のの）','（めのいろ）パープルフラワー（リサ）','（めのいろ）アクセントレッド（ユウ）']},
+  {title:"Let'sアイカツ！", diff:'むずかしい', stars:'★★★',
+   stages:['ののちゃんとアイカツ！'],
+   parts:['マイキャラパーツ（かみのいろ）チェリーブラウン（のの）']},
+  {title:'Passion flower', diff:'むずかしい', stars:'★★★',
+   stages:['リサちゃんとアイカツ！'],
+   parts:['マイキャラパーツ（かみのいろ）ヘーゼルブラウン（リサ）']},
+  {title:'MY SHOW TIME!', diff:'むずかしい', stars:'★★★',
+   stages:['ユウちゃんとアイカツ！'],
+   parts:['マイキャラパーツ（かみのいろ）グリーンドロップ（ユウ）']},
+  {title:'We wish you a merry Christmas AIKATSU!ver.', diff:'とてもむずかしい', stars:'★★★★★',
+   stages:['ののちゃんとアイカツ！','リサちゃんとアイカツ！','ユウちゃんとアイカツ！'],
+   parts:['マイキャラパーツ（かみがた）ハイトップブレイド（のの）','（かみがた）ゆるふわハーフアップ（リサ）','（かみがた）カジュアルショート（ユウ）']}
 ];
 
 /* ---------- データ：楽曲のタイプ・ブランド表示 ---------- */
@@ -4946,6 +4989,19 @@ const STAMPS = [
    start / end（end が無い期間ものは endNote に「１弾稼働終了まで」など）
    新しい情報が出たら、この配列に1件足すだけで表示・並び・「あと何日」が自動で更新されます。 */
 const SCHEDULE = [
+  {id:'winter_live', kind:'period', cat:'ゲーム', title:'クリスマス特別！Winter liveツアー', start:'2026-12-19', end:'2027-01-21',
+   sub:'２弾の期間限定イベント／イベントステージをさいごまでクリアで大地のの・白樺リサ・服部ユウが じゆうにアイカツ！モードで解放',
+   detail:'２弾の期間限定イベント。開催期間は2026年12月19日(土)〜2027年1月21日(木)で、イベントステージは「ののちゃんとアイカツ！」「リサちゃんとアイカツ！」「ユウちゃんとアイカツ！」の3つからえらべるよ。ステージをさいごまでクリアすると、ののちゃん（大地のの）・リサちゃん（白樺リサ）・ユウちゃん（服部ユウ）と じゆうにアイカツ！モードでアイカツ！できるようになるよ。各ステージの初回クリアでも難易度ごとにマイキャラパーツがもらえるよ（かんたん★＝めのいろ、むずかしい★★★＝かみのいろ、とてもむずかしい★★★★★＝かみがた。ののちゃん＝グリーンクリスマス／チェリーブラウン／ハイトップブレイド、リサちゃん＝パープルフラワー／ヘーゼルブラウン／ゆるふわハーフアップ、ユウちゃん＝アクセントレッド／グリーンドロップ／カジュアルショート）。プレゼントの受け取りにはアイカツパスが必要だよ。',
+   evAnchor:'evWinter',
+   url:'https://dcd.aikatsu.com/encore/news/011.php'},
+  {id:'tokushu2_1215', kind:'notice', cat:'ゲーム', title:'アイカツ！アンコール ２弾特集♪を更新！', start:'2026-12-15',
+   sub:'２弾の期間限定イベントに「クリスマス特別！Winter liveツアー」（12/19〜2027/1/21）が追加',
+   detail:'２弾特集♪が更新され、２弾の期間限定イベントとして「クリスマス特別！Winter liveツアー」が掲載されたよ。開催期間は2026年12月19日(土)〜2027年1月21日(木)で、イベントステージをさいごまでクリアすると、ののちゃん（大地のの）・リサちゃん（白樺リサ）・ユウちゃん（服部ユウ）と じゆうにアイカツ！モードでアイカツ！できるようになるよ。同じページで、たまごっちコラボの期間限定イベント第1弾「めざせ！にゅーたまごっち星No.1アイドル！」・第2弾「まだまだ♪たまごっちフェスティバル！」と、２弾アイカツ！スタンプの紹介も見られるよ。',
+   url:'https://dcd.aikatsu.com/encore/news/011.php'},
+  {id:'parts_1215', kind:'notice', cat:'ゲーム', title:'マイキャラパーツいちらんを更新♪', start:'2026-12-15',
+   sub:'２弾の期間限定イベントで手に入るマイキャラパーツを追加（Winter liveツアーの3ステージ報酬など）',
+   detail:'もらえるマイキャラパーツの一覧（PDF）が２弾の内容に更新されたよ。「クリスマス特別！Winter liveツアー」のイベントステージ初回クリア報酬として、かんたん★＝めのいろ（ののちゃん グリーンクリスマス／リサちゃん パープルフラワー／ユウちゃん アクセントレッド）、むずかしい★★★＝かみのいろ（ののちゃん チェリーブラウン／リサちゃん ヘーゼルブラウン／ユウちゃん グリーンドロップ）、とてもむずかしい★★★★★＝かみがた（ののちゃん ハイトップブレイド／リサちゃん ゆるふわハーフアップ／ユウちゃん カジュアルショート）が追加されているよ。ほかにたまごっちコラボイベント第1・2弾のポイント報酬・クリア報酬と、２弾のコラボスタンプのパーツ、レベル達成でもらえるパーツもまとめて見られるよ。',
+   url:'https://dcd.aikatsu.com/encore/pdf/mycharaparts.pdf?20261215'},
   {id:'tama_ev1', kind:'period', cat:'ゲーム', title:'めざせ！にゅーたまごっち星No.1アイドル！', start:'2026-12-19', endNote:'２弾稼働終了まで',
    sub:'たまごっちパラダイス コラボ期間限定イベント第1弾／ポイント報酬＋アンコールステージ初回クリア報酬',
    detail:'たまごっちパラダイスとのコラボ期間限定イベント第1弾。開催期間は2026年12月19日(土)〜２弾稼働終了までで、コラボデザインげんていのイベントステージ3つ（「アイカツ！INVITATION」「AIKATSU！×AIKATSU！」「Angel Snow」）からえらべるよ。ためた合計ポイントごとのプレゼントは20pt＝マイキャラパーツ（めのいろ）ネオンピンク、50pt＝アイドルプレート「りくのたまアイドル」、300pt＝アンコールアピール「パラダイスターン」、750pt＝アンコールアピール「パラダイスハッピー」、1000pt＝マイキャラパーツ（かみのいろ）ピンクブラウンなど全10段階（1000pt以降は100ptごとにアイドルランクけいけんち＋100）。各ステージの初回クリアでも、かんたん・むずかしい・とてもむずかしいの難易度ごとにコラボマイキャラパーツ・アイドルプレートがもらえるよ。プレゼントの受け取りにはアイカツパスが必要（プレゼントは1度のみ）。',
@@ -5180,10 +5236,12 @@ const NEWIDOL = { key:'newidol', name:'新登場アイドルとアイカツ！',
   period:'2026/11/12（木）〜 １弾稼働終了まで',
   idols:['真未夢 メエ','和央 パリン','凛堂 たいむ'] };
 
-/* ---------- データ：たまごっちパラダイス コラボ期間限定イベント（公式 news/022・023を 2026-12-14 に確認） ----------
+/* ---------- データ：２弾の期間限定イベント（公式 news/022・023・011を 2026-12-14・15 に確認） ----------
+   たまごっちパラダイス コラボの第1・2弾（ポイント報酬10段階＋初回クリア報酬）と、
+   「クリスマス特別！Winter liveツアー」（ポイント報酬なし・初回クリア報酬とアイドル解放だけ）。
    ステージの並びは公式ニュースのスライド（slide_head_01〜03）と同じ順で、
    初回クリア報酬のグループ（stage_01〜09）もその順に対応しています。 */
-const TAMA_EVENTS = [
+const LIMITED_EVENTS = [
   { key:'tama1', id:'evTama1', name:'めざせ！にゅーたまごっち星No.1アイドル！',
     start:'2026-12-19', period:'2026/12/19（土）〜 ２弾稼働終了まで',
     url:'https://dcd.aikatsu.com/encore/news/022.php',
@@ -5243,6 +5301,25 @@ const TAMA_EVENTS = [
         {diff:'かんたん', stars:'★', kind:'マイキャラパーツ', part:'めのいろ', name:'グリーングラス（くちぱっちペイントつき）'},
         {diff:'むずかしい', stars:'★★★', kind:'マイキャラパーツ', part:'かみがた', name:'スウィートウェーブ'},
         {diff:'とてもむずかしい', stars:'★★★★★', kind:'アイドルプレート', name:'くちぱっちとたまとも！'}]}
+    ]},
+  { key:'winter', id:'evWinter', name:'クリスマス特別！Winter liveツアー', ico:'🎄',
+    start:'2026-12-19', period:'2026/12/19（土）〜 2027/1/21（木）',
+    url:'https://dcd.aikatsu.com/encore/news/011.php',
+    lead:'２弾の期間限定イベント。イベントステージ3つ（「ののちゃんとアイカツ！」「リサちゃんとアイカツ！」「ユウちゃんとアイカツ！」）からえらべて、ステージをさいごまでクリアすると、ののちゃん（大地のの）・リサちゃん（白樺リサ）・ユウちゃん（服部ユウ）と じゆうにアイカツ！モードでアイカツ！できるようになります。各ステージの初回クリアで、難易度ごとにマイキャラパーツがもらえます（ポイント報酬はありません）。',
+    unlockIdols:['大地 のの','白樺 リサ','服部 ユウ'],
+    stages:[
+      {name:'ののちゃんとアイカツ！', clears:[
+        {diff:'かんたん', stars:'★', kind:'マイキャラパーツ', part:'めのいろ', name:'グリーンクリスマス'},
+        {diff:'むずかしい', stars:'★★★', kind:'マイキャラパーツ', part:'かみのいろ', name:'チェリーブラウン'},
+        {diff:'とてもむずかしい', stars:'★★★★★', kind:'マイキャラパーツ', part:'かみがた', name:'ハイトップブレイド'}]},
+      {name:'リサちゃんとアイカツ！', clears:[
+        {diff:'かんたん', stars:'★', kind:'マイキャラパーツ', part:'めのいろ', name:'パープルフラワー'},
+        {diff:'むずかしい', stars:'★★★', kind:'マイキャラパーツ', part:'かみのいろ', name:'ヘーゼルブラウン'},
+        {diff:'とてもむずかしい', stars:'★★★★★', kind:'マイキャラパーツ', part:'かみがた', name:'ゆるふわハーフアップ'}]},
+      {name:'ユウちゃんとアイカツ！', clears:[
+        {diff:'かんたん', stars:'★', kind:'マイキャラパーツ', part:'めのいろ', name:'アクセントレッド'},
+        {diff:'むずかしい', stars:'★★★', kind:'マイキャラパーツ', part:'かみのいろ', name:'グリーンドロップ'},
+        {diff:'とてもむずかしい', stars:'★★★★★', kind:'マイキャラパーツ', part:'かみがた', name:'カジュアルショート'}]}
     ]}
 ];
 function evKindLabel(r){ return r.part ? `${r.kind}（${r.part}）` : r.kind; }
@@ -5250,7 +5327,8 @@ function evKindLabel(r){ return r.part ? `${r.kind}（${r.part}）` : r.kind; }
 /* ---------- 進捗（アイドル・楽曲・スタンプ・イベント）の保存 ---------- */
 const PROG_KEY = 'aikatsu-encore-checker.progress.v1';
 function blankEventProg(){ return { hajimaru:{ points:0, got:{}, clears:{} }, newidol:{ done:false },
-  tama1:{ points:0, got:{}, clears:{} }, tama2:{ points:0, got:{}, clears:{} } }; }
+  tama1:{ points:0, got:{}, clears:{} }, tama2:{ points:0, got:{}, clears:{} },
+  winter:{ points:0, got:{}, clears:{} } }; }
 function normEventProg(o){
   const d = blankEventProg();
   if(!o || typeof o !== 'object') return d;
@@ -5260,7 +5338,7 @@ function normEventProg(o){
   d.hajimaru.got = (h.got && typeof h.got === 'object') ? Object.assign({}, h.got) : {};
   d.hajimaru.clears = (h.clears && typeof h.clears === 'object') ? Object.assign({}, h.clears) : {};
   d.newidol.done = !!(o.newidol && o.newidol.done);
-  ['tama1','tama2'].forEach(k=>{
+  ['tama1','tama2','winter'].forEach(k=>{
     const s = (o[k] && typeof o[k] === 'object') ? o[k] : {};
     d[k].points = Math.max(0, Math.min(99999, Math.floor(Number(s.points) || 0)));
     d[k].got = (s.got && typeof s.got === 'object') ? Object.assign({}, s.got) : {};
@@ -5525,6 +5603,20 @@ function renderSongList(){
   }).join('');
 }
 
+function renderWinterSongs(){
+  const host = $('#winterSongs'); if(!host) return;
+  host.innerHTML = WINTER_SONGS.map(s=>`
+    <div class="song-row">
+      <div class="song-main" style="cursor:default">
+        <div class="song-title">${esc(s.title)}</div>
+        <div class="song-tags"><span class="tag">${esc(s.diff)} ${esc(s.stars)}</span><span class="brand-badge brand-none">タイプ未公開</span></div>
+        <div class="idol-songs">${s.stages.map(n=>`<span class="song-chip">🎵 ${esc(n)}</span>`).join('')}</div>
+        <div class="idol-unlock" style="margin-top:4px">初回クリア報酬：${s.parts.map(p=>esc(p)).join('／')}</div>
+      </div>
+    </div>`).join('')
+    + `<p class="muted" style="margin:8px 0 0; line-height:1.65">3ステージをさいごまでクリアすると、ののちゃん・リサちゃん・ユウちゃんと じゆうにアイカツ！モードでアイカツ！できます。進み具合のチェックは 🎀 イベントタブの「クリスマス特別！Winter liveツアー」へ。</p>`;
+}
+
 function renderIdolView(){
   const st = idolStats();
   const pct = st.total ? st.open / st.total * 100 : 0;
@@ -5540,9 +5632,12 @@ function renderIdolView(){
       ? `<div class="check tasks">${d.tasks.map((t,j)=>
           `<label><input type="checkbox" data-idol-task="${i}:${j}" ${tasks[j]?'checked':''}>${esc(t.song)}（${esc(t.diff)}）</label>`).join('')}</div>
          <div style="margin-top:5px"><span class="dday ${open?'':'soon'}">${open?'解放済み':'3曲すべて成功で解放'}</span></div>`
-      : `<label class="check"><input type="checkbox" data-idol-open="${i}" ${open?'checked':''}>解放済み</label>`;
+      : (d.kind === 'event'
+        ? `<label class="check"><input type="checkbox" data-idol-open="${i}" ${open?'checked':''}>解放済み</label>
+           <div style="margin-top:5px"><button class="btn ghost sm" type="button" data-view="event" data-scroll="${d.event==='winter'?'evWinter':'evStamps'}">🎄 イベントのクリア状況を見る ›</button></div>`
+        : `<label class="check"><input type="checkbox" data-idol-open="${i}" ${open?'checked':''}>解放済み</label>`);
     return `<div class="idol-card ${open?'open':''}">
-      <div class="idol-av"><img src="${IDOL_IMG}thumb_001_${d.no}.png" alt="${esc(d.name)}" loading="lazy"></div>
+      <div class="idol-av">${d.no ? `<img src="${IDOL_IMG}thumb_001_${d.no}.png" alt="${esc(d.name)}" loading="lazy">` : `<span class="idol-av-txt" aria-hidden="true">${esc(d.name.replace(/\s/g,'').slice(-2))}</span>`}</div>
       <div>
         <div class="idol-nm">${esc(d.name)}<span class="idol-school">${esc(d.school)}</span></div>
         <div class="idol-unlock">${esc(d.unlock)}</div>
@@ -5554,12 +5649,13 @@ function renderIdolView(){
 
   $('#songList').innerHTML = '';
   renderSongList();
+  renderWinterSongs();
 
 }
 
 /* ---------- 🎀 イベント（期間限定イベント・スタンプ） ---------- */
 function evProg(){ if(!PROG.event) PROG.event = blankEventProg(); return PROG.event; }
-/* イベントごとの進捗（はじまるよ＝hajimaru、たまごっちコラボ第1／2弾＝tama1／tama2） */
+/* イベントごとの進捗（はじまるよ＝hajimaru、新登場アイドル＝newidol、たまごっちコラボ第1／2弾＝tama1／tama2、Winter liveツアー＝winter） */
 function evProgOf(key){
   const p = evProg();
   if(!p[key] || typeof p[key] !== 'object') p[key] = { points:0, got:{}, clears:{} };
@@ -5595,9 +5691,11 @@ function evItems(){
     {key:'tamagotchi2', name:'たまごっちコラボスタンプ（２弾）', start:'2026-12-17', period:'2026/12/17（木）〜 ２弾稼働終了まで',
      anchor:'evStamps', prog:()=>stampCount('tamagotchi2')+'/10マス'},
     {key:'tama1', name:'めざせ！にゅーたまごっち星No.1アイドル！', start:'2026-12-19', period:'2026/12/19（土）〜 ２弾稼働終了まで',
-     anchor:'evTama1', prog:()=>`報酬${tamaDone('tama1')}/10・クリア${tamaClear('tama1')}/9`},
+     anchor:'evTama1', prog:()=>`報酬${evDoneCount('tama1')}/10・クリア${evClearCount('tama1')}/9`},
+    {key:'winter', name:'クリスマス特別！Winter liveツアー', start:'2026-12-19', period:'2026/12/19（土）〜 2027/1/21（木）',
+     anchor:'evWinter', prog:()=>`クリア${evClearCount('winter')}/9`},
     {key:'tama2', name:'まだまだ♪たまごっちフェスティバル！', start:'2027-01-08', period:'2027/1/8（金）〜 ２弾稼働終了まで',
-     anchor:'evTama2', prog:()=>`報酬${tamaDone('tama2')}/10・クリア${tamaClear('tama2')}/9`}
+     anchor:'evTama2', prog:()=>`報酬${evDoneCount('tama2')}/10・クリア${evClearCount('tama2')}/9`}
   ].sort((a,b)=> a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
 }
 function renderEvQuick(){
@@ -5658,77 +5756,90 @@ function renderNewIdol(){
   $('#niStatus').innerHTML = `<span class="dday ${lab.cls}">${lab.text}</span>`;
   $('#niDone').checked = !!evProg().newidol.done;
 }
-/* たまごっちコラボの期間限定イベント（ポイント報酬＋初回クリア報酬） */
-function tamaPts(key){ return Math.max(0, Math.floor(Number(evProgOf(key).points) || 0)); }
-function tamaDone(key){
-  const ev = TAMA_EVENTS.find(x=>x.key===key); if(!ev) return 0;
-  const p = tamaPts(key);
+/* ２弾の期間限定イベント（LIMITED_EVENTS）の共通描画：たまごっちコラボ＝ポイント報酬＋初回クリア報酬、Winter liveツアー＝初回クリア報酬＋アイドル解放 */
+function evPts(key){ return Math.max(0, Math.floor(Number(evProgOf(key).points) || 0)); }
+function evDoneCount(key){
+  const ev = LIMITED_EVENTS.find(x=>x.key===key); if(!ev || !ev.points) return 0;
+  const p = evPts(key);
   return ev.points.filter(r=> p >= r.pt).length;
 }
-function tamaClear(key){
-  const ev = TAMA_EVENTS.find(x=>x.key===key); if(!ev) return 0;
+function evClearCount(key){
+  const ev = LIMITED_EVENTS.find(x=>x.key===key); if(!ev) return 0;
   const c = evProgOf(key).clears;
   return ev.stages.reduce((n,s,si)=> n + s.clears.filter((_,ci)=> !!c[si + ':' + ci]).length, 0);
 }
-function renderTamaEvent(ev){
+function renderLimitedEvent(ev){
   const host = document.getElementById(ev.id); if(!host) return;
   if(!host.dataset.built){
-    host.innerHTML = `<h2><span class="ico">🥚</span>${esc(ev.name)}<span class="right"><span class="dday" data-tama-status></span></span></h2>
+    /* ポイント報酬があるイベント（たまごっちコラボ）だけ、ポイントの入力と報酬のはしごを出す */
+    const ptHtml = ev.points ? `<div class="sec-title">💮 ポイント報酬<span class="ev-sum" data-ev-ptgot></span></div>
+      <div class="ev-pt">
+        <label>いまの累計ポイント<input type="number" data-ev-pt min="0" max="99999" step="10" inputmode="numeric" placeholder="0" aria-label="${esc(ev.name)}の累計ポイント"></label>
+        <div class="ev-pt-btns">
+          <button class="chip" type="button" data-ev-add="10">＋10</button>
+          <button class="chip" type="button" data-ev-add="100">＋100</button>
+          <button class="chip" type="button" data-ev-add="-100">−100</button>
+        </div>
+      </div>
+      <div class="bar gold"><i data-ev-bar style="width:0%"></i></div>
+      <p class="ev-next" data-ev-next></p>
+      <div class="ev-rows" data-ev-ladder></div>
+      <p class="ev-note-q" data-ev-gotnote></p>` : '';
+    /* クリアで解放されるアイドルがいるイベント（Winter liveツアー）だけ、名前と解放の進み具合を出す */
+    const idolHtml = ev.unlockIdols ? `<div class="sec-title">🌟 クリアで じゆうにアイカツ！モードに追加</div>
+      <div class="ev-chips">${ev.unlockIdols.map(n=>`<span class="song-chip">${esc(n)}</span>`).join('')}</div>
+      <p class="ev-note-q" data-ev-idalnote></p>` : '';
+    host.innerHTML = `<h2><span class="ico">${esc(ev.ico || '🥚')}</span>${esc(ev.name)}<span class="right"><span class="dday" data-ev-status></span></span></h2>
       <p class="ev-period">📅 ${esc(ev.period)}</p>
       <p class="muted" style="margin:0 0 6px">${esc(ev.lead)}</p>
       <p class="ev-note-q">プレゼントの受け取りにはアイカツパスが必要です（プレゼントは1度のみ）。</p>
-      <div class="sec-title">💮 ポイント報酬<span class="ev-sum" data-tama-ptgot></span></div>
-      <div class="ev-pt">
-        <label>いまの累計ポイント<input type="number" data-tama-pt min="0" max="99999" step="10" inputmode="numeric" placeholder="0" aria-label="${esc(ev.name)}の累計ポイント"></label>
-        <div class="ev-pt-btns">
-          <button class="chip" type="button" data-tama-add="10">＋10</button>
-          <button class="chip" type="button" data-tama-add="100">＋100</button>
-          <button class="chip" type="button" data-tama-add="-100">−100</button>
-        </div>
-      </div>
-      <div class="bar gold"><i data-tama-bar style="width:0%"></i></div>
-      <p class="ev-next" data-tama-next></p>
-      <div class="ev-rows" data-tama-ladder></div>
-      <p class="ev-note-q" data-tama-gotnote></p>
-      <div class="sec-title">🏆 アンコールステージ初回クリア<span class="ev-sum" data-tama-clsum></span></div>
-      <div class="bar"><i data-tama-clbar style="width:0%"></i></div>
-      <div class="ev-stages" data-tama-stages style="margin-top:8px"></div>
+      ${ptHtml}
+      ${idolHtml}
+      <div class="sec-title">🏆 アンコールステージ初回クリア<span class="ev-sum" data-ev-clsum></span></div>
+      <div class="bar"><i data-ev-clbar style="width:0%"></i></div>
+      <div class="ev-stages" data-ev-stages style="margin-top:8px"></div>
       <p class="muted" style="margin:9px 0 0; line-height:1.6">むずかしいステージほど、いいパーツ・プレートがもらえます。出典：<a href="${esc(ev.url)}" target="_blank" rel="noopener">公式サイト「${esc(ev.name)}」</a></p>`;
     host.dataset.built = '1';
   }
   const lab = evDayLabel(ev.start);
-  host.querySelector('[data-tama-status]').className = 'dday ' + lab.cls;
-  host.querySelector('[data-tama-status]').textContent = lab.text;
+  host.querySelector('[data-ev-status]').className = 'dday ' + lab.cls;
+  host.querySelector('[data-ev-status]').textContent = lab.text;
   const pr = evProgOf(ev.key);
-  const pts = tamaPts(ev.key);
-  const inp = host.querySelector('[data-tama-pt]');
-  if(inp && document.activeElement !== inp) inp.value = pts ? String(pts) : '';
-  host.querySelector('[data-tama-bar]').style.width = Math.min(100, pts / 1000 * 100).toFixed(1) + '%';
-  host.querySelector('[data-tama-ptgot]').textContent = `達成 ${tamaDone(ev.key)} / ${ev.points.length}`;
-  const next = ev.points.find(r=> r.pt > pts);
-  host.querySelector('[data-tama-next]').innerHTML = next
-    ? `いま <b>${pts}pt</b> ／ つぎは <b>${next.pt}pt</b>：${esc(next.name)}（あと ${next.pt - pts}pt）`
-    : `いま <b>${pts}pt</b> ／ 全${ev.points.length}段階クリア！1,000pt以降は100ptごとに「アイドルランクけいけんち＋100」`;
-  host.querySelector('[data-tama-ladder]').innerHTML = ev.points.map((r,i)=>{
-    const on = pts >= r.pt, got = !!pr.got[i];
-    const tail = on ? '' : `・あと${r.pt - pts}pt`;
-    return `<button type="button" class="ev-row${on?' on':' locked'}" data-tama-get="${i}" aria-pressed="${got?'true':'false'}" aria-label="${esc(r.pt+'pt '+evKindLabel(r)+' '+r.name+(got?'（受け取り済み）':''))}">
-      <span class="pt">${r.pt}<i>pt</i></span>
-      <span class="bd"><span class="nm">${esc(r.name)}</span><span class="kd">${esc(evKindLabel(r))}${esc(tail)}</span></span>
-      <span class="ck">${got?'✓':''}</span>
-    </button>`;
-  }).join('');
-  host.querySelector('[data-tama-gotnote]').textContent = `受け取り済み ${ev.points.filter((_,i)=> !!pr.got[i]).length} / ${ev.points.length} ・ 行をタップで受け取りチェック`;
-  const total = ev.stages.length * 3, cl = tamaClear(ev.key);
-  host.querySelector('[data-tama-clsum]').textContent = `${cl} / ${total}`;
-  host.querySelector('[data-tama-clbar]').style.width = (cl / total * 100).toFixed(1) + '%';
-  host.querySelector('[data-tama-stages]').innerHTML = ev.stages.map((s,si)=>{
+  if(ev.points){
+    const pts = evPts(ev.key);
+    const inp = host.querySelector('[data-ev-pt]');
+    if(inp && document.activeElement !== inp) inp.value = pts ? String(pts) : '';
+    host.querySelector('[data-ev-bar]').style.width = Math.min(100, pts / 1000 * 100).toFixed(1) + '%';
+    host.querySelector('[data-ev-ptgot]').textContent = `達成 ${evDoneCount(ev.key)} / ${ev.points.length}`;
+    const next = ev.points.find(r=> r.pt > pts);
+    host.querySelector('[data-ev-next]').innerHTML = next
+      ? `いま <b>${pts}pt</b> ／ つぎは <b>${next.pt}pt</b>：${esc(next.name)}（あと ${next.pt - pts}pt）`
+      : `いま <b>${pts}pt</b> ／ 全${ev.points.length}段階クリア！1,000pt以降は100ptごとに「アイドルランクけいけんち＋100」`;
+    host.querySelector('[data-ev-ladder]').innerHTML = ev.points.map((r,i)=>{
+      const on = pts >= r.pt, got = !!pr.got[i];
+      const tail = on ? '' : `・あと${r.pt - pts}pt`;
+      return `<button type="button" class="ev-row${on?' on':' locked'}" data-ev-get="${i}" aria-pressed="${got?'true':'false'}" aria-label="${esc(r.pt+'pt '+evKindLabel(r)+' '+r.name+(got?'（受け取り済み）':''))}">
+        <span class="pt">${r.pt}<i>pt</i></span>
+        <span class="bd"><span class="nm">${esc(r.name)}</span><span class="kd">${esc(evKindLabel(r))}${esc(tail)}</span></span>
+        <span class="ck">${got?'✓':''}</span>
+      </button>`;
+    }).join('');
+    host.querySelector('[data-ev-gotnote]').textContent = `受け取り済み ${ev.points.filter((_,i)=> !!pr.got[i]).length} / ${ev.points.length} ・ 行をタップで受け取りチェック`;
+  }
+  const total = ev.stages.length * 3, cl = evClearCount(ev.key);
+  host.querySelector('[data-ev-clsum]').textContent = `${cl} / ${total}`;
+  host.querySelector('[data-ev-clbar]').style.width = (cl / total * 100).toFixed(1) + '%';
+  const note = host.querySelector('[data-ev-idalnote]');
+  if(note) note.textContent = cl >= total
+    ? `さいごまでクリア！${ev.unlockIdols.join('・')}と じゆうにアイカツ！モードであそべます`
+    : `あと ${total - cl} マス（3ステージの★・★★★・★★★★★をぜんぶ）で${ev.unlockIdols.length}人と じゆうにアイカツ！モードであそべます`;
+  host.querySelector('[data-ev-stages]').innerHTML = ev.stages.map((s,si)=>{
     const done = s.clears.filter((_,ci)=> !!pr.clears[si + ':' + ci]).length;
     return `<div class="ev-stage">
       <div class="ev-stage-h"><b>${esc(s.name)}</b><span class="ev-sum">${done} / 3</span></div>
       ${s.clears.map((c,ci)=>{
         const on = !!pr.clears[si + ':' + ci];
-        return `<button type="button" class="ev-clear${on?' on':''}" data-tama-clear="${si}:${ci}" aria-pressed="${on?'true':'false'}" aria-label="${esc(s.name+' '+c.diff+' '+c.stars+' '+evKindLabel(c)+' '+c.name)}">
+        return `<button type="button" class="ev-clear${on?' on':''}" data-ev-clear="${si}:${ci}" aria-pressed="${on?'true':'false'}" aria-label="${esc(s.name+' '+c.diff+' '+c.stars+' '+evKindLabel(c)+' '+c.name)}">
           <span class="stars">${c.stars}</span>
           <span class="bd"><span class="nm">${esc(c.name)}</span><span class="kd">${esc(c.diff)}・${esc(evKindLabel(c))}</span></span>
           <span class="ck">${on?'✓':''}</span>
@@ -5737,11 +5848,12 @@ function renderTamaEvent(ev){
     </div>`;
   }).join('');
 }
-function renderTamaEvents(){ TAMA_EVENTS.forEach(renderTamaEvent); }
-function setTamaPoints(ev, v){
+
+function renderLimitedEvents(){ LIMITED_EVENTS.forEach(renderLimitedEvent); }
+function setEvPoints(ev, v){
   const n = Math.max(0, Math.min(99999, Math.floor(Number(v) || 0)));
   evProgOf(ev.key).points = n; saveProg();
-  renderTamaEvent(ev); renderEvQuick();
+  renderLimitedEvent(ev); renderEvQuick();
 }
 function renderStamps(){
   let done = 0;
@@ -5764,7 +5876,7 @@ function renderStamps(){
 function renderEventView(){
   const t = todayDate();
   const now = $('#evNow'); if(now) now.textContent = `${t.getMonth()+1}/${t.getDate()}(${WD[t.getDay()]}) 時点`;
-  renderEvQuick(); renderHajimaru(); renderNewIdol(); renderTamaEvents(); renderStamps(); renderPlayMemo();
+  renderEvQuick(); renderHajimaru(); renderNewIdol(); renderLimitedEvents(); renderStamps(); renderPlayMemo();
 }
 function setHjPoints(v){
   const n = Math.max(0, Math.min(99999, Math.floor(Number(v) || 0)));
@@ -6722,31 +6834,31 @@ $('#view-event').addEventListener('click', (e)=>{
     const k = cle.dataset.hjClear, p = evProg().hajimaru;
     p.clears[k] = !p.clears[k]; saveProg(); renderHajimaru(); renderEvQuick(); return;
   }
-  /* たまごっちコラボ 期間限定イベント（tama1／tama2） */
-  const tadd = e.target.closest('[data-tama-add]');
+  /* ２弾の期間限定イベント（たまごっちコラボ tama1／tama2・Winter liveツアー winter） */
+  const tadd = e.target.closest('[data-ev-add]');
   if(tadd){
-    const ev = TAMA_EVENTS.find(x=> x.id === (tadd.closest('.panel') || {}).id);
-    if(ev) setTamaPoints(ev, tamaPts(ev.key) + Number(tadd.dataset.tamaAdd));
+    const ev = LIMITED_EVENTS.find(x=> x.id === (tadd.closest('.panel') || {}).id);
+    if(ev) setEvPoints(ev, evPts(ev.key) + Number(tadd.dataset.evAdd));
     return;
   }
-  const trow = e.target.closest('[data-tama-get]');
+  const trow = e.target.closest('[data-ev-get]');
   if(trow){
-    const ev = TAMA_EVENTS.find(x=> x.id === (trow.closest('.panel') || {}).id); if(!ev) return;
-    const pr = evProgOf(ev.key), i = Number(trow.dataset.tamaGet);
-    pr.got[i] = !pr.got[i]; saveProg(); renderTamaEvent(ev); return;
+    const ev = LIMITED_EVENTS.find(x=> x.id === (trow.closest('.panel') || {}).id); if(!ev) return;
+    const pr = evProgOf(ev.key), i = Number(trow.dataset.evGet);
+    pr.got[i] = !pr.got[i]; saveProg(); renderLimitedEvent(ev); return;
   }
-  const tcle = e.target.closest('[data-tama-clear]');
+  const tcle = e.target.closest('[data-ev-clear]');
   if(tcle){
-    const ev = TAMA_EVENTS.find(x=> x.id === (tcle.closest('.panel') || {}).id); if(!ev) return;
-    const pr = evProgOf(ev.key), k = tcle.dataset.tamaClear;
-    pr.clears[k] = !pr.clears[k]; saveProg(); renderTamaEvent(ev); renderEvQuick(); return;
+    const ev = LIMITED_EVENTS.find(x=> x.id === (tcle.closest('.panel') || {}).id); if(!ev) return;
+    const pr = evProgOf(ev.key), k = tcle.dataset.evClear;
+    pr.clears[k] = !pr.clears[k]; saveProg(); renderLimitedEvent(ev); renderEvQuick(); return;
   }
 });
 $('#view-event').addEventListener('input', (e)=>{
-  const t = e.target.closest('[data-tama-pt]'); if(!t) return;
-  const ev = TAMA_EVENTS.find(x=> x.id === (t.closest('.panel') || {}).id); if(!ev) return;
+  const t = e.target.closest('[data-ev-pt]'); if(!t) return;
+  const ev = LIMITED_EVENTS.find(x=> x.id === (t.closest('.panel') || {}).id); if(!ev) return;
   evProgOf(ev.key).points = Math.max(0, Math.min(99999, Math.floor(Number(t.value) || 0)));
-  saveProg(); renderTamaEvent(ev); renderEvQuick();
+  saveProg(); renderLimitedEvent(ev); renderEvQuick();
 });
 $('#hjPoints').addEventListener('input', ()=> setHjPoints($('#hjPoints').value));
 $('#hjPoints').addEventListener('change', ()=>{
