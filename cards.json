@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "アイカツ！アンコール カードマスタ（第1弾＋第2弾＋プロモ）",
-    "version": "2026-12-11",
+    "version": "2026-12-17",
     "sources": [
-      "公式サイト カードリスト https://dcd.aikatsu.com/encore/cardlist/（第1弾=85枚／第2弾=85枚＋パラレル1枚／プロモーションカード=46枚）",
+      "公式サイト カードリスト https://dcd.aikatsu.com/encore/cardlist/（第1弾=85枚／第2弾=85枚＋パラレル14枚／プロモーションカード=46枚）",
       "公式サイト 第2弾カードリスト https://dcd.aikatsu.com/encore/cardlist/?search=true&series=629002（第2弾の型番・レアリティ・タイプ・部位・ブランドは公式の検索条件で確認し、カード名・AP・コーデ・裏面の説明文は公式カード画像から作成）",
       "カード研究所（非公式） https://card-search.com/aikatsu-encore/cards（第1弾のカード名・レアリティ・部位・タイプ・ブランド・AP・コーデ）",
       "配布・プロモ一覧 https://card-search.com/aikatsu-encore/promos（第1弾プロモの入手方法は公式カードリストの文言）"
     ],
     "note": "cards 配列に第2弾などのオブジェクトを足すと、アプリのタブ・集計・絞り込みが自動で増えます。",
     "counts": {
-      "total": 229,
+      "total": 242,
       "第1弾": 85,
       "第1弾パラレル": 12,
       "第2弾": 85,
-      "第2弾パラレル": 1,
+      "第2弾パラレル": 14,
       "プロモ": 46
     },
     "series": [
@@ -2272,6 +2272,25 @@
       "note": "フリル・リボン・レース♥ 女の子の憧れがいっぱい つまったアリスのようなドレス！"
     },
     {
+      "id": "E2-18_ER_p1",
+      "series": "第2弾",
+      "name": "エンジェルアリス",
+      "rarity": "ER★",
+      "type": "キュート",
+      "category": "フルコーデ",
+      "brand": "Angely Sugar",
+      "coord": "エンジェルアリスコーデ",
+      "ap": 3650,
+      "appeal": "",
+      "idol": "天羽まどか",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-18_ER_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-18_ER_p1_b.webp",
+      "note": "フリル・リボン・レース♥ 女の子の憧れがいっぱい つまったアリスのようなドレス！"
+    },
+    {
       "id": "E2-19_PR",
       "series": "第2弾",
       "name": "たまごっちウォーターワンピース",
@@ -2728,6 +2747,25 @@
       "note": "ケープとエリで、ピノキオを 演出★ ネオンカラーでクールに 踊ろう！"
     },
     {
+      "id": "E2-41_ER_p1",
+      "series": "第2弾",
+      "name": "ソウルマリオネット",
+      "rarity": "ER★",
+      "type": "クール",
+      "category": "フルコーデ",
+      "brand": "Dance Fusion",
+      "coord": "ソウルマリオネットコーデ",
+      "ap": 3650,
+      "appeal": "",
+      "idol": "黒沢凛",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-41_ER_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-41_ER_p1_b.webp",
+      "note": "ケープとエリで、ピノキオを 演出★ ネオンカラーでクールに 踊ろう！"
+    },
+    {
       "id": "E2-42_PR",
       "series": "第2弾",
       "name": "ローズボンボントップス",
@@ -2744,6 +2782,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-42_PR.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-42_PR_b.webp",
+      "note": "ボリュームたっぷりのフリルは、ひらひらと舞う蝶のよう。華やかなアクセで首もとをセクシーに！"
+    },
+    {
+      "id": "E2-42_PR_p1",
+      "series": "第2弾",
+      "name": "ローズボンボントップス",
+      "rarity": "PR★",
+      "type": "セクシー",
+      "category": "トップス",
+      "brand": "SPICY AGEHA",
+      "coord": "ローズボンボンコーデ",
+      "ap": 1000,
+      "appeal": "スピニングレボリューション",
+      "idol": "紫吹蘭",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-42_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-42_PR_p1_b.webp",
       "note": "ボリュームたっぷりのフリルは、ひらひらと舞う蝶のよう。華やかなアクセで首もとをセクシーに！"
     },
     {
@@ -2766,6 +2823,25 @@
       "note": "バックラインがとてもボリューミーなスカートは、思わず惹きつけられる輝きで目線もセクシーに！"
     },
     {
+      "id": "E2-43_PR_p1",
+      "series": "第2弾",
+      "name": "ローズボンボンスカート",
+      "rarity": "PR★",
+      "type": "セクシー",
+      "category": "ボトムス",
+      "brand": "SPICY AGEHA",
+      "coord": "ローズボンボンコーデ",
+      "ap": 1100,
+      "appeal": "エモーショナルショット",
+      "idol": "紫吹蘭",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-43_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-43_PR_p1_b.webp",
+      "note": "バックラインがとてもボリューミーなスカートは、思わず惹きつけられる輝きで目線もセクシーに！"
+    },
+    {
       "id": "E2-44_PR",
       "series": "第2弾",
       "name": "ローズボンボンブーツ",
@@ -2785,6 +2861,25 @@
       "note": "太ももまであるロングブーツ。ミニスカートに合わせてセクシーに着こなして！"
     },
     {
+      "id": "E2-44_PR_p1",
+      "series": "第2弾",
+      "name": "ローズボンボンブーツ",
+      "rarity": "PR★",
+      "type": "セクシー",
+      "category": "シューズ",
+      "brand": "SPICY AGEHA",
+      "coord": "ローズボンボンコーデ",
+      "ap": 950,
+      "appeal": "ステップイルミネーション",
+      "idol": "紫吹蘭",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-44_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-44_PR_p1_b.webp",
+      "note": "太ももまであるロングブーツ。ミニスカートに合わせてセクシーに着こなして！"
+    },
+    {
       "id": "E2-45_PR",
       "series": "第2弾",
       "name": "ローズボンボンヘアコサージュ",
@@ -2801,6 +2896,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-45_PR.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-45_PR_b.webp",
+      "note": "立体感のあるローズのコサージュはドレスアップした日にプラスしてみてね！！"
+    },
+    {
+      "id": "E2-45_PR_p1",
+      "series": "第2弾",
+      "name": "ローズボンボンヘアコサージュ",
+      "rarity": "PR★",
+      "type": "セクシー",
+      "category": "アクセサリー",
+      "brand": "SPICY AGEHA",
+      "coord": "ローズボンボンコーデ",
+      "ap": 600,
+      "appeal": "",
+      "idol": "紫吹蘭",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-45_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-45_PR_p1_b.webp",
       "note": "立体感のあるローズのコサージュはドレスアップした日にプラスしてみてね！！"
     },
     {
@@ -3165,6 +3279,25 @@
       "note": "シンデレラをイメージした 情熱的なドレス♥ ガラスの靴とバラで魔法に かかっちゃおう！"
     },
     {
+      "id": "E2-64_ER_p1",
+      "series": "第2弾",
+      "name": "ローズガラスプリンセス",
+      "rarity": "ER★",
+      "type": "セクシー",
+      "category": "フルコーデ",
+      "brand": "Sangria Rosa",
+      "coord": "ローズガラスプリンセスコーデ",
+      "ap": 3650,
+      "appeal": "",
+      "idol": "紅林珠璃",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-64_ER_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-64_ER_p1_b.webp",
+      "note": "シンデレラをイメージした 情熱的なドレス♥ ガラスの靴とバラで魔法に かかっちゃおう！"
+    },
+    {
       "id": "E2-65_ER",
       "series": "第2弾",
       "name": "羽衣プリンセス",
@@ -3181,6 +3314,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-65_ER.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-65_ER_b.webp",
+      "note": "和のモチーフがちりばめられた 華やかなドレス♥ かぐや姫のように美しく 着こなして！"
+    },
+    {
+      "id": "E2-65_ER_p1",
+      "series": "第2弾",
+      "name": "羽衣プリンセス",
+      "rarity": "ER★",
+      "type": "セクシー",
+      "category": "フルコーデ",
+      "brand": "Sakurairo Kaden",
+      "coord": "羽衣プリンセスコーデ",
+      "ap": 3650,
+      "appeal": "",
+      "idol": "藤原みやび",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-65_ER_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-65_ER_p1_b.webp",
       "note": "和のモチーフがちりばめられた 華やかなドレス♥ かぐや姫のように美しく 着こなして！"
     },
     {
@@ -3203,6 +3355,25 @@
       "note": "フルーツバスケットみたいにたくさんのフルーツに囲まれて元気になれるトップス！"
     },
     {
+      "id": "E2-66_PR_p1",
+      "series": "第2弾",
+      "name": "トロピカルバスケットワンショルダー",
+      "rarity": "PR★",
+      "type": "ポップ",
+      "category": "トップス",
+      "brand": "HAPPY RAINBOW",
+      "coord": "トロピカルバスケットコーデ",
+      "ap": 1100,
+      "appeal": "スピニングレボリューション",
+      "idol": "有栖川おとめ",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-66_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-66_PR_p1_b.webp",
+      "note": "フルーツバスケットみたいにたくさんのフルーツに囲まれて元気になれるトップス！"
+    },
+    {
       "id": "E2-67_PR",
       "series": "第2弾",
       "name": "トロピカルバスケットスカート",
@@ -3219,6 +3390,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-67_PR.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-67_PR_b.webp",
+      "note": "おいしそうなフルーツがもりだくさんの楽しいスカート。気分はハッピー☆"
+    },
+    {
+      "id": "E2-67_PR_p1",
+      "series": "第2弾",
+      "name": "トロピカルバスケットスカート",
+      "rarity": "PR★",
+      "type": "ポップ",
+      "category": "ボトムス",
+      "brand": "HAPPY RAINBOW",
+      "coord": "トロピカルバスケットコーデ",
+      "ap": 1000,
+      "appeal": "エモーショナルショット",
+      "idol": "有栖川おとめ",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-67_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-67_PR_p1_b.webp",
       "note": "おいしそうなフルーツがもりだくさんの楽しいスカート。気分はハッピー☆"
     },
     {
@@ -3241,6 +3431,25 @@
       "note": "フルーツでんこ盛りでトロピカルバスケットみたいなシューズ！スキップしたくなっちゃう♪"
     },
     {
+      "id": "E2-68_PR_p1",
+      "series": "第2弾",
+      "name": "トロピカルバスケットシューズ",
+      "rarity": "PR★",
+      "type": "ポップ",
+      "category": "シューズ",
+      "brand": "HAPPY RAINBOW",
+      "coord": "トロピカルバスケットコーデ",
+      "ap": 950,
+      "appeal": "ステップイルミネーション",
+      "idol": "有栖川おとめ",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-68_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-68_PR_p1_b.webp",
+      "note": "フルーツでんこ盛りでトロピカルバスケットみたいなシューズ！スキップしたくなっちゃう♪"
+    },
+    {
       "id": "E2-69_PR",
       "series": "第2弾",
       "name": "トロピカルバスケットカチューシャ",
@@ -3257,6 +3466,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-69_PR.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-69_PR_b.webp",
+      "note": "フルーツでんこもりカチューシャは、フルーツ型のピアスとセット！つけるだけでハッピーに！"
+    },
+    {
+      "id": "E2-69_PR_p1",
+      "series": "第2弾",
+      "name": "トロピカルバスケットカチューシャ",
+      "rarity": "PR★",
+      "type": "ポップ",
+      "category": "アクセサリー",
+      "brand": "HAPPY RAINBOW",
+      "coord": "トロピカルバスケットコーデ",
+      "ap": 600,
+      "appeal": "",
+      "idol": "有栖川おとめ",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-69_PR_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-69_PR_p1_b.webp",
       "note": "フルーツでんこもりカチューシャは、フルーツ型のピアスとセット！つけるだけでハッピーに！"
     },
     {
@@ -3561,6 +3789,25 @@
       "is_parallel": false,
       "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-85_ER.webp",
       "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-85_ER_b.webp",
+      "note": "「くるみ割り人形」のクララをイメージしたドレス♪ オーナメントが散りばめられたホリデーコーデ♥"
+    },
+    {
+      "id": "E2-85_ER_p1",
+      "series": "第2弾",
+      "name": "クララキャロル",
+      "rarity": "ER★",
+      "type": "ポップ",
+      "category": "フルコーデ",
+      "brand": "Vivid Kiss",
+      "coord": "クララキャロルコーデ",
+      "ap": 3650,
+      "appeal": "",
+      "idol": "新条ひなき",
+      "how_to_get": "第2弾収録（パラレル）",
+      "how_note": "",
+      "is_parallel": true,
+      "img": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-85_ER_p1.webp",
+      "img_back": "https://dcd.aikatsu.com/encore/images/cardlist/card/E2-85_ER_p1_b.webp",
       "note": "「くるみ割り人形」のクララをイメージしたドレス♪ オーナメントが散りばめられたホリデーコーデ♥"
     },
     {
