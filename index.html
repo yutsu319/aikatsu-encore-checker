@@ -513,6 +513,11 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) #playPanel .play-s
 .img-modes{display:flex; gap:6px; margin-bottom:9px}
 .img-modes .chip{flex:1 1 0; padding:8px 4px; font-size:11.5px; text-align:center; justify-content:center}
 .img-modes .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--pink),var(--pink-2)); color:#fff; border-color:var(--pink-2); box-shadow:0 3px 10px rgba(255,100,160,.28)}
+.img-scope-modes{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-bottom:9px}
+.img-scope-modes .chip{min-width:0; padding:8px 2px; font-size:11px; font-weight:800; text-align:center; justify-content:center; white-space:nowrap}
+.img-scope-modes .chip:nth-child(1), .img-scope-modes .chip:nth-child(2), .img-scope-modes .chip:nth-child(3){grid-column:span 2}
+.img-scope-modes .chip:nth-child(n+4){grid-column:span 3}
+.img-scope-note{margin:-2px 0 12px}
 .img-tip{margin:0 0 9px; padding:7px 10px; border-radius:10px; background:#fff3f8; border:1px solid #ffd6e6; color:var(--acc); font-size:11px; font-weight:800; line-height:1.55}
 .img-scroll{border:1.5px solid var(--line); border-radius:12px; background:#fff8fb; padding:6px; max-height:54vh; overflow:auto; -webkit-overflow-scrolling:touch}
 .img-scroll img{display:block; width:100%; height:auto; border-radius:8px; -webkit-touch-callout:default}
@@ -2583,7 +2588,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           3. 「コーデ」タブで、同じコーデの4部位がどこまで揃っているかを見られます。<br>
           4. データは自動保存。「データ」タブから書き出し・共有コード・読み込みができます。<br>
           5. 第2弾が出たら、カードの配列を足すだけでタブや集計が自動で増えます。<br>
-          6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「所持枚数を表示するか」を選ぶ画面が出ます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
+          6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「入れる弾」と「所持枚数を表示するか」を選ぶ画面が出ます。入れる弾は「ぜんぶ／第1弾＋プロモ／第2弾＋プロモ／第1弾のみ／第2弾のみ」から選べ、最初は今日の日付に合わせて第1弾期間（〜2026/12/16）なら第1弾＋プロモ、第2弾期間（2026/12/17〜）なら第2弾＋プロモが選ばれます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
           7. 「👤 マイページ」タブで、登場アイドル全22人の解放チェック（メエ・パリン・たいむ・大地のの・白樺リサ・服部ユウは「きかんげんていライブ」の指定3曲ごと）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
           9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。アルバムは「ぜんぶ／第1弾（〜2026/12/16）／第2弾（2026/12/17〜）」で切り替えられ、ホームの所持率スコープ（第1弾＋プロモ／第2弾＋プロモ）を変えると自動で合います（日付なしの写真は消さずに「ぜんぶ」に表示）。念のためたまにJSONにバックアップしておくと安心だよ。<br>
@@ -2815,6 +2820,15 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
         <button class="chip" data-imgmode="none" aria-pressed="false">未所持のみ</button>
         <button class="chip" data-imgmode="all" aria-pressed="false">全カード</button>
       </div>
+      <div class="sec-title">入れる弾</div>
+      <div class="img-modes img-scope-modes" id="imgScopeModes" role="group" aria-label="画像に入れる弾">
+        <button type="button" class="chip" data-imgscope="all" aria-pressed="false">ぜんぶ</button>
+        <button type="button" class="chip" data-imgscope="s1p" aria-pressed="false">第1弾＋プロモ</button>
+        <button type="button" class="chip" data-imgscope="s2p" aria-pressed="false">第2弾＋プロモ</button>
+        <button type="button" class="chip" data-imgscope="s1" aria-pressed="false">第1弾のみ</button>
+        <button type="button" class="chip" data-imgscope="s2" aria-pressed="false">第2弾のみ</button>
+      </div>
+      <p class="img-count-note img-scope-note" id="imgScopeNote"></p>
       <div class="sec-title">所持枚数</div>
       <div class="img-modes" id="imgCountModes">
         <button class="chip" data-imgcount="1" aria-pressed="true">枚数を表示する</button>
@@ -4344,6 +4358,26 @@ const IMG_FONT = '-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino 
 const IMG_INK = '#3b2b34', IMG_INK2 = '#7b6874', IMG_INK3 = '#a7949f';
 const IMG_MODE_LABEL = {own:'所持のみ', none:'未所持のみ', all:'全カード（所持状況）'};
 const IMG_MODE_SHORT = {own:'所持のみ', none:'未所持のみ', all:'全カード'};
+/* 画像に入れる弾の範囲（段×プロモ）。既定は今日の日付に対応する段＋プロモ */
+const IMG_SCOPES = {
+  all: {label:'ぜんぶ', short:'ぜんぶ'},
+  s1p: {label:'第1弾＋プロモ', short:'第1弾＋プロモ'},
+  s2p: {label:'第2弾＋プロモ', short:'第2弾＋プロモ'},
+  s1:  {label:'第1弾のみ', short:'第1弾のみ'},
+  s2:  {label:'第2弾のみ', short:'第2弾のみ'}
+};
+function defaultImgScope(){ return todayISO() < PLAY_S2_FROM ? 's1p' : 's2p'; }
+function imgScopeKey(scope){ return (scope && IMG_SCOPES[scope]) ? scope : imgScope; }
+function imgScopeMeta(scope){ return IMG_SCOPES[imgScopeKey(scope)] || IMG_SCOPES.all; }
+function matchImgScope(c, scope){
+  const sc = imgScopeKey(scope);
+  if(sc === 's1p') return c.series === '第1弾' || c.series === 'プロモ';
+  if(sc === 's2p') return c.series === '第2弾' || c.series === 'プロモ';
+  if(sc === 's1') return c.series === '第1弾';
+  if(sc === 's2') return c.series === '第2弾';
+  return true;
+}
+let imgScope = 's2p';
 const RARITY_PILL = {
   'N':['#f0f0f3','#6b6b74'], 'R':['#e8f6ff','#2f7fa8'], 'PR':['#f5e9ff','#8340b8'],
   'ER':['#fff0dd','#b06a10'], 'PR★':['#ffe9f5','#8a3fa0'], 'ER★':['#fff3cf','#a86a12']
@@ -4442,18 +4476,21 @@ function drawBar(ctx, x, y, w, h, pct, c1, c2){
   }
 }
 
-/* 画像に入れるカード（モード別） */
-function sheetCards(mode){
-  let list = ALL.slice();
+/* 画像に入れるカード（モード別・弾の範囲別） */
+function sheetCards(mode, scope){
+  const sc = imgScopeKey(scope);
+  let list = ALL.filter(c => matchImgScope(c, sc));
   if(mode === 'own') list = list.filter(c => cnt(c.id) > 0);
   else if(mode === 'none') list = list.filter(c => cnt(c.id) === 0);
   return list;
 }
-function sheetGroups(list){
+function sheetGroups(list, scope){
+  const sc = imgScopeKey(scope);
+  const pool = ALL.filter(c => matchImgScope(c, sc));
   const out = [];
   seriesDefs().forEach(g => {
     const l = list.filter(g.match);
-    if(l.length) out.push({label:g.label, list:l, all:ALL.filter(g.match)});
+    if(l.length) out.push({label:g.label, list:l, all:pool.filter(g.match)});
   });
   const known = {};
   out.forEach(g => g.list.forEach(c => { known[c.id] = 1; }));
@@ -4465,26 +4502,27 @@ function sheetGroups(list){
 /* 横1200px・10列で、1枚の縦長シートに全部入れる */
 /* ---------- サマリー（所持率・区分・レアリティ・タイプ） ---------- */
 const SUM = {pad:26, head:36, big:60, bar:14, barGap:14, label:30, row:32, typeGap:18, type:60, bottom:26};
-function summaryRows(){
-  const base = statBase(true);
+function summaryRows(scope){
+  const sc = imgScopeKey(scope);
+  const base = statBase(true).filter(c => matchImgScope(c, sc));
   const st = statOf(base);
   const gsRows = seriesDefs().map(g => ({label:g.label, s:statOf(base.filter(g.match))})).filter(r => r.s.total > 0);
-  const rarOrder = ['N','R','PR','ER','PR★','ER★'];
+  const rarOrder = ['N', 'R', 'PR', 'ER', 'PR★', 'ER★'];
   const rarRows = uniq(base.map(c => c.rarity)).sort((a,b) => (rarOrder.indexOf(a)+1||99) - (rarOrder.indexOf(b)+1||99))
     .map(r => ({label:r, s:statOf(base.filter(c => c.rarity === r))})).filter(r => r.s.total > 0);
   const tOrder = ['キュート','クール','セクシー','ポップ'];
   const typeRows = uniq(base.map(c => c.type)).sort((a,b) => (tOrder.indexOf(a)+1||99) - (tOrder.indexOf(b)+1||99))
     .map(t => ({label:t, s:statOf(base.filter(c => c.type === t))})).filter(r => r.s.total > 0);
-  return {st, gsRows, rarRows, typeRows, nRows: Math.max(gsRows.length, rarRows.length)};
+  return {scope:sc, scopeLabel: (sc === 'all' ? 'ぜんぶ' : IMG_SCOPES[sc].label), st, gsRows, rarRows, typeRows, nRows: Math.max(gsRows.length, rarRows.length)};
 }
-function summaryHeight(){
-  const d = summaryRows();
+function summaryHeight(scope){
+  const d = summaryRows(scope);
   return SUM.pad + SUM.head + SUM.big + SUM.bar + SUM.barGap + SUM.label + d.nRows * SUM.row
     + (d.typeRows.length ? SUM.typeGap + SUM.type : 0) + SUM.bottom;
 }
-function drawSummary(ctx, y){
-  const d = summaryRows();
-  const x = IMG_PAD, w = IMG_W - IMG_PAD * 2, h = summaryHeight();
+function drawSummary(ctx, y, scope){
+  const d = summaryRows(scope);
+  const x = IMG_PAD, w = IMG_W - IMG_PAD * 2, h = summaryHeight(scope);
   rr(ctx, x, y, w, h, 24);
   ctx.fillStyle = '#fffdfa'; ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = '#ffe1ee'; ctx.stroke();
@@ -4493,7 +4531,7 @@ function drawSummary(ctx, y){
   let cy = y + SUM.pad;
 
   ctx.fillStyle = IMG_INK2; ctx.font = '900 18px ' + IMG_FONT;
-  ctx.fillText('ぜんぶの所持率', ix, cy + 18);
+  ctx.fillText(d.scopeLabel + 'の所持率', ix, cy + 18);
   ctx.textAlign = 'right'; ctx.fillStyle = IMG_INK3; ctx.font = '800 15px ' + IMG_FONT;
   ctx.fillText('全' + d.st.total + '種 ・ 所持 ' + d.st.owned + '種 ・ 未所持 ' + (d.st.total - d.st.owned) + '種', ix + iw, cy + 18);
   ctx.textAlign = 'left';
@@ -4562,7 +4600,8 @@ function drawSummary(ctx, y){
 }
 
 /* ---------- ヘッダ・フッタ ---------- */
-function drawHeader(ctx, mode){
+function drawHeader(ctx, mode, scope){
+  const sc = imgScopeKey(scope);
   const HH = IMG_HEAD;
   const hg = ctx.createLinearGradient(0, 0, IMG_W, HH);
   hg.addColorStop(0, '#ff6fae'); hg.addColorStop(0.55, '#ff9ecb'); hg.addColorStop(1, '#ffd98a');
@@ -4582,15 +4621,20 @@ function drawHeader(ctx, mode){
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.font = '900 21px ' + IMG_FONT;
   ctx.fillText(IMG_MODE_LABEL[mode], IMG_W - IMG_PAD, 50);
+  // 対象の弾（段＋プロモ）を右上に添える
+  ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.font = '900 18px ' + IMG_FONT;
+  ctx.fillText('対象：' + imgScopeMeta(sc).label, IMG_W - IMG_PAD, 79);
   // パラレルの所持は右上に「パラレル 1 / 12 種」と添える（パラレルを数えない設定のときは出さない）
-  const parCards = ALL.filter(c => c.is_parallel);
+  const parCards = ALL.filter(c => c.is_parallel && matchImgScope(c, sc));
+  let ty = 110;
   if(parCards.length && !state.hideParallel){
     const ps = statOf(parCards);
-    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '900 17px ' + IMG_FONT;
-    ctx.fillText('パラレル ' + ps.owned + ' / ' + ps.total + ' 種', IMG_W - IMG_PAD, 80);
+    ctx.fillStyle = 'rgba(255,255,255,.93)'; ctx.font = '900 15px ' + IMG_FONT;
+    ctx.fillText('パラレル ' + ps.owned + ' / ' + ps.total + ' 種', IMG_W - IMG_PAD, 102);
+    ty = 124;
   }
   ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.font = '800 15px ' + IMG_FONT;
-  ctx.fillText(stampNow(new Date()) + ' 作成', IMG_W - IMG_PAD, 110);
+  ctx.fillText(stampNow(new Date()) + ' 作成', IMG_W - IMG_PAD, ty);
   ctx.textAlign = 'left';
 }
 function drawFooter(ctx, H){
@@ -4672,14 +4716,15 @@ const BAND_H = 46;
 const GROUP_GAP = 22;
 
 /* 1枚の縦長シートに、見出し→カード（10列）を下へ並べる。高さは中身に合わせて伸びる */
-function sheetLayout(mode){
-  const list = sheetCards(mode);
+function sheetLayout(mode, scope){
+  const sc = imgScopeKey(scope);
+  const list = sheetCards(mode, sc);
   const cols = SHEET_COLS;
   const tw = (IMG_W - IMG_PAD * 2 - (cols - 1) * IMG_GAP) / cols;
   const th = tw * CARD_ASPECT;
-  const groups = sheetGroups(list);
+  const groups = sheetGroups(list, sc);
   const items = [{type:'summary', y: IMG_BODY_TOP}];
-  let y = IMG_BODY_TOP + summaryHeight() + 26;
+  let y = IMG_BODY_TOP + summaryHeight(sc) + 26;
   groups.forEach(g => {
     items.push({type:'band', label:g.label, stat:statOf(g.all), y});
     y += BAND_H;
@@ -4710,8 +4755,9 @@ function drawBand(ctx, it){
 }
 
 /* ---------- 画像の生成（縦長1枚） ---------- */
-function buildSheetCanvas(mode, showCounts, noImg){
-  const lay = sheetLayout(mode);
+function buildSheetCanvas(mode, showCounts, noImg, scope){
+  const sc = imgScopeKey(scope);
+  const lay = sheetLayout(mode, sc);
   const scale = lay.H > SHEET_MAX_H ? SHEET_MAX_H / lay.H : 1;
   const cv = document.createElement('canvas');
   cv.width = Math.round(IMG_W * scale);
@@ -4719,9 +4765,9 @@ function buildSheetCanvas(mode, showCounts, noImg){
   const ctx = cv.getContext('2d');
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, IMG_W, lay.H);
-  drawHeader(ctx, mode);
+  drawHeader(ctx, mode, sc);
   lay.items.forEach(it => {
-    if(it.type === 'summary') drawSummary(ctx, it.y);
+    if(it.type === 'summary') drawSummary(ctx, it.y, sc);
     else if(it.type === 'band') drawBand(ctx, it);
     else if(it.type === 'note'){
       rr(ctx, IMG_PAD, it.y, IMG_W - IMG_PAD * 2, 140, 18);
@@ -4760,7 +4806,8 @@ function clearSheetPages(){
 
 async function renderSheet(){
   const my = ++imgSeq;
-  const list = sheetCards(imgMode);
+  const mode = imgMode, scope = imgScopeKey(imgScope), showCounts = imgShowCounts;
+  const list = sheetCards(mode, scope);
   const say = t => { if(my === imgSeq) $('#imgMeta').textContent = t; };
   clearSheetPages();
   $('#imgPreview').removeAttribute('src');
@@ -4774,13 +4821,14 @@ async function renderSheet(){
 
   const build = async noImg => {
     say('カードを並べて画像を書き出し中…');
-    const {lay, canvas} = buildSheetCanvas(imgMode, imgShowCounts, noImg);
+    const {lay, canvas} = buildSheetCanvas(mode, showCounts, noImg, scope);
     const blob = await canvasBlob(canvas);
     if(my !== imgSeq) return false;
-    const name = 'aikatsu-encore-' + IMG_MODE_SHORT[imgMode] + '-' + stampFile(new Date()) + '.png';
+    const name = 'aikatsu-encore-' + IMG_SCOPES[scope].short + '-' + IMG_MODE_SHORT[mode] + '-' + stampFile(new Date()) + '.png';
     let file = null;
     try{ file = new File([blob], name, {type:'image/png'}); }catch(e){ file = null; }
     imgPages.push({url: URL.createObjectURL(blob), blob, file, name,
+      mode, scope, showCounts,
       cards: lay.items.filter(it => it.type === 'card').length,
       w: canvas.width, h: canvas.height});
     canvas.width = 1; canvas.height = 1;
@@ -4821,8 +4869,9 @@ function showImgPage(i){
   // 1枚の縦長画像なので、ページ切り替えのUIは持たない
   const kb = Math.max(1, Math.round(p.blob.size / 1024));
   const art = noImagesMode ? ' ・ イラストなし' : ' ・ イラスト入り';
-  $('#imgMeta').textContent = p.w + '×' + p.h + 'px（縦長1枚）・ ' + IMG_MODE_LABEL[imgMode]
-    + ' ・ カード ' + p.cards + '枚 ・ 10列 ・ ' + (imgShowCounts ? '枚数を表示' : '枚数なし')
+  $('#imgMeta').textContent = p.w + '×' + p.h + 'px（縦長1枚）・ 対象：' + imgScopeMeta(p.scope).label
+    + ' ・ ' + IMG_MODE_LABEL[p.mode || imgMode]
+    + ' ・ カード ' + p.cards + '枚 ・ 10列 ・ ' + ((p.showCounts === undefined ? imgShowCounts : p.showCounts) ? '枚数を表示' : '枚数なし')
     + ' ・ 約' + kb + 'KB' + art;
 }
 
@@ -4849,17 +4898,32 @@ function shareSheet(){
 /* ---------- 出力前の確認（対象・枚数表示） ---------- */
 function syncImgSetup(){
   $$('#imgModes .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.imgmode === imgMode)));
+  $$('#imgScopeModes .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.imgscope === imgScopeKey())));
   $$('#imgCountModes .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.imgcount === '1') === imgShowCounts)));
   const note = $('#imgCountNote');
   if(note) note.textContent = imgShowCounts
     ? '所持しているカードに「×2」のような所持枚数のバッジが入ります。'
     : '所持しているカードのバッジは「✓」だけになります。';
+  const sc = imgScopeKey();
+  const st = statOf(statBase(true).filter(c => matchImgScope(c, sc)));
+  const upScoped = state.hideUpcoming ? upcomingList().filter(c => matchImgScope(c, sc)).length : 0;
+  const list = sheetCards(imgMode, sc);
   const tip = $('#imgTip');
-  if(tip) tip.textContent = 'カードは10列。全部のカードが入った縦長1枚のPNG（横' + IMG_W + 'px）で保存できます。';
+  if(tip) tip.textContent = '対象：' + IMG_SCOPES[sc].label + '（全' + st.total + '種）。カードは10列。選んだ範囲のカードが入った縦長1枚のPNG（横' + IMG_W + 'px）で保存できます。';
+  const sn = $('#imgScopeNote');
+  if(sn) sn.textContent = '選んだ範囲「' + IMG_SCOPES[sc].label + '」：所持率の集計 全' + st.total + '種・所持 ' + st.owned + '種'
+    + (upScoped ? '（発売前' + upScoped + '種は分母から除外中）' : '')
+    + '／ この設定で画像に入るカード ' + list.length + '枚'
+    + ((imgMode === 'own' && !list.length) ? '（この範囲の所持カードはまだないよ）' : '');
 }
 function setImgMode(mode){
   if(!IMG_MODE_LABEL[mode] || mode === imgMode) return;
   imgMode = mode;
+  syncImgSetup();
+}
+function setImgScope(scope){
+  if(!IMG_SCOPES[scope] || scope === imgScopeKey()) return;
+  imgScope = scope;
   syncImgSetup();
 }
 function setImgCount(on){
@@ -4869,6 +4933,7 @@ function setImgCount(on){
 function openImgSheet(mode){
   if(!mode) mode = statOf(ALL).owned > 0 ? 'own' : 'all';
   imgMode = mode;
+  imgScope = defaultImgScope();   // 今日の日付に対応する段＋プロモから始める
   imgShowCounts = true;          // 保存のたびに、最初から確認してもらう
   syncImgSetup();
   clearSheetPages();
@@ -7444,6 +7509,7 @@ $$('[data-imgshot]').forEach(b => b.addEventListener('click', () => openImgSheet
 $('#imgClose').addEventListener('click', closeImgSheet);
 $('#imgModal').addEventListener('click', (e) => { if(e.target.id === 'imgModal') closeImgSheet(); });
 $('#imgModes').addEventListener('click', (e) => { const b = e.target.closest('[data-imgmode]'); if(b) setImgMode(b.dataset.imgmode); });
+$('#imgScopeModes').addEventListener('click', (e) => { const b = e.target.closest('[data-imgscope]'); if(b) setImgScope(b.dataset.imgscope); });
 $('#imgCountModes').addEventListener('click', (e) => { const b = e.target.closest('[data-imgcount]'); if(b) setImgCount(b.dataset.imgcount === '1'); });
 $('#imgGenerate').addEventListener('click', startSheetRender);
 $('#imgBack').addEventListener('click', backToSetup);
