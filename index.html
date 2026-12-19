@@ -567,7 +567,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) #playPanel .play-s
   background:#fff; font-weight:800; outline:none}
 .rank-name:focus{border-color:#ff9ec9; box-shadow:0 0 0 3px #ffe3ef}
 .rank-src{margin:8px 0 0; font-size:10px; color:var(--ink-3); line-height:1.55}
-.view .panel[id]{scroll-margin-top:calc(var(--tabs-h,58px) + 8px)}
+.view .panel[id], .view #evPast{scroll-margin-top:calc(var(--tabs-h,58px) + 8px)}
 body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-step,
 body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-num,
 body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) .rank-name,
@@ -675,6 +675,16 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .ev-q .rt{display:flex; flex-direction:column; align-items:flex-end; gap:3px}
 .ev-q .pg{font-size:10px; font-weight:900; color:var(--acc); white-space:nowrap}
 .ev-q .pd{grid-column:1/-1; font-size:9.5px; font-weight:800; color:var(--ink-3); line-height:1.4}
+.ev-q.ended{opacity:.62}
+.ev-past-jump{margin-top:9px; display:flex}
+.ev-past-jump[hidden]{display:none}
+.ev-past-jump .btn{flex:1 1 auto; justify-content:center; gap:4px}
+.ev-past-jump .btn .cnt{font-size:10.5px; font-weight:800; color:var(--ink-3)}
+.ev-past-jump .btn .ev-caret{display:inline-block; transition:transform .15s}
+.ev-past-jump .btn[aria-expanded="true"] .ev-caret{transform:rotate(180deg)}
+.ev-past-foot{margin:0 0 12px; display:flex}
+.ev-past-foot .btn{flex:1 1 auto; justify-content:center}
+.stamp-set.ended{opacity:.72}
 .ev-period{margin:0 0 6px; font-size:10.5px; font-weight:800; color:var(--ink-2); line-height:1.5}
 .ev-note-q{margin:6px 0 0; font-size:10px; font-weight:800; color:var(--ink-3); line-height:1.55}
 .ev-sum{margin-left:auto; font-size:10.5px; font-weight:900; color:var(--acc); white-space:nowrap}
@@ -2609,13 +2619,19 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
 
   <!-- ================= EVENT ================= -->
   <section class="view" id="view-event" hidden>
-    <div class="panel">
+    <div class="panel" id="evTop">
       <h2><span class="ico">🎀</span>イベント<span class="right" id="evNow"></span></h2>
-      <p class="muted" style="margin:0 0 9px">期間限定イベントとアイカツ！スタンプ（ログボ）を、開催期間の早い順にまとめています。タップすると、そのイベントのチェックへ飛べます。</p>
+      <p class="muted" style="margin:0 0 9px">開催中の期間限定イベントとアイカツ！スタンプ（ログボ）を、開催期間の早い順にまとめています。タップすると、そのイベントのチェックへ飛べます。終了したイベントは下の「過去イベント」から見返せます。</p>
       <div class="ev-quick" id="evQuick"></div>
+      <div class="ev-past-jump" id="evPastJump" hidden>
+        <button class="btn ghost sm" type="button" id="evPastBtn" data-ev-past-toggle aria-expanded="false" aria-controls="evPast">
+          <span aria-hidden="true">🗂️</span><span id="evPastBtnLabel">過去イベントを見る</span><span class="cnt" id="evPastCnt"></span><span class="ev-caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
       <p class="muted" style="margin:9px 0 0; line-height:1.6">チェックはこの端末の中（localStorage）だけに保存され、💾「データ」タブのJSON書き出し・読み込みにもいっしょに入ります。</p>
     </div>
 
+    <div id="evActivePanels">
     <div class="panel" id="evHajimaru">
       <h2><span class="ico">🎵</span>はじまるよ♪アイカツ！アンコール<span class="right" id="hjStatus"></span></h2>
       <p class="ev-period">📅 <span id="hjPeriod"></span></p>
@@ -2656,13 +2672,35 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <label class="check"><input type="checkbox" id="niDone"> さいごまでクリアした（3人とあそべる）</label>
       <div style="margin-top:8px"><button class="btn ghost sm" type="button" data-view="mypage" data-scroll="idolPanel">🎤 3人の解放チェックを見る ›</button></div>
     </div>
+    </div>
 
     <div class="panel" id="evStamps">
-      <h2><span class="ico">⭐</span>アイカツ！スタンプ（ログボ）<span class="right" id="stampSum">0 / 40 マス</span></h2>
-      <p class="muted" style="margin:0 0 4px">1プレイごとに1マス。集めたマスを押すと金色になるよ（もう一度押すと戻せます）。4種類を開催期間の早い順に並べています。</p>
+      <h2><span class="ico">⭐</span>アイカツ！スタンプ（ログボ）<span class="right" id="stampSum">0 / 10 マス</span></h2>
+      <p class="muted" style="margin:0 0 4px">1プレイごとに1マス。集めたマスを押すと金色になるよ（もう一度押すと戻せます）。開催中のスタンプを開催期間の早い順に並べています。終了したスタンプは「過去イベント」で見られます。</p>
       <div id="stampWrap"></div>
-      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式サイト アイカツ！スタンプ</a>／<a href="https://dcd.aikatsu.com/encore/news/024.php" target="_blank" rel="noopener">２弾 たまごっちコラボスタンプ（2026.12.14）</a></p>
+      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/news/024.php" target="_blank" rel="noopener">公式サイト ２弾 たまごっちコラボスタンプ（2026.12.14）</a></p>
     </div>
+
+    <section id="evPast" hidden aria-label="過去イベント">
+      <div class="panel">
+        <h2><span class="ico">🗂️</span>過去イベント<span class="right" id="evPastNow"></span></h2>
+        <p class="muted" style="margin:0 0 9px">終了した期間限定イベントとアイカツ！スタンプ（ログボ）です。開催中につけたチェックもそのまま見られます（チェックはこの端末の中だけに保存されます）。</p>
+        <div class="ev-quick" id="evQuickPast"></div>
+      </div>
+
+      <div id="evPastPanels"></div>
+
+      <div class="panel" id="evStampsPast">
+        <h2><span class="ico">⭐</span>過去のアイカツ！スタンプ（ログボ）<span class="right" id="stampSumPast"></span></h2>
+        <p class="muted" style="margin:0 0 4px">1プレイごとに1マス。集めたマスを押すと金色になるよ（もう一度押すと戻せます）。終了したスタンプを開催期間の早い順に並べています。</p>
+        <div id="stampWrapPast"></div>
+        <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式サイト アイカツ！スタンプ</a></p>
+      </div>
+
+      <div class="ev-past-foot">
+        <button class="btn ghost sm" type="button" data-ev-past-close>▲ 過去イベントを閉じて上にもどる</button>
+      </div>
+    </section>
 
   </section>
 
@@ -4157,6 +4195,7 @@ document.addEventListener('click', (ev)=>{
     switchView(t.dataset.view);
     if(t.dataset.scroll){
       const el = document.getElementById(t.dataset.scroll);
+      if(el && el.closest('#evPast')) setEvPastOpen(true);
       if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
     }
     return;
@@ -4168,6 +4207,7 @@ document.addEventListener('click', (ev)=>{
   if(t.dataset.evJump){
     switchView('event');
     const el = document.getElementById(t.dataset.evJump);
+    if(el && el.closest('#evPast')) setEvPastOpen(true);
     if(el) setTimeout(()=> el.scrollIntoView({behavior:'smooth', block:'start'}), 80);
     return;
   }
@@ -5062,28 +5102,36 @@ function songDetailHtml(s, i){
   </div>`;
 }
 
+/* ---------- イベントの終了判定（イベントタブの「開催中」／「過去イベント」振り分け） ---------- */
+/* 第1弾は 2026-12-16 まで（第2弾の稼働開始 2026-12-17 の前日）。１弾のイベント・スタンプはこの日までです。
+   ２弾の稼働終了日はまだ未定なので DAN2_END は null。決まったら 'YYYY-MM-DD' を入れると、
+   ２弾のイベント・スタンプも自動で「過去イベント」へ移ります。 */
+const DAN1_END = '2026-12-16';
+const DAN2_END = null;
+function isEvEnded(end, todayStr){ return !!end && (todayStr || todayISO()) > end; }
+
 /* ---------- データ：アイカツ！スタンプ（1弾で開催中の3種＋２弾の1種） ---------- */
 const STAMPS = [
-  {key:'stamp1', name:'１弾アイカツ！スタンプ', period:'2026/10/8（木）〜 １弾稼働終了まで',
+  {key:'stamp1', name:'１弾アイカツ！スタンプ', period:'2026/10/8（木）〜 １弾稼働終了まで', end:DAN1_END,
    url:'https://dcd.aikatsu.com/encore/news/004.php',
    rewards:['マイキャラパーツ プレゼント！','いわいふれんず アップ（キュート）','いわいふれんず アップ（クール）',
             'アイドルランク けいけんち＋300','マイキャラパーツ プレゼント！','アイドルランク けいけんち＋300',
             'いわいふれんず アップ（セクシー）','いわいふれんず アップ（ポップ）','アイドルランク けいけんち＋500',
             'マイキャラパーツ プレゼント！']},
-  {key:'halloween', name:'ハロウィンアイカツ！スタンプ', period:'2026/10/24（土）〜 １弾稼働終了まで',
+  {key:'halloween', name:'ハロウィンアイカツ！スタンプ', period:'2026/10/24（土）〜 １弾稼働終了まで', end:DAN1_END,
    url:'https://dcd.aikatsu.com/encore/news/004.php',
    rewards:['マイキャラパーツ プレゼント！（め）','アイドルランク けいけんち＋100','マイキャラパーツ アップ（ポップ）',
             'マイキャラパーツ プレゼント！','マイキャラパーツ アップ（セクシー）','マイキャラパーツ アップ（クール）',
             'マイキャラパーツ プレゼント！','マイキャラパーツ アップ（キュート）','アイドルランク けいけんち＋300',
             'ポーズ プレゼント！（ねこポーズ）']},
-  {key:'minarai', name:'みならいアイドルおうえん！アイカツ！スタンプ', period:'2026/11/12（木）〜 １弾稼働終了まで',
+  {key:'minarai', name:'みならいアイドルおうえん！アイカツ！スタンプ', period:'2026/11/12（木）〜 １弾稼働終了まで', end:DAN1_END,
    url:'https://dcd.aikatsu.com/encore/pdf/news004_aikatsuStamp_03.pdf',
    rewards:['マイキャラパーツ（めのいろ）ヘーゼル','ネコポーズ','キュートけいけんちアップ(100)',
             'マイキャラパーツ（かみがた）ふわくるポブ','クールけいけんちアップ(100)','セクシーけいけんちアップ(100)',
             'マイキャラパーツ（かみがた）ツインフィッシュボーン','ポップけいけんちアップ(100)',
             'アイドルランクけいけんちアップ(300)','アンコールアピール こっそり笑顔ポーズ']},
   /* ２弾のスタンプ（公式 news/024・プレゼント表 PDF news024_present.pdf を 2026-12-14 に確認） */
-  {key:'tamagotchi2', name:'たまごっちコラボスタンプ（２弾）', period:'2026/12/17（木）〜 ２弾稼働終了まで',
+  {key:'tamagotchi2', name:'たまごっちコラボスタンプ（２弾）', period:'2026/12/17（木）〜 ２弾稼働終了まで', end:DAN2_END,
    url:'https://dcd.aikatsu.com/encore/news/024.php',
    rewards:['マイキャラパーツ（めのいろ）ハーモニーグラデ（かわずっちペイントつき）','キュートけいけんちアップ(100)',
             'アイドルランクけいけんちアップ(100)','クールけいけんちアップ(100)',
@@ -5299,7 +5347,7 @@ const SCHEDULE = [
    url:'https://dcd.aikatsu.com/encore/news/013.php'},
   {id:'stamp-minarai', kind:'period', cat:'ゲーム', title:'みならいアイドルおうえん！アイカツ！スタンプ', start:'2026-11-12', endNote:'１弾稼働終了まで',
    detail:'稼働記念のスタンプ。10マス集めると限定マイキャラパーツや「こっそり笑顔」ポーズがもらえるよ。',
-   evAnchor:'evStamps',
+   evAnchor:'evStampsPast',
    url:'https://dcd.aikatsu.com/encore/news/004.php'},
   {id:'present4', kind:'period', cat:'キャンペーン', title:'アイカツ！はじめよう プレゼントキャンペーン 第4弾',
    sub:'EP-030 R スターライト学園ブーツ', start:'2026-11-13', endNote:'なくなり次第終了',
@@ -5307,14 +5355,14 @@ const SCHEDULE = [
    url:'https://dcd.aikatsu.com/encore/news/003.php'},
   {id:'stamp-halloween', kind:'period', cat:'ゲーム', title:'ハロウィンアイカツ！スタンプ', start:'2026-10-24', endNote:'１弾稼働終了まで',
    detail:'ハロウィンシーズンのスタンプ。10マスで限定マイキャラパーツや「ねこ」ポーズがもらえるよ。',
-   evAnchor:'evStamps',
+   evAnchor:'evStampsPast',
    url:'https://dcd.aikatsu.com/encore/news/004.php'},
   {id:'ranking', kind:'period', cat:'ゲーム', title:'１弾ハイスコアランキング', start:'2026-10-08', endNote:'１弾稼働終了まで',
    detail:'１弾稼働期間中のステージ最高スコアを競うランキング。期間終了時の順位に応じてランクインプレゼント（配布は２弾稼働以降を予定）。',
    url:'https://dcd.aikatsu.com/encore/news/008.php'},
   {id:'dan1', kind:'period', cat:'ゲーム', title:'アイカツ！アンコール １弾 稼働中', start:'2026-10-08', endNote:'２弾稼働開始（12/17）まで',
    detail:'１弾は2026年10月8日(木)から稼働中。１弾アイカツ！スタンプ・はじめようプレゼントなども同時開催。',
-   evAnchor:'evStamps',
+   evAnchor:'evStampsPast',
    url:'https://dcd.aikatsu.com/encore/news/001.php'},
   {id:'dan2', kind:'release', cat:'ゲーム', title:'アイカツ！アンコール ２弾 稼働開始',
    sub:'新アイドル7人（みやび・凛・珠璃・まどか・おとめ・スミレ・ひなき）が登場', start:'2026-12-17',
@@ -5327,7 +5375,7 @@ const SCHEDULE = [
    各ステージの初回クリア報酬は、公式ニュースの stage_01〜09 とパーツ一覧PDFの記載で照合済み。 */
 const HAJIMARU = {
   key:'hajimaru', name:'はじまるよ♪アイカツ！アンコール',
-  start:'2026-11-26', period:'2026/11/26（木）〜 １弾稼働終了まで',
+  start:'2026-11-26', end:DAN1_END, period:'2026/11/26（木）〜 １弾稼働終了まで',
   url:'https://dcd.aikatsu.com/encore/news/013.php',
   points:[
     {pt:20,   kind:'マイキャラパーツ', part:'かみがた', name:'あみこみウェーブ'},
@@ -5356,7 +5404,7 @@ const HAJIMARU = {
       {diff:'とてもむずかしい', stars:'★★★★★', kind:'アイドルプレート', name:'カメラの向こう側へ微笑め'}]}
   ]
 };
-const NEWIDOL = { key:'newidol', name:'新登場アイドルとアイカツ！', start:'2026-11-12',
+const NEWIDOL = { key:'newidol', name:'新登場アイドルとアイカツ！', start:'2026-11-12', end:DAN1_END,
   period:'2026/11/12（木）〜 １弾稼働終了まで',
   idols:['真未夢 メエ','和央 パリン','凛堂 たいむ'] };
 
@@ -5367,7 +5415,7 @@ const NEWIDOL = { key:'newidol', name:'新登場アイドルとアイカツ！',
    初回クリア報酬のグループ（stage_01〜09）もその順に対応しています。 */
 const LIMITED_EVENTS = [
   { key:'tama1', id:'evTama1', name:'めざせ！にゅーたまごっち星No.1アイドル！',
-    start:'2026-12-19', period:'2026/12/19（土）〜 ２弾稼働終了まで',
+    start:'2026-12-19', end:DAN2_END, period:'2026/12/19（土）〜 ２弾稼働終了まで',
     url:'https://dcd.aikatsu.com/encore/news/022.php',
     lead:'たまごっちパラダイスとのコラボイベント第1弾。コラボデザインげんていのイベントステージ3つ（「アイカツ！INVITATION」「AIKATSU！×AIKATSU！」「Angel Snow」）からえらべて、ためた合計ポイントと各ステージの初回クリアで、コラボマイキャラパーツ・コラボポーズ・アイドルプレートがもらえます。',
     points:[
@@ -5397,7 +5445,7 @@ const LIMITED_EVENTS = [
         {diff:'とてもむずかしい', stars:'★★★★★', kind:'アイドルプレート', name:'まめっちとたまとも！'}]}
     ]},
   { key:'tama2', id:'evTama2', name:'まだまだ♪たまごっちフェスティバル！',
-    start:'2027-01-08', period:'2027/1/8（金）〜 ２弾稼働終了まで',
+    start:'2027-01-08', end:DAN2_END, period:'2027/1/8（金）〜 ２弾稼働終了まで',
     url:'https://dcd.aikatsu.com/encore/news/023.php',
     lead:'たまごっちパラダイスとのコラボイベント第2弾。第1弾に続き、コラボデザインげんていのイベントステージ3つ（「Signalize!」「Prism Spiral」「Move on now!」）からえらべて、ためた合計ポイントと各ステージの初回クリアで、コラボマイキャラパーツ・コラボポーズ・アイドルプレートがもらえます。',
     points:[
@@ -5427,7 +5475,7 @@ const LIMITED_EVENTS = [
         {diff:'とてもむずかしい', stars:'★★★★★', kind:'アイドルプレート', name:'くちぱっちとたまとも！'}]}
     ]},
   { key:'winter', id:'evWinter', name:'クリスマス特別！Winter liveツアー', ico:'🎄',
-    start:'2026-12-19', period:'2026/12/19（土）〜 2027/1/21（木）',
+    start:'2026-12-19', end:'2027-01-21', period:'2026/12/19（土）〜 2027/1/21（木）',
     url:'https://dcd.aikatsu.com/encore/news/011.php',
     lead:'２弾の期間限定イベント。イベントステージ3つ（「ののちゃんとアイカツ！」「リサちゃんとアイカツ！」「ユウちゃんとアイカツ！」）からえらべて、ステージをさいごまでクリアすると、ののちゃん（大地のの）・リサちゃん（白樺リサ）・ユウちゃん（服部ユウ）と じゆうにアイカツ！モードでアイカツ！できるようになります。各ステージの初回クリアで、難易度ごとにマイキャラパーツがもらえます（ポイント報酬はありません）。',
     unlockIdols:['大地 のの','白樺 リサ','服部 ユウ'],
@@ -5793,49 +5841,84 @@ function hjDoneCount(){ return HAJIMARU.points.filter(r=> hjPointsVal() >= r.pt)
 function hjGotCount(){ const g = evProg().hajimaru.got; return HAJIMARU.points.filter((_,i)=> !!g[i]).length; }
 function hjClearCount(){ const c = evProg().hajimaru.clears; return HAJIMARU.stages.reduce((n,s,si)=> n + s.clears.filter((_,ci)=> !!c[si+':'+ci]).length, 0); }
 function stampCount(key){ const s = STAMPS.find(x=>x.key===key); const got = PROG.stamps[key] || {}; return s ? s.rewards.filter((_,j)=>got[j]).length : 0; }
-function evDayLabel(start){
-  const today = todayDate(), s = parseISO(start);
-  if(!s) return {cls:'', text:'開催中'};
-  if(today < s) return {cls:'soon', text:`あと${diffDays(today, s)}日`};
+/* イベントの状態バッジ。開始前は「開始まであと◯日」、終了日が決まっている開催中は「終了まであと◯日」を添えて、
+   終了までの日数と取り違えないようにする。 */
+function evDayLabel(start, end){
+  const today = todayDate(), todayStr = todayISO(), s = parseISO(start);
+  if(isEvEnded(end, todayStr)) return {cls:'ended', text:'終了'};
+  if(s && today < s){
+    const d = Math.max(1, diffDays(today, s));
+    return {cls:'soon', text:`開始まであと${d}日`};
+  }
+  if(s && todayStr === start) return {cls:'', text:'今日から開催'};
+  if(end){
+    const e = parseISO(end);
+    if(e){
+      const d = diffDays(today, e);
+      if(d <= 0) return {cls:'', text:'開催中（今日まで）'};
+      return {cls:'', text:`開催中（終了まであと${d}日）`};
+    }
+  }
   return {cls:'', text:'開催中'};
 }
-/* 「イベント早見」：開催期間の早い順 */
+/* 「イベント早見」：開催期間の早い順。end（終了日）を過ぎたものは「過去イベント」へ回す */
 function evItems(){
   return [
-    {key:'stamp1', name:'１弾アイカツ！スタンプ', start:'2026-10-08', period:'2026/10/8（木）〜 １弾稼働終了まで',
-     anchor:'evStamps', prog:()=>stampCount('stamp1')+'/10マス'},
-    {key:'halloween', name:'ハロウィンアイカツ！スタンプ', start:'2026-10-24', period:'2026/10/24（土）〜 １弾稼働終了まで',
-     anchor:'evStamps', prog:()=>stampCount('halloween')+'/10マス'},
-    {key:'newidol', name:NEWIDOL.name, start:NEWIDOL.start, period:NEWIDOL.period,
+    {key:'stamp1', name:'１弾アイカツ！スタンプ', start:'2026-10-08', end:DAN1_END, period:'2026/10/8（木）〜 １弾稼働終了まで',
+     anchor:isEvEnded(DAN1_END) ? 'evStampsPast' : 'evStamps', prog:()=>stampCount('stamp1')+'/10マス'},
+    {key:'halloween', name:'ハロウィンアイカツ！スタンプ', start:'2026-10-24', end:DAN1_END, period:'2026/10/24（土）〜 １弾稼働終了まで',
+     anchor:isEvEnded(DAN1_END) ? 'evStampsPast' : 'evStamps', prog:()=>stampCount('halloween')+'/10マス'},
+    {key:'newidol', name:NEWIDOL.name, start:NEWIDOL.start, end:DAN1_END, period:NEWIDOL.period,
      anchor:'evNewIdol', prog:()=> evProg().newidol.done ? 'クリア済' : '未クリア'},
-    {key:'minarai', name:'みならいアイドルおうえん！アイカツ！スタンプ', start:'2026-11-12', period:'2026/11/12（木）〜 １弾稼働終了まで',
-     anchor:'evStamps', prog:()=>stampCount('minarai')+'/10マス'},
-    {key:'hajimaru', name:HAJIMARU.name, start:HAJIMARU.start, period:HAJIMARU.period,
+    {key:'minarai', name:'みならいアイドルおうえん！アイカツ！スタンプ', start:'2026-11-12', end:DAN1_END, period:'2026/11/12（木）〜 １弾稼働終了まで',
+     anchor:isEvEnded(DAN1_END) ? 'evStampsPast' : 'evStamps', prog:()=>stampCount('minarai')+'/10マス'},
+    {key:'hajimaru', name:HAJIMARU.name, start:HAJIMARU.start, end:DAN1_END, period:HAJIMARU.period,
      anchor:'evHajimaru', prog:()=>`報酬${hjDoneCount()}/10・クリア${hjClearCount()}/9`},
-    {key:'tamagotchi2', name:'たまごっちコラボスタンプ（２弾）', start:'2026-12-17', period:'2026/12/17（木）〜 ２弾稼働終了まで',
-     anchor:'evStamps', prog:()=>stampCount('tamagotchi2')+'/10マス'},
-    {key:'tama1', name:'めざせ！にゅーたまごっち星No.1アイドル！', start:'2026-12-19', period:'2026/12/19（土）〜 ２弾稼働終了まで',
+    {key:'tamagotchi2', name:'たまごっちコラボスタンプ（２弾）', start:'2026-12-17', end:DAN2_END, period:'2026/12/17（木）〜 ２弾稼働終了まで',
+     anchor:isEvEnded(DAN2_END) ? 'evStampsPast' : 'evStamps', prog:()=>stampCount('tamagotchi2')+'/10マス'},
+    {key:'tama1', name:'めざせ！にゅーたまごっち星No.1アイドル！', start:'2026-12-19', end:DAN2_END, period:'2026/12/19（土）〜 ２弾稼働終了まで',
      anchor:'evTama1', prog:()=>`報酬${evDoneCount('tama1')}/10・クリア${evClearCount('tama1')}/9`},
-    {key:'winter', name:'クリスマス特別！Winter liveツアー', start:'2026-12-19', period:'2026/12/19（土）〜 2027/1/21（木）',
+    {key:'winter', name:'クリスマス特別！Winter liveツアー', start:'2026-12-19', end:'2027-01-21', period:'2026/12/19（土）〜 2027/1/21（木）',
      anchor:'evWinter', prog:()=>`クリア${evClearCount('winter')}/9`},
-    {key:'tama2', name:'まだまだ♪たまごっちフェスティバル！', start:'2027-01-08', period:'2027/1/8（金）〜 ２弾稼働終了まで',
+    {key:'tama2', name:'まだまだ♪たまごっちフェスティバル！', start:'2027-01-08', end:DAN2_END, period:'2027/1/8（金）〜 ２弾稼働終了まで',
      anchor:'evTama2', prog:()=>`報酬${evDoneCount('tama2')}/10・クリア${evClearCount('tama2')}/9`}
   ].sort((a,b)=> a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
 }
-function renderEvQuick(){
-  const host = $('#evQuick'); if(!host) return;
-  host.innerHTML = evItems().map(it=>{
-    const lab = evDayLabel(it.start);
-    return `<button type="button" class="ev-q" data-ev-go="${it.anchor}">
+/* 終了日を過ぎたイベントパネルを、開催中（#evActivePanels）と過去イベント（#evPastPanels）に振り分ける。
+   日付が来るだけで自動で移る（２弾のイベントは DAN2_END を設定したときから）。 */
+const EV_PANEL_ENDS = { evNewIdol:DAN1_END, evHajimaru:DAN1_END, evTama1:DAN2_END, evWinter:'2027-01-21', evTama2:DAN2_END };
+const EV_PANEL_ORDER = ['evNewIdol','evHajimaru','evTama1','evWinter','evTama2'];
+function layoutEventPanels(todayStr){
+  const act = document.getElementById('evActivePanels'), past = document.getElementById('evPastPanels');
+  if(!act || !past) return;
+  EV_PANEL_ORDER.forEach(id=>{
+    const el = document.getElementById(id); if(!el) return;
+    const host = isEvEnded(EV_PANEL_ENDS[id], todayStr) ? past : act;
+    if(el.parentNode !== host) host.appendChild(el);
+  });
+}
+function evItemHtml(it, ended){
+  const lab = evDayLabel(it.start, it.end);
+  return `<button type="button" class="ev-q${ended?' ended':''}" data-ev-go="${it.anchor}">
       <span class="nm">${esc(it.name)}</span>
       <span class="rt"><span class="dday ${lab.cls}">${lab.text}</span><span class="pg">${esc(it.prog())}</span></span>
       <span class="pd">📅 ${esc(it.period)}</span>
     </button>`;
-  }).join('');
+}
+function evPastItems(todayStr){ return evItems().filter(it=> isEvEnded(it.end, todayStr || todayISO())); }
+function renderEvQuick(){
+  const ts = todayISO(), all = evItems();
+  const active = all.filter(it=> !isEvEnded(it.end, ts));
+  const past = all.filter(it=> isEvEnded(it.end, ts));
+  const host = $('#evQuick');
+  if(host) host.innerHTML = active.length ? active.map(it=>evItemHtml(it, false)).join('')
+    : '<p class="muted" style="margin:0">開催中のイベントはありません。</p>';
+  const phost = $('#evQuickPast');
+  if(phost) phost.innerHTML = past.map(it=>evItemHtml(it, true)).join('');
 }
 function renderHajimaru(){
   if(!$('#hjLadder')) return;
-  const lab = evDayLabel(HAJIMARU.start);
+  const lab = evDayLabel(HAJIMARU.start, HAJIMARU.end);
   $('#hjStatus').innerHTML = `<span class="dday ${lab.cls}">${lab.text}</span>`;
   $('#hjPeriod').textContent = HAJIMARU.period;
   const pts = hjPointsVal();
@@ -5876,7 +5959,7 @@ function renderHajimaru(){
   }).join('');
 }
 function renderNewIdol(){
-  const lab = evDayLabel(NEWIDOL.start);
+  const lab = evDayLabel(NEWIDOL.start, NEWIDOL.end);
   $('#niStatus').innerHTML = `<span class="dday ${lab.cls}">${lab.text}</span>`;
   $('#niDone').checked = !!evProg().newidol.done;
 }
@@ -5925,7 +6008,7 @@ function renderLimitedEvent(ev){
       <p class="muted" style="margin:9px 0 0; line-height:1.6">むずかしいステージほど、いいパーツ・プレートがもらえます。出典：<a href="${esc(ev.url)}" target="_blank" rel="noopener">公式サイト「${esc(ev.name)}」</a></p>`;
     host.dataset.built = '1';
   }
-  const lab = evDayLabel(ev.start);
+  const lab = evDayLabel(ev.start, ev.end);
   host.querySelector('[data-ev-status]').className = 'dday ' + lab.cls;
   host.querySelector('[data-ev-status]').textContent = lab.text;
   const pr = evProgOf(ev.key);
@@ -5979,13 +6062,10 @@ function setEvPoints(ev, v){
   evProgOf(ev.key).points = n; saveProg();
   renderLimitedEvent(ev); renderEvQuick();
 }
-function renderStamps(){
-  let done = 0;
-  $('#stampWrap').innerHTML = STAMPS.map((s,si)=>{
-    const got = PROG.stamps[s.key] || {};
-    const n = s.rewards.filter((_,j)=>got[j]).length;
-    done += n;
-    return `<div class="stamp-set">
+function stampSetHtml(s, si, ended){
+  const got = PROG.stamps[s.key] || {};
+  const n = s.rewards.filter((_,j)=>got[j]).length;
+  return `<div class="stamp-set${ended?' ended':''}">
       <div class="stamp-h"><b>${esc(s.name)}</b><span class="pt">${n} / 10 マス</span></div>
       <div class="stamp-note">${esc(s.period)}</div>
       <div class="stamp-grid">${s.rewards.map((r,j)=>
@@ -5994,13 +6074,58 @@ function renderStamps(){
          </button>`).join('')}</div>
       <div class="stamp-reset"><button class="tog" data-stamp-clear="${si}">このスタンプをクリア</button></div>
     </div>`;
-  }).join('');
-  $('#stampSum').textContent = `${done} / ${STAMPS.reduce((n,s)=> n + s.rewards.length, 0)} マス`;
+}
+function renderStamps(){
+  const ts = todayISO();
+  let done = 0, total = 0, pDone = 0, pTotal = 0;
+  const actHtml = [], pastHtml = [];
+  STAMPS.forEach((s,si)=>{
+    const ended = isEvEnded(s.end, ts);
+    const got = PROG.stamps[s.key] || {};
+    const n = s.rewards.filter((_,j)=>got[j]).length;
+    if(ended){ pDone += n; pTotal += s.rewards.length; pastHtml.push(stampSetHtml(s, si, true)); }
+    else { done += n; total += s.rewards.length; actHtml.push(stampSetHtml(s, si, false)); }
+  });
+  const host = $('#stampWrap');
+  if(host) host.innerHTML = actHtml.length ? actHtml.join('') : '<p class="muted" style="margin:0">開催中のスタンプはありません。</p>';
+  const sum = $('#stampSum'); if(sum) sum.textContent = `${done} / ${total} マス`;
+  const phost = $('#stampWrapPast'); if(phost) phost.innerHTML = pastHtml.join('');
+  const psum = $('#stampSumPast'); if(psum) psum.textContent = `${pDone} / ${pTotal} マス`;
+  const sp = $('#evStamps'); if(sp) sp.hidden = !actHtml.length;
+  const spp = $('#evStampsPast'); if(spp) spp.hidden = !pastHtml.length;
+}
+/* 「過去イベント」の開閉状態（イベントタブを描き直しても保つ） */
+let evPastOpen = false;
+function syncEvPastUI(){
+  const past = evPastItems();
+  const cnt = past.length;
+  const jump = $('#evPastJump'); if(jump) jump.hidden = !cnt;
+  const cntEl = $('#evPastCnt'); if(cntEl) cntEl.textContent = cnt ? `（${cnt}件）` : '';
+  const nowEl = $('#evPastNow'); if(nowEl) nowEl.textContent = cnt ? `${cnt}件` : '';
+  if(!cnt) evPastOpen = false;
+  const sec = $('#evPast'); if(sec) sec.hidden = !(cnt && evPastOpen);
+  const btn = $('#evPastBtn');
+  if(btn){
+    btn.setAttribute('aria-expanded', String(!!(cnt && evPastOpen)));
+    const lbl = $('#evPastBtnLabel'); if(lbl) lbl.textContent = evPastOpen ? '過去イベントを閉じる' : '過去イベントを見る';
+  }
+  return cnt;
+}
+function setEvPastOpen(open, scroll){
+  evPastOpen = !!open;
+  const cnt = syncEvPastUI();
+  if(!cnt) return;
+  if(scroll){
+    const el = evPastOpen ? $('#evPast') : $('#evTop');
+    if(el) setTimeout(()=> el.scrollIntoView({behavior:'smooth', block:'start'}), 30);
+  }
 }
 function renderEventView(){
-  const t = todayDate();
+  const t = todayDate(), ts = todayISO();
   const now = $('#evNow'); if(now) now.textContent = `${t.getMonth()+1}/${t.getDate()}(${WD[t.getDay()]}) 時点`;
+  layoutEventPanels(ts);
   renderEvQuick(); renderHajimaru(); renderNewIdol(); renderLimitedEvents(); renderStamps(); renderPlayMemo();
+  syncEvPastUI();
 }
 function setHjPoints(v){
   const n = Math.max(0, Math.min(99999, Math.floor(Number(v) || 0)));
@@ -6968,7 +7093,7 @@ $('#songList').addEventListener('click', (e)=>{
   PROG.songs[s.title] = p; saveProg(); renderIdolView();
 });
 
-$('#stampWrap').addEventListener('click', (e)=>{
+function onStampClick(e){
   const cell = e.target.closest('[data-stamp]');
   const clr = e.target.closest('[data-stamp-clear]');
   if(cell){
@@ -6982,12 +7107,23 @@ $('#stampWrap').addEventListener('click', (e)=>{
     if(!confirm(`${s.name}のチェックをぜんぶ消す？`)) return;
     PROG.stamps[s.key] = {}; saveProg(); renderEventView();
   }
-});
+}
+$('#stampWrap').addEventListener('click', onStampClick);
+const stampWrapPastEl = $('#stampWrapPast'); if(stampWrapPastEl) stampWrapPastEl.addEventListener('click', onStampClick);
 
 /* 🎀 イベント：ポイント報酬・ステージクリアのチェック */
 $('#view-event').addEventListener('click', (e)=>{
+  const pt = e.target.closest('[data-ev-past-toggle]');
+  if(pt){ setEvPastOpen(!evPastOpen, true); return; }
+  const pc = e.target.closest('[data-ev-past-close]');
+  if(pc){ setEvPastOpen(false, true); return; }
   const go = e.target.closest('[data-ev-go]');
-  if(go){ const el = document.getElementById(go.dataset.evGo); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if(go){
+    const el = document.getElementById(go.dataset.evGo);
+    if(el && el.closest('#evPast') && !evPastOpen) setEvPastOpen(true);
+    if(el) setTimeout(()=> el.scrollIntoView({behavior:'smooth', block:'start'}), 30);
+    return;
+  }
   const add = e.target.closest('[data-hj-add]');
   if(add){ setHjPoints(hjPointsVal() + Number(add.dataset.hjAdd)); return; }
   const row = e.target.closest('[data-hj-get]');
