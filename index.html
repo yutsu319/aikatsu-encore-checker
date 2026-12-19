@@ -127,7 +127,10 @@ main{padding:12px 12px 8px; max-width:980px; margin:0 auto}
 .badge-series{background:#fff6fb; border:1px solid var(--line); color:var(--ink-2)}
 
 /* ---------- home ---------- */
-.hero{display:flex; gap:14px; align-items:center; background:linear-gradient(135deg,#fff 60%, var(--gold-l) 100%)}
+.hero{display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:linear-gradient(135deg,#fff 60%, var(--gold-l) 100%)}
+.scope-seg{flex:1 1 100%; max-width:480px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:3px; border-radius:99px; background:var(--pink-xl); border:1.5px solid var(--line)}
+.scope-seg .chip{flex:1 1 0; min-width:0; min-height:36px; padding:5px 2px; font-size:clamp(10px,3.1vw,12px); line-height:1.2; font-weight:800; letter-spacing:-.01em; text-align:center; justify-content:center; white-space:nowrap; display:flex; align-items:center}
+body.theme-angely .scope-seg{background:#fff7fb; border-color:#ffe1ee}
 .ring{
   --pct:0; flex:0 0 auto; width:118px; height:118px; border-radius:50%;
   background:conic-gradient(from -90deg,var(--pink) 0%, var(--pink-2) calc(var(--pct)*.55%), var(--gold-2) calc(var(--pct)*1%), var(--pink-xl) 0);
@@ -423,6 +426,15 @@ details.help div{font-size:12px; color:var(--ink-2); margin-top:8px; line-height
 /* ---------- v9：プレイメモの出費区分（筐体／メルカリ・買取／プロモ・グッズ） ---------- */
 #playPanel .play-stat b{font-size:16.5px; letter-spacing:-.01em; white-space:nowrap}
 #playPanel .play-stat small{font-size:10.5px}
+.play-dmgroups{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:6px}
+#playPanel .play-dmgroups .play-stat>span{font-size:9.5px; letter-spacing:0; white-space:nowrap}
+#playPanel .play-dmgroups .play-stat small{font-size:9.5px; line-height:1.4}
+.play-dm-note{margin:6px 0 0; font-size:10px; font-weight:800; color:var(--ink-3); line-height:1.45}
+.play-dm-note[hidden]{display:none}
+.pb-row.pb-period{grid-template-columns:62px repeat(3,minmax(0,1fr))}
+.pb-row.pb-period .pb-k{line-height:1.15}
+.pb-sub{display:block; font-size:8px; font-weight:800; color:var(--ink-3); white-space:nowrap}
+@media(min-width:640px){ .pb-row.pb-period{grid-template-columns:80px repeat(3,minmax(0,1fr))} }
 .play-break{margin-top:7px; border:1.5px solid var(--line); border-radius:12px; background:#fff; overflow:hidden}
 .pb-row{display:grid; grid-template-columns:38px repeat(3,minmax(0,1fr)); gap:4px; align-items:center;
   padding:5px 7px; font-size:10.5px; font-weight:800; font-variant-numeric:tabular-nums}
@@ -2172,7 +2184,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <div class="ring" id="ring">
         <div class="ring-in">
           <div class="ring-pct" id="ringPct">0<span>%</span></div>
-          <div class="ring-lbl">ぜんぶの所持率</div>
+          <div class="ring-lbl" id="ringLbl">ぜんぶの所持率</div>
         </div>
       </div>
       <div class="hero-body">
@@ -2181,6 +2193,11 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
         <label class="switch"><input type="checkbox" id="parToggle" checked> パラレルも数える</label>
         <label class="switch"><input type="checkbox" id="upcomingToggle" checked> 発売前をのぞく<span class="muted" id="upCount"></span></label>
         <span class="muted" id="upHint" style="display:none"></span>
+      </div>
+      <div class="scope-seg" id="scopeSeg" role="group" aria-label="所持率の表示スコープ">
+        <button type="button" class="chip" data-scope="all" aria-pressed="true">ぜんぶ</button>
+        <button type="button" class="chip" data-scope="s1p" aria-pressed="false">第1弾＋プロモ</button>
+        <button type="button" class="chip" data-scope="s2p" aria-pressed="false">第2弾＋プロモ</button>
       </div>
     </div>
 
@@ -2300,12 +2317,17 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
   <section class="view" id="view-mypage" hidden>
     <div class="panel" id="playPanel">
       <h2><span class="ico">🎮</span>プレイ回数＆金額メモ<span class="right">この端末に保存</span></h2>
-      <p class="muted" style="margin:0 0 9px">遊んだぶん（筐体）も、メルカリ・買取やプロモ・グッズに使ったぶんも、ここでまとめてメモできます。買取や売却で戻ってきたお金（回収）はマイナスで差し引けます。日付を変えれば、過去の日もあとから記録・修正できます。</p>
+      <p class="muted" style="margin:0 0 9px">遊んだぶん（筐体）も、メルカリ・買取やプロモ・グッズに使ったぶんも、ここでまとめてメモできます。買取や売却で戻ってきたお金（回収）はマイナスで差し引けます。日付を変えれば、過去の日もあとから記録・修正できます。お金は第2弾稼働日（2026/12/17）で分けて、第1弾（〜12/16）と第2弾（12/17〜）の金額も見られます。</p>
       <div class="play-stats">
         <div class="play-stat"><span>今日</span><b id="playToday">¥0</b><small id="playTodayPlays">0回</small></div>
         <div class="play-stat"><span>今月</span><b id="playMonth">¥0</b><small id="playMonthPlays">0回</small></div>
         <div class="play-stat"><span>累計</span><b id="playTotal">¥0</b><small id="playTotalPlays">0回</small></div>
       </div>
+      <div class="play-stats play-dmgroups" id="playDmGroups" role="group" aria-label="第1弾・第2弾べつの金額">
+        <div class="play-stat"><span>第1弾（〜12/16）</span><b id="playS1">¥0</b><small id="playS1Sub">0回 ｜ 使った ¥0 ／ 回収 ¥0</small></div>
+        <div class="play-stat"><span>第2弾（12/17〜）</span><b id="playS2">¥0</b><small id="playS2Sub">0回 ｜ 使った ¥0 ／ 回収 ¥0</small></div>
+      </div>
+      <p class="play-dm-note" id="playDmNote" hidden></p>
       <div class="play-break" id="playBreak"></div>
       <div class="play-date" id="playDateRow">
         <label for="playDate">記録する日</label>
@@ -2539,7 +2561,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <details class="help">
         <summary>つかいかた</summary>
         <div>
-          1. 「カード」タブで、持っているカードの＋をタップすると枚数が増えます。−でへらす。カードのイラストをタップすると、カード名・カテゴリ・入手方法などの詳細が見られます。<br>
+          1. 「カード」タブで、持っているカードの＋をタップすると枚数が増えます。−でへらす。カードのイラストをタップすると、カード名・カテゴリ・入手方法などの詳細が見られます。ホームの所持率は「ぜんぶ／第1弾＋プロモ／第2弾＋プロモ」で切り替えられ、切り替えるとカードタブの「弾・区分」絞り込みも自動で合います（カードタブ側で手動変更もOK）。<br>
           2. 詳細画面の「相場・最安をさがす」から、メルカリやYahoo!フリマなどで探せます。<br>
           3. 「コーデ」タブで、同じコーデの4部位がどこまで揃っているかを見られます。<br>
           4. データは自動保存。「データ」タブから書き出し・共有コード・読み込みができます。<br>
@@ -2549,7 +2571,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
           9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。念のためたまにJSONにバックアップしておくと安心だよ。<br>
           10. 「👗 コーデ」タブのいちばん上に「✨ 手持ちで組めるおすすめコーデ」。いま持っているカードだけで全身そろうコーデをAPの高い順に表示します。「🎯 高AP 3,000〜」でスコア狙い、「あと1枚」で足りない1枚を確認できます。<br>
-          11. 「👤 マイページ」のいちばん上の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。
+          11. 「👤 マイページ」のいちばん上の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。お金は第2弾稼働日（2026/12/17）で分けて、第1弾（〜12/16）と第2弾（12/17〜）の差引・使った額・回収額、区分ごとの内訳も見られます（日付なし・形式外の記録は消さずに「日付なし」として累計に含みます）。
           12. 右上の 🎨（または「💾 データ」タブの「着せ替え」）から、見た目を6種類に切り替えられます（🌸シンプル／🎀エンジェリーシュガー風／💎フューチャリングガール風／🖤ロリゴシック風／🦋スパイシーアゲハ風／🌙ラブムーンライズ風）。選んだテーマはこの端末に保存されます。<br>
           13. ホームの「🏪 遊べるお店・公式X」で都道府県・市区町村をえらぶと、公式サイトの取扱店舗リストをその範囲で絞って開けます（えらばなければ全国）。下の「🔍 公式の取扱店舗をさがす」では、全国47都道府県の公式取扱店舗をこの画面のままキーワード（店名・市区町村・住所）でえらべ、「＋ メモに追加」で「📝 よく行くお店のXメモ」に保存できます（何もえらばず2文字未満のときは案内だけを出し、候補は10件ずつ「もっと見る」で増やせます）。メモは店名・住所・公式リンクを持ち、Xの欄はあとから書きかえて「保存」できます（「Xをひらく」は@ならアカウントへ、ことばか未設定なら店名の検索へ）。×で削除。メモもえらんだ都道府県・市区町村もこの端末の中だけに保存され、どこにも送られません。
         </div>
@@ -2802,7 +2824,7 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 /* ---------- state ---------- */
-function blankState(){ return {counts:{}, extraCards:[], hideParallel:false, hideUpcoming:true, updated:null}; }
+function blankState(){ return {counts:{}, extraCards:[], hideParallel:false, hideUpcoming:true, statScope:'all', updated:null}; }
 let state = loadState();
 function loadState(){
   try{
@@ -2814,6 +2836,7 @@ function loadState(){
       extraCards: Array.isArray(s.extraCards) ? s.extraCards : [],
       hideParallel: !!s.hideParallel,
       hideUpcoming: (s.hideUpcoming === undefined) ? true : !!s.hideUpcoming,
+      statScope: (s.statScope === 's1p' || s.statScope === 's2p') ? s.statScope : 'all',
       updated: s.updated || null
     };
   }catch(e){ return blankState(); }
@@ -2865,9 +2888,35 @@ function isUpcoming(c){
   return !!ph && ph.cls === 'before';
 }
 function upcomingList(){ return ALL.filter(isUpcoming); }
-/* 所持率の母集団：発売前の設定（とパラレルの設定）を反映した一覧 */
-function statAll(){ return state.hideUpcoming ? ALL.filter(c=>!isUpcoming(c)) : ALL; }
-function statBase(){ const b = statAll(); return state.hideParallel ? b.filter(c=>!c.is_parallel) : b; }
+/* 表示スコープ（ぜんぶ／第1弾＋プロモ／第2弾＋プロモ） */
+const STAT_SCOPES = {
+  all: {label:'ぜんぶ', ring:'ぜんぶの所持率'},
+  s1p: {label:'第1弾＋プロモ', ring:'第1弾＋プロモ'},
+  s2p: {label:'第2弾＋プロモ', ring:'第2弾＋プロモ'}
+};
+function statScopeKey(){ return (state.statScope === 's1p' || state.statScope === 's2p') ? state.statScope : 'all'; }
+function matchStatScope(c){
+  const sc = statScopeKey();
+  if(sc === 's1p') return c.series === '第1弾' || c.series === 'プロモ';
+  if(sc === 's2p') return c.series === '第2弾' || c.series === 'プロモ';
+  return true;
+}
+/* 所持率の母集団：発売前の設定・表示スコープ（とパラレルの設定）を反映した一覧。
+   allScopes=true のときはスコープで絞らず全カード（画像保存のサマリー用）。 */
+function statAll(allScopes){ const a = state.hideUpcoming ? ALL.filter(c=>!isUpcoming(c)) : ALL; return allScopes ? a : a.filter(matchStatScope); }
+function statBase(allScopes){ const b = statAll(allScopes); return state.hideParallel ? b.filter(c=>!c.is_parallel) : b; }
+function syncCardFilterToScope(){
+  filters.series = statScopeKey();
+  const sel = $('#fSeries'); if(sel) sel.value = filters.series;
+}
+function setStatScope(v){
+  const key = (v === 's1p' || v === 's2p') ? v : 'all';
+  if(state.statScope === key) return;
+  state.statScope = key;
+  syncCardFilterToScope();
+  save(); renderHeader(); renderHome();
+  if($('#view-cards') && !$('#view-cards').hidden) renderCards();
+}
 function pctText(p){ return (p>=99.95 && p<100) ? p.toFixed(1) : Math.round(p)+''; }
 function bar(p, cls=''){ return `<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p)).toFixed(2)}%"></i></div>`; }
 
@@ -2888,6 +2937,7 @@ function uniq(arr){ return Array.from(new Set(arr.filter(v=>v!=null && v!=='')))
 
 /* ---------- header ---------- */
 function renderHeader(){
+  const sc = statScopeKey();
   const list = statBase();
   const st = statOf(list);
   const p = list.length ? (st.owned/list.length*100) : 0;
@@ -2896,7 +2946,11 @@ function renderHeader(){
   const c = MASTER_META.counts || {};
   const parAll = (c['第1弾パラレル']||0) + (c['第2弾パラレル']||0);
   $('#hdrSub').textContent = `全${ALL.length}枚 ・ 第1弾${c['第1弾']||0} / 第2弾${c['第2弾']||0} / パラレル${parAll} / プロモ${c['プロモ']||0}${state.extraCards.length?` ・ 追加${state.extraCards.length}`:''}`;
-  $('#hdrUpcoming').textContent = (state.hideUpcoming && upcomingList().length) ? `※発売前の${upcomingList().length}種は所持率から除外中` : '';
+  const upScoped = upcomingList().filter(matchStatScope).length;
+  const upNote = (state.hideUpcoming && upScoped) ? `発売前の${upScoped}種は所持率から除外中` : '';
+  const scopeNote = sc === 'all' ? '' : `${STAT_SCOPES[sc].label}で集計`;
+  const notes = [scopeNote, upNote].filter(Boolean);
+  $('#hdrUpcoming').textContent = notes.length ? `※${notes.join(' ・ ')}` : '';
 }
 function idx(c){
   const i = ALL.indexOf(c);
@@ -2905,12 +2959,16 @@ function idx(c){
 
 /* ---------- home ---------- */
 function renderHome(){
+  const sc = statScopeKey();
   const list = statBase(), base = statAll();
   const st = statOf(list);
   const up = upcomingList();
+  const upScoped = up.filter(matchStatScope);
   const p = st.pct;
   $('#ring').style.setProperty('--pct', Math.min(100,p));
   $('#ringPct').innerHTML = `${pctText(p)}<span>%</span>`;
+  $('#ringLbl').textContent = STAT_SCOPES[sc].ring;
+  $$('#scopeSeg [data-scope]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.scope === sc)));
   $('#homeOwned').textContent = st.owned;
   $('#homeTotal').textContent = st.total;
   $('#homeSub').innerHTML = `<span class="tag badge-series">所持 ${st.pieces} 枚</span>`
@@ -2918,12 +2976,12 @@ function renderHome(){
     + (state.extraCards.length?`<span class="tag t-pop">追加 ${state.extraCards.length}種</span>`:'');
   $('#parToggle').checked = !state.hideParallel;
   $('#upcomingToggle').checked = !!state.hideUpcoming;
-  $('#upCount').textContent = (state.hideUpcoming && up.length) ? `（${up.length}種）` : '';
+  $('#upCount').textContent = (state.hideUpcoming && upScoped.length) ? `（${upScoped.length}種）` : '';
   const hintEl = $('#upHint');
   if(hintEl){
-    if(state.hideUpcoming && up.length){
+    if(state.hideUpcoming && upScoped.length){
       hintEl.style.display = 'block';
-      hintEl.textContent = `まだ買えない${up.length}種は分母から外しています。発売日になると自動で戻ります。`;
+      hintEl.textContent = `まだ買えない${upScoped.length}種は分母から外しています。発売日になると自動で戻ります。`;
     } else { hintEl.style.display = 'none'; hintEl.textContent = ''; }
   }
 
@@ -2931,6 +2989,7 @@ function renderHome(){
   const gs = seriesDefs();
   $('#homeGroups').innerHTML = gs.map(g=>{
     const l = base.filter(g.match);
+    if(!l.length) return '';
     const s = statOf(l);
     return `<button class="stat-row" data-series="${esc(g.value)}">
       <span class="nm">${esc(g.label)}</span>
@@ -3158,6 +3217,8 @@ function fitCardOrientation(root){
 }
 function matchSeries(c){
   if(filters.series==='all') return true;
+  if(filters.series==='s1p') return c.series==='第1弾' || c.series==='プロモ';
+  if(filters.series==='s2p') return c.series==='第2弾' || c.series==='プロモ';
   const [s,kind] = filters.series.split('::');
   return c.series===s && (kind==='p' ? !!c.is_parallel : !c.is_parallel);
 }
@@ -3618,7 +3679,10 @@ function cssEsc(s){ return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s
 /* ---------- toolbar building ---------- */
 function buildFilters(){
   const gs = seriesDefs();
-  $('#fSeries').innerHTML = `<option value="all">すべて</option>` + gs.map(g=>`<option value="${esc(g.value)}">${esc(g.label)}</option>`).join('');
+  $('#fSeries').innerHTML = `<option value="all">すべて</option>`
+    + `<option value="s1p">第1弾＋プロモ</option><option value="s2p">第2弾＋プロモ</option>`
+    + gs.map(g=>`<option value="${esc(g.value)}">${esc(g.label)}</option>`).join('');
+  if(Array.from($('#fSeries').options).some(o=>o.value===filters.series)) $('#fSeries').value = filters.series;
   const rar = uniq(ALL.map(c=>c.rarity));
   const rarOrder = ['N','R','PR','ER','PR★','ER★'];
   rar.sort((a,b)=>(rarOrder.indexOf(a)+1||99)-(rarOrder.indexOf(b)+1||99));
@@ -4151,6 +4215,10 @@ $('#clearFilters').addEventListener('click', ()=>{
   filters.sort='no'; $('#fSort').value='no';
   renderCards();
 });
+$('#scopeSeg').addEventListener('click', e=>{
+  const b = e.target.closest('[data-scope]'); if(!b) return;
+  setStatScope(b.dataset.scope);
+});
 $('#parToggle').addEventListener('change', e=>{ state.hideParallel = !e.target.checked; save(); renderHeader(); renderHome(); });
 $('#upcomingToggle').addEventListener('change', e=>{ state.hideUpcoming = e.target.checked; save(); renderHeader(); renderHome(); });
 $('#goUnowned').addEventListener('click', ()=>{ filters.status='none'; $$('#statusChips .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.status==='none'))); switchView('cards'); renderCards(); });
@@ -4339,7 +4407,7 @@ function sheetGroups(list){
 /* ---------- サマリー（所持率・区分・レアリティ・タイプ） ---------- */
 const SUM = {pad:26, head:36, big:60, bar:14, barGap:14, label:30, row:32, typeGap:18, type:60, bottom:26};
 function summaryRows(){
-  const base = statBase();
+  const base = statBase(true);
   const st = statOf(base);
   const gsRows = seriesDefs().map(g => ({label:g.label, s:statOf(base.filter(g.match))})).filter(r => r.s.total > 0);
   const rarOrder = ['N','R','PR','ER','PR★','ER★'];
@@ -6502,17 +6570,32 @@ const PLAY_CATS = {
   goods:   {label:'プロモ・グッズ', cls:'goods',   ico:'🎁'}
 };
 const PLAY_CAT_KEYS = ['arcade', 'mercari', 'goods'];
+function isPlayDateStr(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? '' : s).trim());
+  if(!m) return false;
+  const y = +m[1], mo = +m[2], da = +m[3];
+  const d = new Date(y, mo - 1, da);
+  return d.getFullYear() === y && d.getMonth() === mo - 1 && d.getDate() === da;
+}
+/* お金の期間分け：第2弾の稼働日 2026-12-17 からを第2弾、その前日までを第1弾。日付なし・形式外は none */
+const PLAY_S2_FROM = '2026-12-17';
+function playPeriodOf(date){
+  if(!isPlayDateStr(date)) return 'none';
+  return String(date).trim() < PLAY_S2_FROM ? 's1' : 's2';
+}
 function blankPlay(){ return {days:{}, updated:null}; }
 function blankBuys(){ return {items:[], updated:null}; }
 function normPlayDays(days){
   const out = {};
   if(!days || typeof days !== 'object') return out;
   Object.keys(days).forEach(k=>{
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
     const d = days[k] || {};
     const plays = Math.max(0, Math.floor(Number(d.plays) || 0));
     const yen = Math.max(0, Math.round(Number(d.yen) || 0));
-    if(plays || yen) out[k] = {plays:plays, yen:yen};
+    if(!plays && !yen) return;
+    const key = isPlayDateStr(k) ? String(k).trim() : ''; /* 日付なし・形式外は「日付なし」にまとめて残す */
+    const cur = out[key] || (out[key] = {plays:0, yen:0});
+    cur.plays += plays; cur.yen += yen;
   });
   return out;
 }
@@ -6523,13 +6606,13 @@ function normBuys(items){
   const seen = new Set();
   items.forEach((it, i)=>{
     if(!it || typeof it !== 'object') return;
-    const date = String(it.date || '').trim();
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    const dateRaw = String(it.date == null ? '' : it.date).trim();
+    const date = isPlayDateStr(dateRaw) ? dateRaw : ''; /* 日付なし・形式外は消さずに「日付なし」として残す */
     /* プラス＝買った（支出）、マイナス＝買取・売却などの回収。0 だけ弾く */
     const yen = Math.round(Number(it.yen) || 0);
     if(!yen) return;
     const cat = PLAY_CATS[it.cat] && it.cat !== 'arcade' ? it.cat : 'mercari';
-    let id = it.id ? String(it.id) : ('b' + date.replace(/-/g,'') + '-' + (i+1));
+    let id = it.id ? String(it.id) : ('b' + (date ? date.replace(/-/g,'') : 'nodate') + '-' + (i+1));
     if(seen.has(id)) id = id + '-' + (i+1);
     seen.add(id);
     out.push({id:id, date:date, cat:cat, yen:yen,
@@ -6567,7 +6650,8 @@ function saveBuys(){
   renderPlayMemo(); updateHomeMini();
 }
 function playOf(iso){ const d = PLAY.days[iso]; return {plays:(d && d.plays) || 0, yen:(d && d.yen) || 0}; }
-function fmtJPMD(s){ const d = parseISO(s); if(!d) return s; return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; }
+function fmtJPMD(s){ if(!isPlayDateStr(s)) return '日付なし'; const d = parseISO(s); return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; }
+function playDateJP(s){ return isPlayDateStr(s) ? fmtJP(s) : '日付なし'; }
 const PLAY_RECENT_DAYS = 7;
 let playShowAll = false;
 let playCat = 'arcade';
@@ -6621,26 +6705,33 @@ function buyTotalsByDate(){
 }
 function playTotals(){
   const today = todayISO(), ym = today.slice(0,7);
-  const mk = ()=>({plays:0, arcade:0, mercari:0, goods:0, buys:0, yen:0});
-  const out = {today:mk(), month:mk(), all:mk()};
-  const put = (bucket, plays, arcade, buys)=>{
-    bucket.plays += plays; bucket.arcade += arcade; bucket.buys += buys;
-    bucket.yen = bucket.arcade + bucket.mercari + bucket.goods;
+  const mk = ()=>({plays:0, arcade:0, mercari:0, goods:0, buys:0, yen:0, spend:0, back:0});
+  const out = {today:mk(), month:mk(), s1:mk(), s2:mk(), none:mk(), all:mk()};
+  const recalc = bucket=>{ bucket.yen = bucket.arcade + bucket.mercari + bucket.goods; };
+  const putDay = (bucket, plays, arcade)=>{
+    bucket.plays += plays; bucket.arcade += arcade;
+    if(arcade >= 0) bucket.spend += arcade; else bucket.back += -arcade;
+    recalc(bucket);
   };
   const putBuy = (bucket, b)=>{
     if(b.cat === 'goods') bucket.goods += b.yen; else bucket.mercari += b.yen;
-    bucket.buys += 1; bucket.yen = bucket.arcade + bucket.mercari + bucket.goods;
+    bucket.buys += 1;
+    if(b.yen >= 0) bucket.spend += b.yen; else bucket.back += -b.yen;
+    recalc(bucket);
   };
+  const periodBucket = p => p === 's1' ? out.s1 : (p === 's2' ? out.s2 : out.none);
   Object.keys(PLAY.days).forEach(k=>{
     const d = PLAY.days[k]; if(!d) return;
-    put(out.all, d.plays, d.yen, 0);
-    if(k.slice(0,7) === ym) put(out.month, d.plays, d.yen, 0);
-    if(k === today) put(out.today, d.plays, d.yen, 0);
+    putDay(out.all, d.plays, d.yen);
+    if(isPlayDateStr(k) && k.slice(0,7) === ym) putDay(out.month, d.plays, d.yen);
+    if(isPlayDateStr(k) && k === today) putDay(out.today, d.plays, d.yen);
+    putDay(periodBucket(playPeriodOf(k)), d.plays, d.yen);
   });
   BUYS.items.forEach(b=>{
     putBuy(out.all, b);
-    if(b.date.slice(0,7) === ym) putBuy(out.month, b);
-    if(b.date === today) putBuy(out.today, b);
+    if(isPlayDateStr(b.date) && b.date.slice(0,7) === ym) putBuy(out.month, b);
+    if(isPlayDateStr(b.date) && b.date === today) putBuy(out.today, b);
+    putBuy(periodBucket(playPeriodOf(b.date)), b);
   });
   return out;
 }
@@ -6675,8 +6766,8 @@ function playRowHtml(e, today, sel){
   if(e.date === today) cls.push('today');
   if(!isDay && e.date === sel && e.date !== today) cls.push('sel');
   const x = isDay
-    ? '<button class="x" type="button" data-play-del="' + esc(e.date) + '" aria-label="' + esc(fmtJP(e.date)) + 'の記録を消す">×</button>'
-    : '<button class="x" type="button" data-buy-del="' + esc(e.id) + '" aria-label="' + esc(fmtJP(e.date)) + 'の' + esc(c.label) + 'の記録を消す">×</button>';
+    ? '<button class="x" type="button" data-play-del="' + esc(e.date) + '" aria-label="' + esc(playDateJP(e.date)) + 'の記録を消す">×</button>'
+    : '<button class="x" type="button" data-buy-del="' + esc(e.id) + '" aria-label="' + esc(playDateJP(e.date)) + 'の' + esc(c.label) + 'の記録を消す">×</button>';
   return '<div class="' + cls.join(' ') + '">'
     + '<span class="tag ' + c.cls + '">' + c.ico + ' ' + esc(c.label) + '</span>'
     + '<span class="v' + (back ? ' neg' : '') + '">' + (isDay ? e.plays + '回' : (back ? '回収' : '')) + '</span>'
@@ -6726,11 +6817,30 @@ function renderPlayMemo(){
   statSet('#playToday', t.today.yen, t.today.plays);
   statSet('#playMonth', t.month.yen, t.month.plays);
   statSet('#playTotal', t.all.yen, t.all.plays);
+  const periodStat = (sel, b)=>{
+    const el = $(sel);
+    if(el){ el.textContent = yenText(b.yen); el.classList.toggle('neg', b.yen < 0); }
+    const sub = $(sel + 'Sub');
+    if(sub) sub.innerHTML = b.plays + '回<br>使った ' + yenText(b.spend) + ' ／ 回収 ' + yenText(b.back);
+  };
+  periodStat('#playS1', t.s1);
+  periodStat('#playS2', t.s2);
+  const noneCount = Object.keys(PLAY.days).filter(k=>PLAY.days[k] && playPeriodOf(k)==='none').length
+    + BUYS.items.filter(b=>playPeriodOf(b.date)==='none').length;
+  const dmNote = $('#playDmNote');
+  if(dmNote){
+    dmNote.hidden = !noneCount;
+    dmNote.textContent = noneCount ? `※日付なし・日付不明の記録が${noneCount}件あります（差引 ${yenText(t.none.yen)}）。累計には含めていますが、第1弾・第2弾には分けていません。` : '';
+  }
   const br = $('#playBreak');
   if(br){
     br.innerHTML = '<div class="pb-row pb-head"><span>きろく</span>'
       + PLAY_CAT_KEYS.map(c=>'<span>' + esc(PLAY_CATS[c].label) + '</span>').join('')
-      + '</div>' + pbRowHtml('今日', t.today) + pbRowHtml('今月', t.month) + pbRowHtml('累計', t.all, 'pb-total');
+      + '</div>' + pbRowHtml('今日', t.today) + pbRowHtml('今月', t.month)
+      + pbRowHtml('第1弾<span class="pb-sub">〜12/16</span>', t.s1, 'pb-period')
+      + pbRowHtml('第2弾<span class="pb-sub">12/17〜</span>', t.s2, 'pb-period')
+      + (noneCount ? pbRowHtml('日付なし', t.none, 'pb-period pb-total') : '')
+      + pbRowHtml('累計', t.all, 'pb-total');
   }
   refreshPlayDateUI();
   const today = todayISO(), sel = playTarget();
@@ -6987,13 +7097,13 @@ $('#playRecent').addEventListener('click', (e)=>{
     const id = bd.dataset.buyDel;
     const it = BUYS.items.find(x=>x.id === id); if(!it) return;
     const c = playCatOf(it.cat);
-    if(!confirm(`${fmtJP(it.date)}の${c.label}（${it.yen < 0 ? '回収 ' : ''}${yenText(it.yen)}${it.memo ? '・' + it.memo : ''}）を消す？`)) return;
+    if(!confirm(`${playDateJP(it.date)}の${c.label}（${it.yen < 0 ? '回収 ' : ''}${yenText(it.yen)}${it.memo ? '・' + it.memo : ''}）を消す？`)) return;
     BUYS.items = BUYS.items.filter(x=>x.id !== id); saveBuys(); toast('記録を消しました');
     return;
   }
   const b = e.target.closest('[data-play-del]'); if(!b) return;
   const k = b.dataset.playDel, d = PLAY.days[k]; if(!d) return;
-  if(!confirm(`${fmtJP(k)}の筐体プレイの記録（${d.plays}回・${yenText(d.yen)}）を消す？`)) return;
+  if(!confirm(`${playDateJP(k)}の筐体プレイの記録（${d.plays}回・${yenText(d.yen)}）を消す？`)) return;
   delete PLAY.days[k]; savePlay(); toast('記録を消しました');
 });
 $('#playClear').addEventListener('click', ()=>{
@@ -7073,6 +7183,8 @@ updateHomeMini();
 
 /* ---------- init ---------- */
 buildFilters();
+filters.series = statScopeKey();
+$('#fSeries').value = filters.series;
 renderHeader();
 renderHome();
 renderCards();
