@@ -836,9 +836,16 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .shot-add .filepick{margin:0}
 .shot-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px}
 @media(min-width:560px){ .shot-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
-.shot{border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; padding:0; box-shadow:0 2px 8px rgba(255,140,180,.12); text-align:left; display:block}
+.shot{position:relative; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; padding:0; box-shadow:0 2px 8px rgba(255,140,180,.12); text-align:left; display:block}
 .shot img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#ffeef5}
 .shot .cap{display:block; padding:4px 6px 5px; font-size:9.5px; font-weight:800; color:var(--ink-2); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.shot-era{position:absolute; top:4px; left:4px; z-index:1; font-size:8.5px; font-weight:900; line-height:1; padding:3px 5px; border-radius:99px; color:#fff; background:rgba(194,65,124,.88); box-shadow:0 1px 4px rgba(0,0,0,.2); letter-spacing:.02em; pointer-events:none}
+.shot-era.e2{background:rgba(60,110,196,.9)}
+.shot-era.none{background:rgba(120,112,130,.88)}
+.shot-scope{max-width:none; margin:0 0 2px}
+.shot-scope-note{margin:6px 0 0; font-size:10px; font-weight:800; color:var(--ink-3); line-height:1.5}
+.shot-scope-note b{color:var(--ink-2)}
+.shot-empty-all{margin-top:10px}
 .shot-view img{width:100%; border-radius:12px; display:block; background:#ffeef5}
 .shot-meta{font-size:11.5px; color:var(--ink-2); margin-top:8px; line-height:1.6; white-space:pre-wrap}
 .usage{margin-top:10px}
@@ -2579,7 +2586,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「所持枚数を表示するか」を選ぶ画面が出ます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
           7. 「👤 マイページ」タブで、登場アイドル全22人の解放チェック（メエ・パリン・たいむ・大地のの・白樺リサ・服部ユウは「きかんげんていライブ」の指定3曲ごと）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
-          9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。念のためたまにJSONにバックアップしておくと安心だよ。<br>
+          9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。アルバムは「ぜんぶ／第1弾（〜2026/12/16）／第2弾（2026/12/17〜）」で切り替えられ、ホームの所持率スコープ（第1弾＋プロモ／第2弾＋プロモ）を変えると自動で合います（日付なしの写真は消さずに「ぜんぶ」に表示）。念のためたまにJSONにバックアップしておくと安心だよ。<br>
           10. 「👗 コーデ」タブのいちばん上に「✨ 手持ちで組めるおすすめコーデ」。いま持っているカードだけで全身そろうコーデをAPの高い順に表示します。「🎯 高AP 3,000〜」でスコア狙い、「あと1枚」で足りない1枚を確認できます。<br>
           11. 「👤 マイページ」のいちばん上の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。お金は第2弾稼働日（2026/12/17）で分けて、第1弾（〜12/16）と第2弾（12/17〜）の差引・使った額・回収額、区分ごとの内訳も見られます（日付なし・形式外の記録は消さずに「日付なし」として累計に含みます）。
           12. 右上の 🎨（または「💾 データ」タブの「着せ替え」）から、見た目を6種類に切り替えられます（🌸シンプル／🎀エンジェリーシュガー風／💎フューチャリングガール風／🖤ロリゴシック風／🦋スパイシーアゲハ風／🌙ラブムーンライズ風）。選んだテーマはこの端末に保存されます。<br>
@@ -2759,6 +2766,12 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
 
     <div class="panel">
       <h2><span class="ico">📖</span>アルバム<span class="right" id="shotCount">0 枚</span></h2>
+      <div class="scope-seg shot-scope" id="shotScopeSeg" role="group" aria-label="アルバムの表示期間">
+        <button type="button" class="chip" data-shotscope="all" aria-pressed="true" title="ぜんぶ（全期間）">ぜんぶ<span class="fcount" id="shotCntAll">0</span></button>
+        <button type="button" class="chip" data-shotscope="s1" aria-pressed="false" title="第1弾（〜2026/12/16）">第1弾<span class="fcount" id="shotCntS1">0</span></button>
+        <button type="button" class="chip" data-shotscope="s2" aria-pressed="false" title="第2弾（2026/12/17〜）">第2弾<span class="fcount" id="shotCntS2">0</span></button>
+      </div>
+      <p class="shot-scope-note" id="shotScopeNote">第1弾：〜2026/12/16 ／ 第2弾：2026/12/17〜</p>
       <div class="shot-grid" id="shotGrid"></div>
       <div class="empty" id="shotEmpty"><span class="big">📸</span>まだ写真がないよ。<br>遊んだあとにマイショットを入れてみてね。</div>
       <div class="btn-row" style="margin-top:12px">
@@ -2933,6 +2946,9 @@ const STAT_SCOPES = {
   s2p: {label:'第2弾＋プロモ', ring:'第2弾＋プロモ'}
 };
 function statScopeKey(){ return (state.statScope === 's1p' || state.statScope === 's2p') ? state.statScope : 'all'; }
+/* マイショットの表示期間（ぜんぶ／第1弾／第2弾）。ホームのスコープに合わせて自動で切り替わる */
+function shotScopeFromStat(){ const k = statScopeKey(); return k === 's1p' ? 's1' : (k === 's2p' ? 's2' : 'all'); }
+let shotScope = shotScopeFromStat();
 function matchStatScope(c){
   const sc = statScopeKey();
   if(sc === 's1p') return c.series === '第1弾' || c.series === 'プロモ';
@@ -2949,11 +2965,14 @@ function syncCardFilterToScope(){
 }
 function setStatScope(v){
   const key = (v === 's1p' || v === 's2p') ? v : 'all';
-  if(state.statScope === key) return;
-  state.statScope = key;
-  syncCardFilterToScope();
-  save(); renderHeader(); renderHome();
-  if($('#view-cards') && !$('#view-cards').hidden) renderCards();
+  if(state.statScope !== key){
+    state.statScope = key;
+    syncCardFilterToScope();
+    save(); renderHeader(); renderHome();
+    if($('#view-cards') && !$('#view-cards').hidden) renderCards();
+  }
+  shotScope = shotScopeFromStat();
+  if($('#view-myshot') && !$('#view-myshot').hidden) renderShots();
 }
 function pctText(p){ return (p>=99.95 && p<100) ? p.toFixed(1) : Math.round(p)+''; }
 function bar(p, cls=''){ return `<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p)).toFixed(2)}%"></i></div>`; }
@@ -6594,21 +6613,60 @@ async function compressShot(file){
   const data = cv.toDataURL('image/jpeg', SHOT_QUALITY);
   return {w, h, data, bytes: Math.round(data.length * 0.75), origW:w0, origH:h0};
 }
+function setShotScope(v){
+  shotScope = (v === 's1' || v === 's2') ? v : 'all';
+  renderShots();
+}
+function shotEraLabel(p){ return p === 's1' ? '第1弾' : (p === 's2' ? '第2弾' : '日付なし'); }
 function renderShots(){
-  $('#shotSum').textContent = `${SHOTS.length} 枚`;
-  $('#shotCount').textContent = `${SHOTS.length} 枚`;
+  const total = SHOTS.length;
+  $('#shotSum').textContent = `${total} 枚`;
+  const sc = (shotScope === 's1' || shotScope === 's2') ? shotScope : 'all';
+  shotScope = sc;
+  const counts = {s1:0, s2:0, none:0};
+  SHOTS.forEach(s=>{ counts[playPeriodOf(s.date)]++; });
+  const list = SHOTS.slice()
+    .filter(s=> sc === 'all' || playPeriodOf(s.date) === sc)
+    .sort((a,b)=> (b.date||'').localeCompare(a.date||'') || (b.addedAt||'').localeCompare(a.addedAt||''));
+  $('#shotCount').textContent = sc === 'all' ? `${total} 枚` : `表示中 ${list.length} / 合計 ${total} 枚`;
   const used = shotsBytes(SHOTS);
   const pct = Math.min(100, used / SHOT_LIMIT * 100);
-  $('#shotUsage').textContent = `${SHOTS.length}枚・約${fmtSize(used)}`;
+  $('#shotUsage').textContent = `${total}枚・約${fmtSize(used)}`;
   $('#shotBar').style.width = pct.toFixed(1) + '%';
   $('#shotBar').style.background = pct > 85 ? 'linear-gradient(90deg,#ff9a8b,#e5484d)' : '';
-  const list = SHOTS.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||'') || (b.addedAt||'').localeCompare(a.addedAt||''));
-  $('#shotGrid').innerHTML = list.map(s=>`<button class="shot" data-shot="${esc(s.id)}">
+  $$('#shotScopeSeg [data-shotscope]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.shotscope === sc)));
+  const setCnt = (sel, n)=>{ const el = $(sel); if(el) el.textContent = n; };
+  setCnt('#shotCntAll', total); setCnt('#shotCntS1', counts.s1); setCnt('#shotCntS2', counts.s2);
+  const note = $('#shotScopeNote');
+  if(note) note.innerHTML = `第1弾：〜2026/12/16 ／ 第2弾：2026/12/17〜`
+    + (counts.none ? `<br>日付なし <b>${counts.none}枚</b>（ぜんぶに表示）` : '');
+  $('#shotGrid').innerHTML = list.map(s=>{
+    const p = playPeriodOf(s.date);
+    const era = shotEraLabel(p);
+    const eraCls = p === 's1' ? 'e1' : (p === 's2' ? 'e2' : 'none');
+    const dateTxt = p === 'none' ? '日付なし' : esc((s.date||'').slice(5).replace('-','/'));
+    const cap = [dateTxt, esc(s.song||s.memo||'')].filter(Boolean).join(' ');
+    return `<button class="shot" data-shot="${esc(s.id)}">
+      <span class="shot-era ${eraCls}">${era}</span>
       <img src="${s.data}" alt="${esc(s.memo||s.song||'マイショット')}" loading="lazy">
-      <span class="cap">${esc((s.date||'').slice(5).replace('-','/'))} ${esc(s.song||s.memo||'')}</span>
-    </button>`).join('');
-  $('#shotEmpty').hidden = SHOTS.length > 0;
-  $('#shotGrid').hidden = SHOTS.length === 0;
+      <span class="cap">${cap}</span>
+    </button>`;
+  }).join('');
+  const empty = $('#shotEmpty');
+  if(total === 0){
+    empty.innerHTML = `<span class="big">📸</span>まだ写真がないよ。<br>遊んだあとにマイショットを入れてみてね。`;
+    empty.hidden = false;
+    $('#shotGrid').hidden = true;
+  } else if(list.length === 0){
+    const range = sc === 's1' ? '第1弾（〜2026/12/16）' : '第2弾（2026/12/17〜）';
+    empty.innerHTML = `<span class="big">📸</span>${range}の写真はまだないよ。<br>ほかの期間の写真は「ぜんぶ」に ${total} 枚あるよ。<br><button type="button" class="btn ghost sm shot-empty-all" data-shotscope="all">ぜんぶを見る（${total}枚）</button>`;
+    empty.hidden = false;
+    $('#shotGrid').hidden = true;
+  } else {
+    empty.hidden = true;
+    empty.innerHTML = '';
+    $('#shotGrid').hidden = false;
+  }
   updateHomeMini();
 }
 async function handleShotFiles(files){
@@ -6640,7 +6698,7 @@ function openShot(id){
   const s = SHOTS.find(x=>x.id === id); if(!s) return;
   $('#shotModalBody').innerHTML = `
     <div class="shot-view"><img src="${s.data}" alt="${esc(s.memo||'マイショット')}"></div>
-    <div class="shot-meta">📅 ${esc(s.date || '—')}${s.song ? '\n🎵 ' + esc(s.song) : ''}
+    <div class="shot-meta">📅 ${esc(s.date || '—')}${playPeriodOf(s.date) === 'none' ? '' : '（' + shotEraLabel(playPeriodOf(s.date)) + '）'}${s.song ? '\n🎵 ' + esc(s.song) : ''}
 ${s.memo ? '\n📝 ' + esc(s.memo) : ''}
 📷 ${s.w}×${s.h}px ・ JPEG 約${fmtSize(s.bytes)}（元 ${s.origW||s.w}×${s.origH||s.h}px）</div>
     <div class="btn-row" style="margin-top:12px">
@@ -7293,6 +7351,14 @@ $('#shotModalClose').addEventListener('click', closeShotModal);
 $('#shotModal').addEventListener('click', (e)=>{ if(e.target.id === 'shotModal') closeShotModal(); });
 $('#shotModalBody').addEventListener('click', (e)=>{
   const d = e.target.closest('[data-shot-del]'); if(d) deleteShot(d.dataset.shotDel);
+});
+$('#shotScopeSeg').addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-shotscope]'); if(!b) return;
+  setShotScope(b.dataset.shotscope);
+});
+$('#shotEmpty').addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-shotscope]'); if(!b) return;
+  setShotScope(b.dataset.shotscope);
 });
 $('#shotExport').addEventListener('click', exportShots);
 $('#shotImport').addEventListener('change', (e)=>{
