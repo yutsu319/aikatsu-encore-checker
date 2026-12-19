@@ -141,18 +141,20 @@ body.theme-angely .scope-seg{background:#fff7fb; border-color:#ffe1ee}
 .ring .ring-in{position:relative; text-align:center}
 .ring .ring-pct{font-size:27px; font-weight:900; line-height:1; color:var(--acc-2); letter-spacing:-.02em}
 .ring .ring-pct span{font-size:13px}
-.ring .ring-lbl{font-size:10.5px; font-weight:800; color:var(--ink-2); margin-top:3px}
+.ring .ring-lbl{font-size:10px; font-weight:800; color:var(--ink-2); margin-top:3px; line-height:1.25}
+.ring .ring-lbl span{display:block; white-space:nowrap}
 .hero-body{min-width:0; flex:1}
 .hero-body .big{font-size:19px; font-weight:900}
 .hero-body .big b{color:var(--acc-2)}
 .hero-sub{margin-top:6px; display:flex; flex-wrap:wrap; gap:5px}
 .switch{display:flex; align-items:center; gap:7px; margin-top:9px; font-size:11.5px; color:var(--ink-2); font-weight:700}
+.switch .sw-lbl{min-width:0; line-height:1.35}
 .switch input{appearance:none; width:40px; height:23px; border-radius:99px; background:var(--pink-l); position:relative; transition:.2s; flex:0 0 auto; border:none}
 .switch input::after{content:""; position:absolute; top:2.5px; left:2.5px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(180,60,110,.3); transition:.2s}
 .switch input:checked{background:linear-gradient(90deg,var(--pink),var(--gold-2))}
 .switch input:checked::after{left:19.5px}
 .hero-body #upHint{display:block; margin-top:6px; font-size:11px; line-height:1.45}
-.hero-body #upCount{font-size:11px; color:var(--ink-3); font-weight:800}
+.hero-body #upCount{font-size:11px; color:var(--ink-3); font-weight:800; white-space:nowrap}
 
 .stat-list{display:grid; gap:9px}
 .stat-row{display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; cursor:pointer; background:none; border:none; text-align:left; padding:2px 0; width:100%}
@@ -2172,6 +2174,18 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
 body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd-row) .brand-badge.brand-spicy{background:rgba(192,48,94,.24); color:#ffa6bd; border-color:rgba(192,48,94,.55)}
 body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd-row) .brand-badge.brand-none{background:var(--s2); color:var(--ink-2); border-color:var(--line2)}
 
+/* 幅のせまいスマホ（〜360px）はヒーローのリングとスイッチを少し小さくして、ラベルが読みやすく収まるようにする */
+@media(max-width:360px){
+  .hero{gap:10px}
+  .ring{width:104px; height:104px}
+  .ring .ring-pct{font-size:24px}
+  .ring .ring-lbl{font-size:8px}
+  .hero-body .big{font-size:17px}
+  .switch{font-size:10.5px; gap:6px}
+  .switch input{width:36px; height:21px}
+  .switch input::after{width:16px; height:16px}
+  .switch input:checked::after{left:17.5px}
+}
 </style>
 </head>
 <body>
@@ -2212,14 +2226,15 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <div class="hero-body">
         <div class="big">所持 <b id="homeOwned">0</b> / <span id="homeTotal">0</span> 枚</div>
         <div class="hero-sub" id="homeSub"></div>
-        <label class="switch"><input type="checkbox" id="parToggle" checked> パラレルも数える</label>
-        <label class="switch"><input type="checkbox" id="upcomingToggle" checked> 発売前をのぞく<span class="muted" id="upCount"></span></label>
+        <label class="switch"><input type="checkbox" id="parToggle" checked><span class="sw-lbl">パラレルも数える</span></label>
+        <label class="switch"><input type="checkbox" id="upcomingToggle" checked><span class="sw-lbl">まだ入手できないをのぞく<span class="muted" id="upCount"></span></span></label>
+        <label class="switch"><input type="checkbox" id="promoToggle" checked><span class="sw-lbl">プロモも数える</span></label>
         <span class="muted" id="upHint" style="display:none"></span>
       </div>
       <div class="scope-seg" id="scopeSeg" role="group" aria-label="所持率の表示スコープ">
         <button type="button" class="chip" data-scope="all" aria-pressed="true">ぜんぶ</button>
-        <button type="button" class="chip" data-scope="s1p" aria-pressed="false">第1弾＋プロモ</button>
-        <button type="button" class="chip" data-scope="s2p" aria-pressed="false">第2弾＋プロモ</button>
+        <button type="button" class="chip" data-scope="s1" aria-pressed="false">第1弾</button>
+        <button type="button" class="chip" data-scope="s2" aria-pressed="false">第2弾</button>
       </div>
     </div>
 
@@ -2583,7 +2598,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
       <details class="help">
         <summary>つかいかた</summary>
         <div>
-          1. 「カード」タブで、持っているカードの＋をタップすると枚数が増えます。−でへらす。カードのイラストをタップすると、カード名・カテゴリ・入手方法などの詳細が見られます。ホームの所持率は「ぜんぶ／第1弾＋プロモ／第2弾＋プロモ」で切り替えられ、切り替えるとカードタブの「弾・区分」絞り込みも自動で合います（カードタブ側で手動変更もOK）。<br>
+          1. 「カード」タブで、持っているカードの＋をタップすると枚数が増えます。−でへらす。カードのイラストをタップすると、カード名・カテゴリ・入手方法などの詳細が見られます。ホームの所持率は段の切替「ぜんぶ／第1弾／第2弾」と、スイッチ「パラレルも数える」「まだ入手できないをのぞく」「プロモも数える」の組み合わせで自由に変えられ（例：第2弾のみ＝第2弾＋プロモOFF、第1弾＋プロモ＝第1弾＋プロモON）、切り替えるとカードタブの「弾・区分」絞り込みも自動で合います（カードタブ側で手動変更もOK）。<br>
           2. 詳細画面の「相場・最安をさがす」から、メルカリやYahoo!フリマなどで探せます。<br>
           3. 「コーデ」タブで、同じコーデの4部位がどこまで揃っているかを見られます。<br>
           4. データは自動保存。「データ」タブから書き出し・共有コード・読み込みができます。<br>
@@ -2591,7 +2606,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
           6. 「📷 所持一覧を画像で保存」を押すと、先に「出すカード」と「入れる弾」と「所持枚数を表示するか」を選ぶ画面が出ます。入れる弾は「ぜんぶ／第1弾＋プロモ／第2弾＋プロモ／第1弾のみ／第2弾のみ」から選べ、最初は今日の日付に合わせて第1弾期間（〜2026/12/16）なら第1弾＋プロモ、第2弾期間（2026/12/17〜）なら第2弾＋プロモが選ばれます。画像は横1200pxの縦長1枚で、カードは10列に並びます（高さはカードの枚数に合わせて伸びます）。所持はゴールド枠でくっきり、未所持はうすく表示。長押しで写真アプリへ、「共有」でLINEなどにも送れます。<br>
           7. 「👤 マイページ」タブで、登場アイドル全22人の解放チェック（メエ・パリン・たいむ・大地のの・白樺リサ・服部ユウは「きかんげんていライブ」の指定3曲ごと）と、キュート・クール・セクシー・ポップのタイプレベル／アイドルランクのメモを記録できます。「🎵 楽曲」タブでは全11曲のプレイ済み・アンコール成功、3種類のアイカツ！スタンプ（各10マス）は「🎀 イベント」タブにあります。<br>
           8. 「📰 ニュース」タブは、右上のチップで「📅 カレンダー」と「📋 リスト」を切り替えられます。カレンダーは月ごと（◀ ▶ で前後の月、タイトルの「今月へ」で戻る）で、期間のある予定は開始日から終了日（未定なら「１弾稼働終了まで」など）まで横に伸びる帯と右端の▶矢印で「いつからいつまで」が分かります。単日の発売・配布日は丸い点で出ます。日付か帯をタップすると下にその日の予定が出て、「リストで見る」でリストの該当カードへ移動します。リストでは日付が過ぎたものは自動で「終了」に変わります。<br>
-          9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。アルバムは「ぜんぶ／第1弾（〜2026/12/16）／第2弾（2026/12/17〜）」で切り替えられ、ホームの所持率スコープ（第1弾＋プロモ／第2弾＋プロモ）を変えると自動で合います（日付なしの写真は消さずに「ぜんぶ」に表示）。念のためたまにJSONにバックアップしておくと安心だよ。<br>
+          9. 「📸 マイショット」タブは、写真を端末の中だけ（IndexedDB・目安100MB）にたっぷり保存できる自分用のプレイ日記。選んだ写真は長辺720px・JPEGに自動で軽くなります。アルバムは「ぜんぶ／第1弾（〜2026/12/16）／第2弾（2026/12/17〜）」で切り替えられ、ホームの所持率の段（第1弾／第2弾／ぜんぶ）を変えると自動で合います（プロモの切替は関係なし。日付なしの写真は消さずに「ぜんぶ」に表示）。念のためたまにJSONにバックアップしておくと安心だよ。<br>
           10. 「👗 コーデ」タブのいちばん上に「✨ 手持ちで組めるおすすめコーデ」。いま持っているカードだけで全身そろうコーデをAPの高い順に表示します。「🎯 高AP 3,000〜」でスコア狙い、「あと1枚」で足りない1枚を確認できます。<br>
           11. 「👤 マイページ」のいちばん上の「🎮 プレイ回数＆金額メモ」は、区分を選んで記録できます。「🎮 筐体プレイ」は1プレイ＝100円のワンタップ記録（回数と金額の手入力もOK）。「🛒 メルカリ・買取」「🎁 プロモ・グッズ」は1円単位の金額とひとことメモ（任意）で追加でき、カードやグッズに使ったお金も同じところにまとまります。買取やメルカリで売ったときなど、お金がもどってきたぶん（回収）は「− 売った・買取（回収）」に切りかえて入れれば合計から差し引かれ（今日・今月・累計・区分ごとの内訳が「実質合計」になります）、明細では緑の「回収」で表示されます（マイナスの直接入力もOK。回収が上回って合計がマイナスになってもそのまま出ます）。日付ピッカーで過去の日も選べるので、記録し忘れた日もあとから足せます（今日以外を選んでいるあいだは「◯◯ を編集中」と出て、「今日に戻す」でいつでも今日に戻せます）。今日・今月・累計の合計金額とプレイ回数、区分ごとの内訳、「さいきんの記録」7件（「もっと見る（全◯件）」で全件、日ごと・明細ごとに×で削除）が見られて、JSONでバックアップもできます（スタンプの進み具合と一緒に振り返れます）。お金は第2弾稼働日（2026/12/17）で分けて、第1弾（〜12/16）と第2弾（12/17〜）の差引・使った額・回収額、区分ごとの内訳も見られます（日付なし・形式外の記録は消さずに「日付なし」として累計に含みます）。
           12. 右上の 🎨（または「💾 データ」タブの「着せ替え」）から、見た目を6種類に切り替えられます（🌸シンプル／🎀エンジェリーシュガー風／💎フューチャリングガール風／🖤ロリゴシック風／🦋スパイシーアゲハ風／🌙ラブムーンライズ風）。選んだテーマはこの端末に保存されます。<br>
@@ -2889,19 +2904,25 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 /* ---------- state ---------- */
-function blankState(){ return {counts:{}, extraCards:[], hideParallel:false, hideUpcoming:true, statScope:'all', updated:null}; }
+function blankState(){ return {counts:{}, extraCards:[], hideParallel:false, hideUpcoming:true, statScope:'all', includePromo:true, updated:null}; }
 let state = loadState();
 function loadState(){
   try{
     const raw = localStorage.getItem(LS_KEY);
     if(!raw) return blankState();
     const s = JSON.parse(raw) || {};
+    /* 旧バージョン（statScope:'s1p'/'s2p'）からの移行：段＋プロモONに変換。includePromo未設定は従来どおりON */
+    let sc = s.statScope, incPromo = (s.includePromo === undefined) ? true : !!s.includePromo;
+    if(s.statScope === 's1p'){ sc = 's1'; incPromo = true; }
+    else if(s.statScope === 's2p'){ sc = 's2'; incPromo = true; }
+    else if(s.statScope !== 's1' && s.statScope !== 's2'){ sc = 'all'; }
     return {
       counts: (s.counts && typeof s.counts==='object') ? s.counts : {},
       extraCards: Array.isArray(s.extraCards) ? s.extraCards : [],
       hideParallel: !!s.hideParallel,
       hideUpcoming: (s.hideUpcoming === undefined) ? true : !!s.hideUpcoming,
-      statScope: (s.statScope === 's1p' || s.statScope === 's2p') ? s.statScope : 'all',
+      statScope: sc,
+      includePromo: incPromo,
       updated: s.updated || null
     };
   }catch(e){ return blankState(); }
@@ -2953,32 +2974,42 @@ function isUpcoming(c){
   return !!ph && ph.cls === 'before';
 }
 function upcomingList(){ return ALL.filter(isUpcoming); }
-/* 表示スコープ（ぜんぶ／第1弾＋プロモ／第2弾＋プロモ） */
-const STAT_SCOPES = {
-  all: {label:'ぜんぶ', ring:'ぜんぶの所持率'},
-  s1p: {label:'第1弾＋プロモ', ring:'第1弾＋プロモ'},
-  s2p: {label:'第2弾＋プロモ', ring:'第2弾＋プロモ'}
-};
-function statScopeKey(){ return (state.statScope === 's1p' || state.statScope === 's2p') ? state.statScope : 'all'; }
-/* マイショットの表示期間（ぜんぶ／第1弾／第2弾）。ホームのスコープに合わせて自動で切り替わる */
-function shotScopeFromStat(){ const k = statScopeKey(); return k === 's1p' ? 's1' : (k === 's2p' ? 's2' : 'all'); }
+/* 表示スコープ（ぜんぶ／第1弾／第2弾）＋プロモも数えるか */
+const STAT_SCOPES = { all:{label:'ぜんぶ'}, s1:{label:'第1弾'}, s2:{label:'第2弾'} };
+function statScopeKey(){ return (state.statScope === 's1' || state.statScope === 's2') ? state.statScope : 'all'; }
+function statScopeLabel(){
+  const sc = statScopeKey(), pr = !!state.includePromo;
+  if(sc === 's1') return pr ? '第1弾＋プロモ' : '第1弾のみ';
+  if(sc === 's2') return pr ? '第2弾＋プロモ' : '第2弾のみ';
+  return pr ? 'ぜんぶ' : '全弾（プロモなし）';
+}
+function statScopeRingHTML(){ return `<span>${esc(statScopeLabel())}</span><span>の所持率</span>`; }
+/* マイショットの表示期間（ぜんぶ／第1弾／第2弾）。ホームのスコープに合わせて自動で切り替わる（プロモの切替は影響しない） */
+function shotScopeFromStat(){ const k = statScopeKey(); return k === 's1' ? 's1' : (k === 's2' ? 's2' : 'all'); }
 let shotScope = shotScopeFromStat();
 function matchStatScope(c){
-  const sc = statScopeKey();
-  if(sc === 's1p') return c.series === '第1弾' || c.series === 'プロモ';
-  if(sc === 's2p') return c.series === '第2弾' || c.series === 'プロモ';
-  return true;
+  const sc = statScopeKey(), pr = !!state.includePromo;
+  if(sc === 's1') return c.series === '第1弾' || (pr && c.series === 'プロモ');
+  if(sc === 's2') return c.series === '第2弾' || (pr && c.series === 'プロモ');
+  return pr || c.series !== 'プロモ';
 }
 /* 所持率の母集団：発売前の設定・表示スコープ（とパラレルの設定）を反映した一覧。
    allScopes=true のときはスコープで絞らず全カード（画像保存のサマリー用）。 */
 function statAll(allScopes){ const a = state.hideUpcoming ? ALL.filter(c=>!isUpcoming(c)) : ALL; return allScopes ? a : a.filter(matchStatScope); }
 function statBase(allScopes){ const b = statAll(allScopes); return state.hideParallel ? b.filter(c=>!c.is_parallel) : b; }
+/* ホームの状態（段＋プロモ）に対応するカードタブの「弾・区分」フィルタ値 */
+function cardSeriesForStat(){
+  const sc = statScopeKey(), pr = !!state.includePromo;
+  if(sc === 's1') return pr ? 's1p' : '第1弾';
+  if(sc === 's2') return pr ? 's2p' : '第2弾';
+  return pr ? 'all' : 's1s2';
+}
 function syncCardFilterToScope(){
-  filters.series = statScopeKey();
+  filters.series = cardSeriesForStat();
   const sel = $('#fSeries'); if(sel) sel.value = filters.series;
 }
 function setStatScope(v){
-  const key = (v === 's1p' || v === 's2p') ? v : 'all';
+  const key = (v === 's1' || v === 's2') ? v : 'all';
   if(state.statScope !== key){
     state.statScope = key;
     syncCardFilterToScope();
@@ -2987,6 +3018,14 @@ function setStatScope(v){
   }
   shotScope = shotScopeFromStat();
   if($('#view-myshot') && !$('#view-myshot').hidden) renderShots();
+}
+function setIncludePromo(on){
+  const v = !!on;
+  if(state.includePromo === v) return;
+  state.includePromo = v;
+  syncCardFilterToScope();
+  save(); renderHeader(); renderHome();
+  if($('#view-cards') && !$('#view-cards').hidden) renderCards();
 }
 function pctText(p){ return (p>=99.95 && p<100) ? p.toFixed(1) : Math.round(p)+''; }
 function bar(p, cls=''){ return `<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p)).toFixed(2)}%"></i></div>`; }
@@ -3019,7 +3058,7 @@ function renderHeader(){
   $('#hdrSub').textContent = `全${ALL.length}枚 ・ 第1弾${c['第1弾']||0} / 第2弾${c['第2弾']||0} / パラレル${parAll} / プロモ${c['プロモ']||0}${state.extraCards.length?` ・ 追加${state.extraCards.length}`:''}`;
   const upScoped = upcomingList().filter(matchStatScope).length;
   const upNote = (state.hideUpcoming && upScoped) ? `発売前の${upScoped}種は所持率から除外中` : '';
-  const scopeNote = sc === 'all' ? '' : `${STAT_SCOPES[sc].label}で集計`;
+  const scopeNote = (sc === 'all' && state.includePromo) ? '' : `${statScopeLabel()}で集計`;
   const notes = [scopeNote, upNote].filter(Boolean);
   $('#hdrUpcoming').textContent = notes.length ? `※${notes.join(' ・ ')}` : '';
 }
@@ -3038,7 +3077,7 @@ function renderHome(){
   const p = st.pct;
   $('#ring').style.setProperty('--pct', Math.min(100,p));
   $('#ringPct').innerHTML = `${pctText(p)}<span>%</span>`;
-  $('#ringLbl').textContent = STAT_SCOPES[sc].ring;
+  $('#ringLbl').innerHTML = statScopeRingHTML();
   $$('#scopeSeg [data-scope]').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.scope === sc)));
   $('#homeOwned').textContent = st.owned;
   $('#homeTotal').textContent = st.total;
@@ -3047,6 +3086,7 @@ function renderHome(){
     + (state.extraCards.length?`<span class="tag t-pop">追加 ${state.extraCards.length}種</span>`:'');
   $('#parToggle').checked = !state.hideParallel;
   $('#upcomingToggle').checked = !!state.hideUpcoming;
+  $('#promoToggle').checked = !!state.includePromo;
   $('#upCount').textContent = (state.hideUpcoming && upScoped.length) ? `（${upScoped.length}種）` : '';
   const hintEl = $('#upHint');
   if(hintEl){
@@ -3290,6 +3330,9 @@ function matchSeries(c){
   if(filters.series==='all') return true;
   if(filters.series==='s1p') return c.series==='第1弾' || c.series==='プロモ';
   if(filters.series==='s2p') return c.series==='第2弾' || c.series==='プロモ';
+  if(filters.series==='第1弾') return c.series==='第1弾';
+  if(filters.series==='第2弾') return c.series==='第2弾';
+  if(filters.series==='s1s2') return c.series==='第1弾' || c.series==='第2弾';
   const [s,kind] = filters.series.split('::');
   return c.series===s && (kind==='p' ? !!c.is_parallel : !c.is_parallel);
 }
@@ -3752,6 +3795,7 @@ function buildFilters(){
   const gs = seriesDefs();
   $('#fSeries').innerHTML = `<option value="all">すべて</option>`
     + `<option value="s1p">第1弾＋プロモ</option><option value="s2p">第2弾＋プロモ</option>`
+    + `<option value="第1弾">第1弾のみ</option><option value="第2弾">第2弾のみ</option><option value="s1s2">第1弾＋第2弾（プロモなし）</option>`
     + gs.map(g=>`<option value="${esc(g.value)}">${esc(g.label)}</option>`).join('');
   if(Array.from($('#fSeries').options).some(o=>o.value===filters.series)) $('#fSeries').value = filters.series;
   const rar = uniq(ALL.map(c=>c.rarity));
@@ -4294,6 +4338,7 @@ $('#scopeSeg').addEventListener('click', e=>{
 });
 $('#parToggle').addEventListener('change', e=>{ state.hideParallel = !e.target.checked; save(); renderHeader(); renderHome(); });
 $('#upcomingToggle').addEventListener('change', e=>{ state.hideUpcoming = e.target.checked; save(); renderHeader(); renderHome(); });
+$('#promoToggle').addEventListener('change', e=>{ setIncludePromo(e.target.checked); });
 $('#goUnowned').addEventListener('click', ()=>{ filters.status='none'; $$('#statusChips .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.status==='none'))); switchView('cards'); renderCards(); });
 $('#modalClose').addEventListener('click', closeModal);
 $('#modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') closeModal(); });
@@ -7450,7 +7495,7 @@ updateHomeMini();
 
 /* ---------- init ---------- */
 buildFilters();
-filters.series = statScopeKey();
+filters.series = cardSeriesForStat();
 $('#fSeries').value = filters.series;
 renderHeader();
 renderHome();
