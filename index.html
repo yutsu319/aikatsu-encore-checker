@@ -784,6 +784,7 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .cal-dot[data-calcat="カード"]{background:#5a9be0}
 .cal-dot[data-calcat="グッズ"]{background:#e0a92b}
 .cal-dot[data-calcat="キャンペーン"]{background:#3fae86}
+.cal-dot[data-calcat="イベント／大会"]{background:#9a86e8}
 .cal-bars{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px}
 .cal-bars.lbl{grid-auto-rows:13px; margin-top:2px}
 .cal-bars.thin{grid-auto-rows:7px; margin-top:2px}
@@ -803,10 +804,12 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .cal-bar[data-calcat="カード"]{--bc1:#a6cbf6; --bc2:#d3e6fb; color:#1f4a75}
 .cal-bar[data-calcat="グッズ"]{--bc1:#ffda96; --bc2:#ffefc8; color:#7a5310}
 .cal-bar[data-calcat="キャンペーン"]{--bc1:#a5e7cc; --bc2:#d5f6e7; color:#1f6248}
+.cal-bar[data-calcat="イベント／大会"]{--bc1:#cdc0f7; --bc2:#e6defc; color:#4a2f8a}
 .cal-bar.alt[data-calcat="ゲーム"]{--bc1:#f591bd; --bc2:#ffc0da}
 .cal-bar.alt[data-calcat="カード"]{--bc1:#7fb6f2; --bc2:#bddcfb}
 .cal-bar.alt[data-calcat="グッズ"]{--bc1:#f7c96e; --bc2:#ffe3b4; color:#6b4708}
 .cal-bar.alt[data-calcat="キャンペーン"]{--bc1:#75d6ac; --bc2:#b9eed9; color:#155840}
+.cal-bar.alt[data-calcat="イベント／大会"]{--bc1:#b8a6f2; --bc2:#d8cdfa; color:#3d2477}
 .cal-over{margin-top:3px; text-align:right; font-size:9px; font-weight:800; color:var(--ink-3)}
 .cal-legend{display:flex; gap:9px; flex-wrap:wrap; margin-top:9px}
 .cal-legend span{display:inline-flex; align-items:center; gap:4px; font-size:9px; font-weight:800; color:var(--ink-2)}
@@ -815,6 +818,7 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .cal-legend i[data-calcat="カード"]{background:#a6cbf6}
 .cal-legend i[data-calcat="グッズ"]{background:#ffda96}
 .cal-legend i[data-calcat="キャンペーン"]{background:#a5e7cc}
+.cal-legend i[data-calcat="イベント／大会"]{background:#cdc0f7}
 .cal-day-h{display:flex; align-items:center; gap:5px; font-size:13px; font-weight:900; margin-bottom:7px; flex-wrap:wrap}
 .cal-day-h .cnt{margin-left:auto; font-size:10px; font-weight:800; color:var(--ink-3)}
 .cal-day-h .ico{font-size:14px}
@@ -828,6 +832,7 @@ footer.foot{text-align:center; font-size:10.5px; color:var(--ink-3); padding:14p
 .cal-ev-cat[data-calcat="カード"]{background:#eaf3fe; color:#255a8f; border-color:#cfe3fb}
 .cal-ev-cat[data-calcat="グッズ"]{background:#fff5dd; color:#8a6208; border-color:#ffe7b8}
 .cal-ev-cat[data-calcat="キャンペーン"]{background:#e8faf2; color:#1f6b4e; border-color:#c6f0de}
+.cal-ev-cat[data-calcat="イベント／大会"]{background:#f1ecfe; color:#53389b; border-color:#ddd2f9}
 .cal-ev-t{font-size:11.5px; font-weight:900; line-height:1.35; overflow-wrap:anywhere}
 .cal-ev-w{grid-column:2; font-size:9.5px; font-weight:800; color:var(--ink-2); line-height:1.4}
 .cal-ev-go{grid-column:2; font-size:9px; font-weight:900; color:#2079c7}
@@ -5301,6 +5306,16 @@ const STAMPS = [
    start / end（end が無い期間ものは endNote に「１弾稼働終了まで」など）
    新しい情報が出たら、この配列に1件足すだけで表示・並び・「あと何日」が自動で更新されます。 */
 const SCHEDULE = [
+  {id:'idolschool_0130', kind:'period', cat:'イベント／大会',
+   title:'冬の特別イベント『アイカツ！アンコール アイドルスクール 2027 WINTER』開催決定！', start:'2027-01-30', end:'2027-01-31',
+   sub:'イオンモール幕張新都心 グランドモール1F ホビーコート（12台予定）／プレイエリアと小学生以下対象のステージイベント',
+   detail:'今冬、イベントスペースに『アイカツ！アンコール』のマシンを集めた冬の特別イベント『アイカツ！アンコール アイドルスクール 2027 WINTER』が開催決定！まだアイカツ！をはじめてない人も、もっとアイカツ！のことを知りたい人も楽しめるイベントだよ。2027年1月30日(土)・1月31日(日)はイオンモール幕張新都心 グランドモール1F ホビーコートに12台のアイカツ！マシンがやってくるよ（2027年2月11日(木・祝)はイオンモール堺鉄砲町 1F ノースコートに10台予定）。『アイカツ！アンコール プレイエリア』では最新弾を通常プレイできて、1プレイ100円とは別に追加でカードを9枚まで追加購入できる予定（無料体験ではないよ）。「小学生以下」「年齢制限なし」それぞれ定員を設けて整理券を配布予定。『アイカツ！アンコール』が丸わかり♪ アイカツ！はじめよう♪ ステージイベントは小学生以下が対象で、ステージを見てくれたお友達にはカードなどのおみやげがもらえるよ。このイベント限定の配布物はなく、はじめて遊ぶお友達はその場で『アイカツパス』がもらえ、遊んでくれたお友達全員に『スターライト学園制服』『スターライト学園ブーツ』がプレゼントされる予定だよ。各コーナーへの参加には事前もしくは当日のLINEデジタル整理券の取得が必要で、参加方法の詳細は1月中旬ごろ公開予定だよ。',
+   url:'https://dcd.aikatsu.com/encore/news/026.php'},
+  {id:'idolschool_0211', kind:'period', cat:'イベント／大会',
+   title:'冬の特別イベント『アイカツ！アンコール アイドルスクール 2027 WINTER』開催決定！', start:'2027-02-11', end:'2027-02-11',
+   sub:'イオンモール堺鉄砲町 1F ノースコート（10台予定）／プレイエリアと小学生以下対象のステージイベント',
+   detail:'今冬、イベントスペースに『アイカツ！アンコール』のマシンを集めた冬の特別イベント『アイカツ！アンコール アイドルスクール 2027 WINTER』が開催決定！まだアイカツ！をはじめてない人も、もっとアイカツ！のことを知りたい人も楽しめるイベントだよ。2027年2月11日(木・祝)はイオンモール堺鉄砲町 1F ノースコートに10台のアイカツ！マシンがやってくるよ（2027年1月30日(土)・31日(日)はイオンモール幕張新都心 グランドモール1F ホビーコートに12台予定）。『アイカツ！アンコール プレイエリア』では最新弾を通常プレイできて、1プレイ100円とは別に追加でカードを9枚まで追加購入できる予定（無料体験ではないよ）。「小学生以下」「年齢制限なし」それぞれ定員を設けて整理券を配布予定。『アイカツ！アンコール』が丸わかり♪ アイカツ！はじめよう♪ ステージイベントは小学生以下が対象で、ステージを見てくれたお友達にはカードなどのおみやげがもらえるよ。このイベント限定の配布物はなく、はじめて遊ぶお友達はその場で『アイカツパス』がもらえ、遊んでくれたお友達全員に『スターライト学園制服』『スターライト学園ブーツ』がプレゼントされる予定だよ。各コーナーへの参加には事前もしくは当日のLINEデジタル整理券の取得が必要で、参加方法の詳細は1月中旬ごろ公開予定だよ。',
+   url:'https://dcd.aikatsu.com/encore/news/026.php'},
   {id:'idol_1224', kind:'notice', cat:'ゲーム', title:'２弾登場アイドルを更新♪', start:'2026-12-24',
    sub:'三ノ輪ヒカリ・栗栖ここね・堂島ニーナの3人を追加（全25人）／12月30日(水)からの「きかんげんていライブ」で解放',
    detail:'公式サイトの「登場アイドル」が更新され、新しく3人のアイドルが追加されたよ（全25人）。三ノ輪ヒカリ（スターライト学園・ネットライブで活躍するミステリアスな実力派アイドル）は「アイカツ！INVITATION」（かんたん）・「Trap of Love」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功、栗栖ここね（神戸の「エトワール学院」からスターライト学園に交換留学中のアイドル）は「アイカツ！INVITATION」（かんたん）・「Blooming♡Blooming」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功、堂島ニーナ（大阪の「なにわ天下一学園」の「お笑いアイドル」）は「アイカツ！INVITATION」（かんたん）・「Angel Snow」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功であそべるようになるよ。対象の「きかんげんていライブ」は12月30日(水)から開催予定。３人は２弾の期間限定イベント「新年記念！Happy new year! liveツアー」（12/30〜2027/1/27）をさいごまでクリアしても解放されるよ。あわせて、服部ユウの対象の「きかんげんていライブ」の開催予定日は12月19日(土)からに更新されたよ。',
@@ -6363,6 +6378,7 @@ function schedWhen(e){
     if(e.start === '2027-02-28') return '2027年2月末 発売予定';
     return fmtJP(e.start) + ' 発売';
   }
+  if(e.end && e.end === e.start) return fmtJP(e.start);
   return fmtJP(e.start) + ' 〜 ' + (e.end ? fmtJP(e.end) : (e.endNote || '終了日未定'));
 }
 function statusLabel(st){
@@ -6418,7 +6434,7 @@ function renderNewsView(){
 let newsView = 'cal';
 let calYM = null;
 let calSel = null;
-const CAL_CATS = ['ゲーム','カード','グッズ','キャンペーン'];
+const CAL_CATS = ['ゲーム','カード','グッズ','キャンペーン','イベント／大会'];
 function calISO(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function calTodayYM(){ const t = todayDate(); return {y:t.getFullYear(), m:t.getMonth()+1}; }
 function calSameYM(a, b){ return a.y === b.y && a.m === b.m; }
@@ -6439,13 +6455,14 @@ function calEventsOn(iso){
   });
 }
 function calEventState(e, iso){
-  if(e.start === iso) return e.kind === 'release' ? '発売日' : '開始日';
+  if(e.start === iso) return e.kind === 'release' ? '発売日' : (e.end === iso ? '開催日' : '開始日');
   if(e.end && e.end === iso) return '最終日';
   return e.kind === 'release' ? '発売日' : '開催中';
 }
 function calWhenShort(e){
   if(e.kind === 'info') return e.when || '日付未定';
   if(e.kind === 'release') return fmtJP(e.start) + ' 発売';
+  if(e.end && e.end === e.start) return fmtJP(e.start);
   return fmtJP(e.start) + '〜' + (e.end ? fmtJP(e.end) : (e.endNote || '終了日未定'));
 }
 function calShift(d){
