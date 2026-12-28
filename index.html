@@ -2636,7 +2636,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
         <span class="mode-badge">じゆうに＝じゆうにアイカツ！モード</span>
       </div>
       <div id="songList"></div>
-      <p class="muted" style="margin:9px 0 0">２弾からは「Signalize!」「Growing for a dream」「アイカツ！INVITATION」（テレビアニメ『アイカツ！』アンコール放送の新しいエンディングテーマ）などのステージが追加されます（<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">２弾特集♪・2026.12.15</a>）。この一覧は１弾の楽曲リストなので、２弾ぶんのタイプ・おすすめブランドは公式の楽曲リストに公開されてから追記します（２弾の期間限定イベント「Winter liveツアー」の曲は下のパネルにまとめました）。２弾登場アイドルの解放に使うステージは、テレビアニメ アイカツ！モードが「Angel Snow」（有栖川おとめ）・「Signalize!」（神谷しおん）、アイカツ！オールスターモードが「タルトタタン」（氷上スミレ）・「はろー! Winter Love ♪」（新条ひなき）・「Passion flower」（紅林珠璃）・「MY SHOW TIME!」（黒沢凛）・「ハローニューワールド」（天羽まどか）・「薄紅デイトリッパー！」（藤原みやび）で、「きかんげんていライブ」の指定3曲は「Let'sアイカツ！」「Trap of Love」「We wish you a merry Christmas AIKATSU！ver.」（大地のの・白樺リサ・服部ユウ）と「アイカツ！INVITATION」「Trap of Love」「Blooming♡Blooming」「Angel Snow」「真夜中のスカイハイ」（三ノ輪ヒカリ・栗栖ここね・堂島ニーナ）だよ（<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル・2026.12.24</a>）。</p>
+      <p class="muted" style="margin:9px 0 0">２弾からは「Signalize!」「Growing for a dream」「アイカツ！INVITATION」（テレビアニメ『アイカツ！』アンコール放送の新しいエンディングテーマ）などのステージが追加されます（<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">２弾特集♪・2026.12.15</a>）。この一覧は１弾の楽曲リストなので、２弾ぶんのタイプ・おすすめブランドは公式の楽曲リストに公開されてから追記します（２弾の期間限定イベント「Winter liveツアー」の曲は下のパネルにまとめました）。２弾登場アイドルの解放に使うステージは、テレビアニメ アイカツ！モードが「Angel Snow」（有栖川おとめ）・「Signalize!」（神谷しおん）、アイカツ！オールスターモードが「タルトタタン」（氷上スミレ）・「はろー! Winter Love ♪」（新条ひなき）・「Passion flower」（紅林珠璃）・「MY SHOW TIME!」（黒沢凛）・「ハローニューワールド」（天羽まどか）・「薄紅デイトリッパー！」（藤原みやび）で、「きかんげんていライブ」の指定3曲は、大地のの・白樺リサ・服部ユウが「はろー! Winter Love ♪」（かんたん）・「We wish you a merry Christmas AIKATSU！ver.」（むずかしい）＋「Let'sアイカツ！」（のの・ふつう）／「Passion flower」（リサ・ふつう）／「MY SHOW TIME!」（ユウ・ふつう）、三ノ輪ヒカリ・栗栖ここね・堂島ニーナが「アイカツ！INVITATION」（かんたん）・「真夜中のスカイハイ」（むずかしい）＋「Trap of Love」（ヒカリ・ふつう）／「Blooming♡Blooming」（ここね・ふつう）／「Angel Snow」（ニーナ・ふつう）だよ（<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル・2026.12.28</a>）。</p>
       <p class="muted" style="margin:9px 0 0">タイプ・おすすめブランドは、じゆうにアイカツ！モードの曲一覧（<a href="https://dcd-aikatsu.net/play/audition/" target="_blank" rel="noopener">DCDアイカツ！アンコールまとめ</a>）を 2026-11-19 に確認。楽曲リストの出典：<a href="https://dcd.aikatsu.com/encore/pdf/music-list.pdf" target="_blank" rel="noopener">公式サイト 楽曲リスト（PDF）</a></p>
     </div>
 
@@ -5038,10 +5038,10 @@ const WD = ['日','月','火','水','木','金','土'];
 function fmtJP(s){ const d=parseISO(s); if(!d) return s; return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; }
 
 /* ---------- データ：登場アイドル（全25人） ----------
-   公式サイト「登場アイドル」https://dcd.aikatsu.com/encore/idol/ を 2026-12-24 に確認
+   公式サイト「登場アイドル」https://dcd.aikatsu.com/encore/idol/ を 2026-12-24 に確認（2026-12-28に、のの・リサ・ユウの「きかんげんていライブ」対象3曲の修正を確認）
    顔サムネイル（images/idol/thumb_001_001〜011.png＝第1弾11人、thumb_002_001〜014.png＝第2弾14人）を 2026-12-28 に確認。
    no は第1弾サムネイル（thumb_001_）、no2 は第2弾サムネイル（thumb_002_）の番号。
-   （2026.12.17のニュース「２弾登場アイドルを公開♪」で２弾ぶんが公開、2026.12.24の「２弾登場アイドルを更新♪」で三ノ輪ヒカリ・栗栖ここね・堂島ニーナの3人が追加）。
+   （2026.12.17のニュース「２弾登場アイドルを公開♪」で２弾ぶんが公開、2026.12.24の「２弾登場アイドルを更新♪」で三ノ輪ヒカリ・栗栖ここね・堂島ニーナの3人が追加、2026.12.28の「２弾登場アイドルを更新♪※…修正しました。」で大地のの・白樺リサ・服部ユウの対象3曲を修正）。
    学園・タイプ・解放条件は公式のアイドル紹介の記載どおり。 */
 const IDOL_IMG = 'https://dcd.aikatsu.com/encore/images/idol/';
 const IDOLS = [
@@ -5096,13 +5096,13 @@ const IDOLS = [
   {key:'nono', no2:'004', av:'のの', name:'大地 のの', school:'スターライト学園', kind:'limited',
    desc:'北海道からやってきた、歌うことが大好きな元気いっぱいのアイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
-   songs:["Let'sアイカツ！",'はろー! Winter Love ♪','We wish you a merry Christmas AIKATSU！ver.'],
-   tasks:[{song:"Let'sアイカツ！", diff:'かんたん'},{song:'はろー! Winter Love ♪', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
+   songs:['はろー! Winter Love ♪',"Let'sアイカツ！",'We wish you a merry Christmas AIKATSU！ver.'],
+   tasks:[{song:'はろー! Winter Love ♪', diff:'かんたん'},{song:"Let'sアイカツ！", diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
   {key:'risa', no2:'005', av:'リサ', name:'白樺 リサ', school:'スターライト学園', kind:'limited',
    desc:'北海道からやってきた、優しくしっかり者のアイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
-   songs:["Let'sアイカツ！",'Trap of Love','We wish you a merry Christmas AIKATSU！ver.'],
-   tasks:[{song:"Let'sアイカツ！", diff:'かんたん'},{song:'Trap of Love', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
+   songs:['はろー! Winter Love ♪','Passion flower','We wish you a merry Christmas AIKATSU！ver.'],
+   tasks:[{song:'はろー! Winter Love ♪', diff:'かんたん'},{song:'Passion flower', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
   {key:'miyabi', no2:'006', av:'みやび', name:'藤原 みやび', school:'姫桜女学院', kind:'song',
    desc:'京都の「姫桜女学院」のアイドル。「スターライト学園」に交換留学で来た、なぎなたが得意な大和撫子アイドル！',
    unlock:'アイカツ！オールスターモードで「薄紅デイトリッパー！」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
@@ -5120,8 +5120,8 @@ const IDOLS = [
   {key:'yuu', no2:'010', av:'ユウ', name:'服部 ユウ', school:'スターライト学園', kind:'limited',
    desc:'大空あかりの元ルームメイトで、全国を巡る旅アイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
-   songs:["Let'sアイカツ！",'MY SHOW TIME!','We wish you a merry Christmas AIKATSU！ver.'],
-   tasks:[{song:"Let'sアイカツ！", diff:'かんたん'},{song:'MY SHOW TIME!', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
+   songs:['はろー! Winter Love ♪','MY SHOW TIME!','We wish you a merry Christmas AIKATSU！ver.'],
+   tasks:[{song:'はろー! Winter Love ♪', diff:'かんたん'},{song:'MY SHOW TIME!', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
   {key:'raki', no:'005', name:'姫石 らき', school:'スターハーモニー学園', kind:'song',
    desc:'運がとってもいいラッキーアイドル！', unlock:'アイカツ！オールスターモードの「君のEntrance」のアンコールライブが成功するとあそべるよ',
    songs:['君のEntrance','SHINING LINE*']},
@@ -5316,6 +5316,10 @@ const SCHEDULE = [
    sub:'イオンモール堺鉄砲町 1F ノースコート（10台予定）／プレイエリアと小学生以下対象のステージイベント',
    detail:'今冬、イベントスペースに『アイカツ！アンコール』のマシンを集めた冬の特別イベント『アイカツ！アンコール アイドルスクール 2027 WINTER』が開催決定！まだアイカツ！をはじめてない人も、もっとアイカツ！のことを知りたい人も楽しめるイベントだよ。2027年2月11日(木・祝)はイオンモール堺鉄砲町 1F ノースコートに10台のアイカツ！マシンがやってくるよ（2027年1月30日(土)・31日(日)はイオンモール幕張新都心 グランドモール1F ホビーコートに12台予定）。『アイカツ！アンコール プレイエリア』では最新弾を通常プレイできて、1プレイ100円とは別に追加でカードを9枚まで追加購入できる予定（無料体験ではないよ）。「小学生以下」「年齢制限なし」それぞれ定員を設けて整理券を配布予定。『アイカツ！アンコール』が丸わかり♪ アイカツ！はじめよう♪ ステージイベントは小学生以下が対象で、ステージを見てくれたお友達にはカードなどのおみやげがもらえるよ。このイベント限定の配布物はなく、はじめて遊ぶお友達はその場で『アイカツパス』がもらえ、遊んでくれたお友達全員に『スターライト学園制服』『スターライト学園ブーツ』がプレゼントされる予定だよ。各コーナーへの参加には事前もしくは当日のLINEデジタル整理券の取得が必要で、参加方法の詳細は1月中旬ごろ公開予定だよ。',
    url:'https://dcd.aikatsu.com/encore/news/026.php'},
+  {id:'idol_1228', kind:'notice', cat:'ゲーム', title:'２弾登場アイドルを更新♪※のの、リサ、ユウの「きかんげんていライブ」に関する記載に一部誤りがあったため修正しました。', start:'2026-12-28',
+   sub:'大地のの・白樺リサ・服部ユウの「きかんげんていライブ」対象3曲を修正版に更新（対象のライブは12月19日(土)から開催予定）',
+   detail:'公式サイトの「登場アイドル」で、大地のの・白樺リサ・服部ユウの「きかんげんていライブ」に関する記載に一部誤りがあったため修正されたよ。対象の「きかんげんていライブ」は3人とも12月19日(土)から開催予定で、アンコールライブが成功するとあそべるようになる楽曲はつぎのとおり。大地のの＝「はろー! Winter Love ♪」（かんたん）・「Let\'sアイカツ！」（ふつう）・「We wish you a merry Christmas AIKATSU！ver.」（むずかしい）、白樺リサ＝「はろー! Winter Love ♪」（かんたん）・「Passion flower」（ふつう）・「We wish you a merry Christmas AIKATSU！ver.」（むずかしい）、服部ユウ＝「はろー! Winter Love ♪」（かんたん）・「MY SHOW TIME!」（ふつう）・「We wish you a merry Christmas AIKATSU！ver.」（むずかしい）。',
+   url:'https://dcd.aikatsu.com/encore/idol/'},
   {id:'idol_1224', kind:'notice', cat:'ゲーム', title:'２弾登場アイドルを更新♪', start:'2026-12-24',
    sub:'三ノ輪ヒカリ・栗栖ここね・堂島ニーナの3人を追加（全25人）／12月30日(水)からの「きかんげんていライブ」で解放',
    detail:'公式サイトの「登場アイドル」が更新され、新しく3人のアイドルが追加されたよ（全25人）。三ノ輪ヒカリ（スターライト学園・ネットライブで活躍するミステリアスな実力派アイドル）は「アイカツ！INVITATION」（かんたん）・「Trap of Love」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功、栗栖ここね（神戸の「エトワール学院」からスターライト学園に交換留学中のアイドル）は「アイカツ！INVITATION」（かんたん）・「Blooming♡Blooming」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功、堂島ニーナ（大阪の「なにわ天下一学園」の「お笑いアイドル」）は「アイカツ！INVITATION」（かんたん）・「Angel Snow」（ふつう）・「真夜中のスカイハイ」（むずかしい）のアンコールライブ成功であそべるようになるよ。対象の「きかんげんていライブ」は12月30日(水)から開催予定。３人は２弾の期間限定イベント「新年記念！Happy new year! liveツアー」（12/30〜2027/1/27）をさいごまでクリアしても解放されるよ。あわせて、服部ユウの対象の「きかんげんていライブ」の開催予定日は12月19日(土)からに更新されたよ。',
