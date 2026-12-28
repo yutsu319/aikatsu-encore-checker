@@ -2444,7 +2444,7 @@ body:is(.theme-future,.theme-gothic,.theme-spicy,.theme-moon) :is(.song-tags,.sd
     <div class="panel">
       <h2><span class="ico">👤</span>登場アイドル（全25人）</h2>
       <div class="idol-grid" id="idolGrid"></div>
-      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル</a>（2026-12-24 確認）</p>
+      <p class="muted" style="margin:9px 0 0">出典：<a href="https://dcd.aikatsu.com/encore/idol/" target="_blank" rel="noopener">公式サイト 登場アイドル</a>（2026-12-28 確認）</p>
     </div>
   </section>
 
@@ -5034,6 +5034,8 @@ function fmtJP(s){ const d=parseISO(s); if(!d) return s; return `${d.getFullYear
 
 /* ---------- データ：登場アイドル（全25人） ----------
    公式サイト「登場アイドル」https://dcd.aikatsu.com/encore/idol/ を 2026-12-24 に確認
+   顔サムネイル（images/idol/thumb_001_001〜011.png＝第1弾11人、thumb_002_001〜014.png＝第2弾14人）を 2026-12-28 に確認。
+   no は第1弾サムネイル（thumb_001_）、no2 は第2弾サムネイル（thumb_002_）の番号。
    （2026.12.17のニュース「２弾登場アイドルを公開♪」で２弾ぶんが公開、2026.12.24の「２弾登場アイドルを更新♪」で三ノ輪ヒカリ・栗栖ここね・堂島ニーナの3人が追加）。
    学園・タイプ・解放条件は公式のアイドル紹介の記載どおり。 */
 const IDOL_IMG = 'https://dcd.aikatsu.com/encore/images/idol/';
@@ -5047,15 +5049,15 @@ const IDOLS = [
   {key:'ran', no:'003', name:'紫吹 蘭', school:'スターライト学園', kind:'tv',
    desc:'クールで美人な「美しき刃」なアイドル！', unlock:'テレビアニメ アイカツ！モードでアンコールライブが成功するとあそべるよ',
    songs:['AIKATSU！×AIKATSU！','Move on now!','SHINING LINE*','MY STARWAY']},
-  {key:'otome', av:'おとめ', name:'有栖川 おとめ', school:'スターライト学園', kind:'tv',
+  {key:'otome', no2:'001', av:'おとめ', name:'有栖川 おとめ', school:'スターライト学園', kind:'tv',
    desc:'「らぶゆ～♡」を合言葉に、どんなときも明るく前向きなアイドル！',
    unlock:'テレビアニメ アイカツ！モードで「Angel Snow」のアンコールライブが成功するとあそべるよ',
    songs:['Angel Snow']},
-  {key:'shion', av:'しおん', name:'神谷 しおん', school:'スターライト学園', kind:'tv',
+  {key:'shion', no2:'011', av:'しおん', name:'神谷 しおん', school:'スターライト学園', kind:'tv',
    desc:'幼いころから子役として活躍する、実力派の女優アイドル！',
    unlock:'テレビアニメ アイカツ！モードで「Signalize!」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
    songs:['Signalize!']},
-  {key:'hikari', av:'ヒカリ', name:'三ノ輪 ヒカリ', school:'スターライト学園', kind:'limited',
+  {key:'hikari', no2:'012', av:'ヒカリ', name:'三ノ輪 ヒカリ', school:'スターライト学園', kind:'limited',
    desc:'ネットライブで活躍する、ミステリアスな実力派アイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月30日(水)から開催予定。２弾の期間限定イベント「新年記念！Happy new year! liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:['アイカツ！INVITATION','Trap of Love','真夜中のスカイハイ'],
@@ -5066,51 +5068,51 @@ const IDOLS = [
   {key:'akari', no:'004', name:'大空 あかり', school:'スターライト学園', kind:'song',
    desc:'努力家で明るく前向きなアイドル！', unlock:'アイカツ！オールスターモードの「Du-Du-Wa DO IT!!」のアンコールライブが成功するとあそべるよ',
    songs:['Du-Du-Wa DO IT!!','SHINING LINE*']},
-  {key:'sumire', av:'スミレ', name:'氷上 スミレ', school:'スターライト学園', kind:'song',
+  {key:'sumire', no2:'002', av:'スミレ', name:'氷上 スミレ', school:'スターライト学園', kind:'song',
    desc:'「ステージに咲く氷の華」と呼ばれる、クールビューティーなアイドル！',
    unlock:'アイカツ！オールスターモードで「タルトタタン」のアンコールライブが成功するとあそべるよ',
    songs:['タルトタタン']},
-  {key:'hinaki', av:'ひなき', name:'新条 ひなき', school:'スターライト学園', kind:'song',
+  {key:'hinaki', no2:'007', av:'ひなき', name:'新条 ひなき', school:'スターライト学園', kind:'song',
    desc:'幼いころから芸能界で活躍する、ファッション大好きアイドル！',
    unlock:'アイカツ！オールスターモードの「はろー! Winter Love ♪」のアンコールライブが成功するとあそべるよ',
    songs:['はろー! Winter Love ♪']},
-  {key:'juri', av:'珠璃', name:'紅林 珠璃', school:'スターライト学園', kind:'song',
+  {key:'juri', no2:'008', av:'珠璃', name:'紅林 珠璃', school:'スターライト学園', kind:'song',
    desc:'大女優を目指してアイカツ！に励む、情熱いっぱいのアイドル！',
    unlock:'アイカツ！オールスターモードで「Passion flower」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
    songs:['Passion flower']},
-  {key:'rin', av:'凛', name:'黒沢 凛', school:'スターライト学園', kind:'song',
+  {key:'rin', no2:'009', av:'凛', name:'黒沢 凛', school:'スターライト学園', kind:'song',
    desc:'キレキレのダンスで魅せる「おどるイナズマ」なアイドル！',
    unlock:'アイカツ！オールスターモードで「MY SHOW TIME!」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
    songs:['MY SHOW TIME!']},
-  {key:'madoka', av:'まどか', name:'天羽 まどか', school:'スターライト学園', kind:'song',
+  {key:'madoka', no2:'003', av:'まどか', name:'天羽 まどか', school:'スターライト学園', kind:'song',
    desc:'かわいいものが大好きな、ふんわりスイートなアイドル！',
    unlock:'アイカツ！オールスターモードで「ハローニューワールド」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
    songs:['ハローニューワールド']},
-  {key:'nono', av:'のの', name:'大地 のの', school:'スターライト学園', kind:'limited',
+  {key:'nono', no2:'004', av:'のの', name:'大地 のの', school:'スターライト学園', kind:'limited',
    desc:'北海道からやってきた、歌うことが大好きな元気いっぱいのアイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:["Let'sアイカツ！",'はろー! Winter Love ♪','We wish you a merry Christmas AIKATSU！ver.'],
    tasks:[{song:"Let'sアイカツ！", diff:'かんたん'},{song:'はろー! Winter Love ♪', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
-  {key:'risa', av:'リサ', name:'白樺 リサ', school:'スターライト学園', kind:'limited',
+  {key:'risa', no2:'005', av:'リサ', name:'白樺 リサ', school:'スターライト学園', kind:'limited',
    desc:'北海道からやってきた、優しくしっかり者のアイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:["Let'sアイカツ！",'Trap of Love','We wish you a merry Christmas AIKATSU！ver.'],
    tasks:[{song:"Let'sアイカツ！", diff:'かんたん'},{song:'Trap of Love', diff:'ふつう'},{song:'We wish you a merry Christmas AIKATSU！ver.', diff:'むずかしい'}]},
-  {key:'miyabi', av:'みやび', name:'藤原 みやび', school:'姫桜女学院', kind:'song',
+  {key:'miyabi', no2:'006', av:'みやび', name:'藤原 みやび', school:'姫桜女学院', kind:'song',
    desc:'京都の「姫桜女学院」のアイドル。「スターライト学園」に交換留学で来た、なぎなたが得意な大和撫子アイドル！',
    unlock:'アイカツ！オールスターモードで「薄紅デイトリッパー！」のアンコールライブが成功して、スコアが40000以上とれるとあそべるよ',
    songs:['薄紅デイトリッパー！']},
-  {key:'kokone', av:'ここね', name:'栗栖 ここね', school:'エトワール学院', kind:'limited',
+  {key:'kokone', no2:'013', av:'ここね', name:'栗栖 ここね', school:'エトワール学院', kind:'limited',
    desc:'神戸の「エトワール学院」のアイドル。合言葉は「世界の中心はここね！」「スターライト学園」に交換留学で来たアイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月30日(水)から開催予定。２弾の期間限定イベント「新年記念！Happy new year! liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:['アイカツ！INVITATION','Blooming♡Blooming','真夜中のスカイハイ'],
    tasks:[{song:'アイカツ！INVITATION', diff:'かんたん'},{song:'Blooming♡Blooming', diff:'ふつう'},{song:'真夜中のスカイハイ', diff:'むずかしい'}]},
-  {key:'nina', av:'ニーナ', name:'堂島 ニーナ', school:'なにわ天下一学園', kind:'limited',
+  {key:'nina', no2:'014', av:'ニーナ', name:'堂島 ニーナ', school:'なにわ天下一学園', kind:'limited',
    desc:'大阪の「なにわ天下一学園」のアイドル。大阪では大人気の「お笑いアイドル」！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月30日(水)から開催予定。２弾の期間限定イベント「新年記念！Happy new year! liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:['アイカツ！INVITATION','Angel Snow','真夜中のスカイハイ'],
    tasks:[{song:'アイカツ！INVITATION', diff:'かんたん'},{song:'Angel Snow', diff:'ふつう'},{song:'真夜中のスカイハイ', diff:'むずかしい'}]},
-  {key:'yuu', av:'ユウ', name:'服部 ユウ', school:'スターライト学園', kind:'limited',
+  {key:'yuu', no2:'010', av:'ユウ', name:'服部 ユウ', school:'スターライト学園', kind:'limited',
    desc:'大空あかりの元ルームメイトで、全国を巡る旅アイドル！',
    unlock:'「きかんげんていライブ」で下の3曲のアンコールライブが成功するとあそべるよ（対象のきかんげんていライブは12月19日(土)から開催予定。２弾の期間限定イベント「クリスマス特別！Winter liveツアー」をさいごまでクリアしても、じゆうにアイカツ！モードであそべるようになるよ）',
    songs:["Let'sアイカツ！",'MY SHOW TIME!','We wish you a merry Christmas AIKATSU！ver.'],
@@ -5988,6 +5990,13 @@ function renderWinterSongs(){
     + `<p class="muted" style="margin:8px 0 0; line-height:1.65">3ステージをさいごまでクリアすると、ののちゃん・リサちゃん・ユウちゃんと じゆうにアイカツ！モードでアイカツ！できます。進み具合のチェックは 🎀 イベントタブの「クリスマス特別！Winter liveツアー」へ。</p>`;
 }
 
+/* 公式の顔サムネイル：第1弾は thumb_001_<no>.png、第2弾は thumb_002_<no2>.png（どちらも無ければ名前ラベルの丸アイコン） */
+function idolThumb(d){
+  if(d.no) return `${IDOL_IMG}thumb_001_${d.no}.png`;
+  if(d.no2) return `${IDOL_IMG}thumb_002_${d.no2}.png`;
+  return '';
+}
+
 function renderIdolView(){
   const st = idolStats();
   const pct = st.total ? st.open / st.total * 100 : 0;
@@ -6008,7 +6017,7 @@ function renderIdolView(){
            <div style="margin-top:5px"><button class="btn ghost sm" type="button" data-view="event" data-scroll="${d.event==='winter'?'evWinter':'evStamps'}">🎄 イベントのクリア状況を見る ›</button></div>`
         : `<label class="check"><input type="checkbox" data-idol-open="${i}" ${open?'checked':''}>解放済み</label>`);
     return `<div class="idol-card ${open?'open':''}">
-      <div class="idol-av">${d.no ? `<img src="${IDOL_IMG}thumb_001_${d.no}.png" alt="${esc(d.name)}" loading="lazy">` : `<span class="idol-av-txt" aria-hidden="true">${esc(d.av || d.name.replace(/\s/g,'').slice(-2))}</span>`}</div>
+      <div class="idol-av">${idolThumb(d) ? `<img src="${idolThumb(d)}" alt="${esc(d.name)}" loading="lazy">` : `<span class="idol-av-txt" aria-hidden="true">${esc(d.av || d.name.replace(/\s/g,'').slice(-2))}</span>`}</div>
       <div>
         <div class="idol-nm">${esc(d.name)}<span class="idol-school">${esc(d.school)}</span></div>
         <div class="idol-unlock">${esc(d.unlock)}</div>
